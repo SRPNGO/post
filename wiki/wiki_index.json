@@ -650,7 +650,7 @@
         "耀光只是个恒星"
       ],
       "search_aliases": [],
-      "mtime": 1796470115.0932395,
+      "mtime": 1796471038.1760583,
       "url": "/wiki/shanshuoYekong"
     },
     {
@@ -2783,5 +2783,62 @@
       "url": "/wiki/biechengYilan"
     }
   ],
-  "recent_entries": []
+  "recent_entries": [
+    {
+      "slug": "2025HighLevelSplit",
+      "display": "2025年高层分裂事件链",
+      "url": "/wiki/2025HighLevelSplit",
+      "mtime": 1796466424.3077357,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "LESH",
+      "display": "LESH事件",
+      "url": "/wiki/LESH",
+      "mtime": 1796470115.0305998,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "PSPN",
+      "display": "昴星阁",
+      "url": "/wiki/PSPN",
+      "mtime": 1796470115.0674093,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "R136A1",
+      "display": "R136A1",
+      "url": "/wiki/R136A1",
+      "mtime": 1796470115.0799084,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "SRPNtiaoli",
+      "display": "星球阁条例",
+      "url": "/wiki/SRPNtiaoli",
+      "mtime": 1796470115.128705,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "WBK",
+      "display": "WBK",
+      "url": "/wiki/WBK",
+      "mtime": 1796470097.9962227,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "aiXingGe",
+      "display": "矮星阁",
+      "url": "/wiki/aiXingGe",
+      "mtime": 1796470114.9194717,
+      "mtime_date": "2026-12-05"
+    },
+    {
+      "slug": "beiShate",
+      "display": "北沙特",
+      "url": "/wiki/beiShate",
+      "mtime": 1796470114.9265947,
+      "mtime_date": "2026-12-05"
+    }
+  ]
 }
