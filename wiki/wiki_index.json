@@ -100,7 +100,7 @@
       "summary": "Earth-2，来自江苏，星球阁元老级成员、前副族长、高层BSTN系成员。他是星球阁首个引入恒星演化历程的创作者，其2021年8月27日发布的恒星生命历程视频引爆了星球阁乃至整个星球圈的内容革新，被官方历史记载为\"星球阁走向巅峰的开始\"。Earth-2曾长期位居星球阁粉丝数榜首，…",
       "aliases": [],
       "search_aliases": [],
-      "mtime": 1792829899.1255496,
+      "mtime": 1796467603.437303,
       "url": "/wiki/E2"
     },
     {
@@ -627,6 +627,332 @@
       "url": "/wiki/lanmei"
     },
     {
+      "slug": "guShenXing",
+      "title": "谷神星",
+      "display": "谷神星",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "谷神星（账号名谷神星-Ceres）是星球动画与星球燃剪创作者，新星球动画圈的代表创作者之一。其于2025年7月至8月进入星球阁主群，是最早一批融入星球阁的新生代燃剪作者；2026年8月粉丝数约11.6万。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9952552,
+      "url": "/wiki/guShenXing"
+    },
+    {
+      "slug": "shanshuoYekong",
+      "title": "闪烁夜空",
+      "display": "闪烁夜空",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "闪烁夜空（又称觜宿一、Meissa觜宿一星系，自称耀光只是个恒星，账号名闪烁夜空星球动画）是星球圈与星球动画圈的创作者，活跃于B站、抖音、快手、小红书等平台。其创作起步于天文视频，2023年起转向星球动画，是2022年12月B站天文圈“正统”之争的发起者之一，也是2023年LES…",
+      "aliases": [
+        "觜宿一",
+        "耀光只是个恒星"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.0932395,
+      "url": "/wiki/shanshuoYekong"
+    },
+    {
+      "slug": "beiShate",
+      "title": "北沙特",
+      "display": "北沙特",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "北沙特是新星球动画圈的核心创作者之一，以星球meme、星球碰撞与“行星比大小”类视频著称。其作品在2025年下半年迅速爆火，被视为新星球动画圈形成与扩张的标志性人物之一；2026年2月以后，其与谷神星、一字动画、清白等新圈创作者陆续加入星球阁主群。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9265947,
+      "url": "/wiki/beiShate"
+    },
+    {
+      "slug": "yiZiDongHua",
+      "title": "一字动画",
+      "display": "一字动画",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "一字动画是新星球动画圈的燃剪创作者，与北沙特、谷神星、清白等并称新圈代表创作者。其于2026年2月以后随星球阁主群开放政策加入星球阁，是星球阁与星球动画圈重新连接的代表性成员之一。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.204426,
+      "url": "/wiki/yiZiDongHua"
+    },
+    {
+      "slug": "qingBai",
+      "title": "清白",
+      "display": "清白",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "清白（又称Formalhaut清白）是新星球动画圈的燃剪创作者。其于2025年7月至8月与谷神星、晓云一同进入星球阁主群，是最早一批融入星球阁的新生代燃剪作者。",
+      "aliases": [
+        "Formalhaut清白"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.0741422,
+      "url": "/wiki/qingBai"
+    },
+    {
+      "slug": "gliese229",
+      "title": "格利泽229",
+      "display": "格利泽229",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "格利泽229（又称229、GJ229，本页简称229）是B站星球圈与天文圈的创作者，星知司知识体系的创立者，天文等级制度的发明人之一（2022年与01c达成共识后创立）。2026年3月，星球圈爆发“229对峙事件”，星知司体系随后更名、停止运作；4月2日，229按《雅王院司-昴星…",
+      "aliases": [
+        "229",
+        "GJ229"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470114.9840343,
+      "url": "/wiki/gliese229"
+    },
+    {
+      "slug": "chuanDiZuoEV",
+      "title": "船底座EV",
+      "display": "船底座EV",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "船底座EV是B站星球圈与天文圈的创作者，星知司体系的核心成员之一。据反星知司一方的口述，星知司体系形成时，其与格利泽229、hxyxl、PG1159、焦磷酸铜等同为核心成员。2022年至2023年间，229占领百度贴吧恒星吧后，任命船底座EV为吧主，229与01c为小吧主。202…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9461448,
+      "url": "/wiki/chuanDiZuoEV"
+    },
+    {
+      "slug": "chuanDiZuoHR",
+      "title": "船底座HR",
+      "display": "船底座HR",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "船底座HR是B站天文圈的创作者。2022年12月8日，其将星球阁成员水益视频中的严重天文错误发至B站并予以吐槽，引发众多天文圈成员批判星球阁，成为B站天文圈“正统”之争的导火索之一。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9491367,
+      "url": "/wiki/chuanDiZuoHR"
+    },
+    {
+      "slug": "R136A1",
+      "title": "R136A1",
+      "display": "R136A1",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "R136A1（简称R1）是星球圈组织星光阁（SLPN）的创始人。2024年2月前星光阁因星圈混战衰落后，R136A1于2025年5月推动星光阁复兴，并将前星光阁的历史、群头像等事务转接至参宿四建立的重名群聊，自己仍为实际决策者之一。2025年7月天宿独立事件中，其因截图信息不全误…",
+      "aliases": [
+        "R1"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.0799084,
+      "url": "/wiki/R136A1"
+    },
+    {
+      "slug": "maoXiuEr",
+      "title": "昴宿二",
+      "display": "昴宿二",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "昴宿二（又称焰火二、焰火RS）是昴星阁早期核心成员，对昴星阁QQ分群的创立与学术天文科普有重要贡献。2025年9月20日，其因与昴宿一、参宿四等人的冲突退出抖音群、废除“昴宿二”星设，并第六次将昴宿二基地独立、改名参宿三基地，史称“昴宿二叛阁事件”（亦作“昂星之乱”）。2026年…",
+      "aliases": [
+        "焰火二",
+        "焰火RS"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.037376,
+      "url": "/wiki/maoXiuEr"
+    },
+    {
+      "slug": "xingChen1Aa",
+      "title": "星尘一Aa",
+      "display": "星尘一Aa",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "星尘一Aa（简称星尘）是星球圈组织星尘阁的阁主；星尘阁原为星球共和阁的附属，2025年3月26日“326星尘一事变”中脱离星球共体系独立，后改名星尘新阁（XCNPN）。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.173761,
+      "url": "/wiki/xingChen1Aa"
+    },
+    {
+      "slug": "tianSuSan",
+      "title": "天宿三",
+      "display": "天宿三",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "天宿三是星球圈组织天宿阁（TSPN）的阁主。2025年7月，其在未通知昴星阁与星光阁两阁阁主的情况下，私自建立附属于昴星阁的附属组织与独立主群，引发“天宿独立事件”与星昴对峙；事件处理后，天宿阁被改造为星光阁基地之一。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.150964,
+      "url": "/wiki/tianSuSan"
+    },
+    {
+      "slug": "shiYi",
+      "title": "失忆",
+      "display": "失忆",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "失忆（账号名失忆ANMESIA，亦作AMNESIA）是星球阁成员、政治类燃剪创作者，曾参与2025年8月1日的S9SNS事件。",
+      "aliases": [
+        "失忆ANMESIA",
+        "AMNESIA"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.105752,
+      "url": "/wiki/shiYi"
+    },
+    {
+      "slug": "nineAlpha",
+      "title": "9'alpha",
+      "display": "9'alpha",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "9'alpha（亦作9’alpha）是星球阁新成员、政治类燃剪创作者，曾参与2025年8月1日的S9SNS事件，2026年8月2日退群。",
+      "aliases": [
+        "9’alpha"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.058182,
+      "url": "/wiki/nineAlpha"
+    },
+    {
+      "slug": "miGaoYang",
+      "title": "米高杨",
+      "display": "米高杨",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "米高杨（又称CESA、CESA.srpn、MiG-18米高杨，账号名米高杨Крутой.sr、米高杨MiG）是星球阁主群成员，常在主群参与日常聊天。据维护者确认，米高杨与主群中使用的“CESA”系列账号为同一人。",
+      "aliases": [
+        "CESA",
+        "CESA.srpn",
+        "CESA080929",
+        "MiG-18米高杨",
+        "MiG18-米高杨"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.0467048,
+      "url": "/wiki/miGaoYang"
+    },
+    {
+      "slug": "laoZe486",
+      "title": "老泽486",
+      "display": "老泽486",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "老泽486是星球阁主群成员，来自哈尔滨，常在主群参与日常聊天。其曾在群内展示自创的双星系统天文设定（K3v、K8v橙矮星、T0v褐矮星等），并在群名接力活动中完整复刻经典内部梗《SRPN危机》的长文本。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.026523,
+      "url": "/wiki/laoZe486"
+    },
+    {
+      "slug": "WBK",
+      "title": "WBK",
+      "display": "WBK",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "WBK是星球阁成员。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470097.9962227,
+      "url": "/wiki/WBK"
+    },
+    {
+      "slug": "jiuXue",
+      "title": "玖雪",
+      "display": "玖雪",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "玖雪是星球阁主群成员。2026年8月24日，Nsakrty公布新的高层安排，玖雪与轩辕十四一同出任“大管理员”，即主群统筹调度部负责人。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.0130305,
+      "url": "/wiki/jiuXue"
+    },
+    {
+      "slug": "lColEnant",
+      "title": "L-Col Enant.",
+      "display": "L-Col Enant.",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "L-Col Enant. 是星球阁成员。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470098.8787007,
+      "url": "/wiki/lColEnant"
+    },
+    {
+      "slug": "deltaCru",
+      "title": "δ Cru",
+      "display": "δ Cru",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "δ Cru 是星球阁成员。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470099.493116,
+      "url": "/wiki/deltaCru"
+    },
+    {
+      "slug": "shaYu",
+      "title": "鲨鱼",
+      "display": "鲨鱼",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "鲨鱼是星球阁主群成员，活跃于绘画与动画创作话题。其曾在群内与Acubens-A讨论Manim、Desmos等动画工具，计划共创光的反射折射相关视频。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.095777,
+      "url": "/wiki/shaYu"
+    },
+    {
+      "slug": "dunPaiZuoUY",
+      "title": "盾牌座UY",
+      "display": "盾牌座UY",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "盾牌座UY（群名片亦作盾牌座UY.SRPN）是星球阁主群成员，2026年前后活跃于主群日常聊天。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9708428,
+      "url": "/wiki/dunPaiZuoUY"
+    },
+    {
+      "slug": "canXiuLiu",
+      "title": "参宿六",
+      "display": "参宿六",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "参宿六（群名片Saiph-2参宿六）是星球阁主群成员，2026年前后活跃于主群日常聊天。2026年4月11日，其参与主群关于前后星球圈问题的长篇讨论，是当日参与者之一。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9385657,
+      "url": "/wiki/canXiuLiu"
+    },
+    {
+      "slug": "tianJinSi",
+      "title": "天津四",
+      "display": "天津四",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "天津四（群名片Deneb天津四，亦作Deneb天津四（FBJ））是星球阁早期成员，2021年前后活跃。据轩辕十四的个人回忆，其2021年进入Earth-2粉丝群后结识天津四等人，此后多次与天津四、青菜、Maugfy等好友进行《我的世界》生存联机。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.1490524,
+      "url": "/wiki/tianJinSi"
+    },
+    {
+      "slug": "kaiYang",
+      "title": "开阳·北斗六",
+      "display": "开阳·北斗六",
+      "category": "cat_人物",
+      "author": "",
+      "summary": "开阳·北斗六（亦作Mizar-开阳喵）是星球阁主群成员，星天阁方面的代表。2026年4月11日，其参与主群关于前后星球圈问题的长篇讨论；2026年8月，其在昴星阁QQ总部聊天中提供星天阁抖音主群与副群的人数信息。",
+      "aliases": [
+        "Mizar-开阳喵"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.016021,
+      "url": "/wiki/kaiYang"
+    },
+    {
       "slug": "DYCY",
       "title": "大眼苍蝇",
       "display": "大眼苍蝇",
@@ -894,9 +1220,11 @@
       "category": "cat_内容与现象",
       "author": "",
       "summary": "星球动画是星球主题动画视频类型及其圈层（\"星球动画圈\"）的称谓，其词义与评价在2022年以来经历了显著的转变历程：它起初是星球动画创作与圈子的中性称谓，2023年初起因网图堆砌、内容低俗（含涉黄）的视频爆火，被星球阁、planetball等组织和圈子用作贬称；2025年8月以后，…",
-      "aliases": [],
+      "aliases": [
+        "星球动画圈"
+      ],
       "search_aliases": [],
-      "mtime": 1792829899.9248073,
+      "mtime": 1796466423.9335825,
       "url": "/wiki/xqdh"
     },
     {
@@ -1051,6 +1379,18 @@
       "url": "/wiki/chuangzuoBantu"
     },
     {
+      "slug": "heidongWeiji",
+      "title": "黑洞危机",
+      "display": "黑洞危机",
+      "category": "cat_内容与现象",
+      "author": "",
+      "summary": "黑洞危机是星球阁成员Maugfy于2021年12月25日至2022年8月14日连载的星球动画系列，共43集及番外篇。该系列是星球阁早期代表作之一，与《腐化危机》《星球阁之力》等并列为2022—2023年星球圈的老梗。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9990664,
+      "url": "/wiki/heidongWeiji"
+    },
+    {
       "slug": "SC",
       "title": "星球圈",
       "display": "星球圈",
@@ -1085,7 +1425,7 @@
       "summary": "星球阁的审核制度是星球阁维持成员质量、维护组织水平的准入门槛体系。自 2019年6月 星球家族时期首次创立以来，审核制度经历了从固定试卷到随机生成、从单一总分到双卷分科、最终到完全取消试卷的完整演变历程。在其存在的四年多时间里，入阁试卷（考试）始终是星球阁最独特、最具辨识度的组织…",
       "aliases": [],
       "search_aliases": [],
-      "mtime": 1792829899.7702732,
+      "mtime": 1796470115.0858886,
       "url": "/wiki/reviewSystem"
     },
     {
@@ -1213,7 +1553,7 @@
         "PSPN"
       ],
       "search_aliases": [],
-      "mtime": 1792829899.1698961,
+      "mtime": 1796470115.0674093,
       "url": "/wiki/PSPN"
     },
     {
@@ -1297,6 +1637,54 @@
       "search_aliases": [],
       "mtime": 1792829899.8480875,
       "url": "/wiki/tiaoliEvolution"
+    },
+    {
+      "slug": "SRPNtiaoli",
+      "title": "星球阁条例",
+      "display": "星球阁条例",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星球阁条例（简称条例）是星球阁的根本性组织规范，规定组织性质、成员日常交流与视频创作的基本准则。现行版本为3.0.0 Alpha，于2026年2月13日随处罚条例一并发布；此前先后经历第二版（0.2）、0.5.2、1.0.4、2.5.0等版本。条例的版本沿革另见星球阁条例的演变，…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.128705,
+      "url": "/wiki/SRPNtiaoli"
+    },
+    {
+      "slug": "chufaTiaoli",
+      "title": "星球阁处罚条例",
+      "display": "星球阁处罚条例",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星球阁处罚条例（简称处罚条例）是星球阁依据《星球阁条例》对成员违规行为作出处理的规范性文件。现行版本为3.0.0 Alpha，与条例同于2026年2月13日发布；旧版备份页记载的处罚标准0.2.0对应条例版本2.4.0。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9541218,
+      "url": "/wiki/chufaTiaoli"
+    },
+    {
+      "slug": "memberRanks",
+      "title": "星球阁成员分类",
+      "display": "星球阁成员分类",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星球阁成员分类（全称星球阁成员分类（1.0.0））是星球阁说明各层级成员权利、职责与职位的规范性文件。文件按职位由高到低分为阁主、副阁主、审核员、主/分群群主、普通高层成员、普通成员六个层级，并规定高层投票与弹劾规则。文件前言特别说明，该分类“只是起到一个提醒、参考的作用”，并非…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.0437129,
+      "url": "/wiki/memberRanks"
+    },
+    {
+      "slug": "examBank",
+      "title": "星球阁入阁试卷题库",
+      "display": "星球阁入阁试卷题库",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星球阁入阁试卷题库是星球阁审核制度在2019年6月至2024年2月间使用的入阁考试题目与参考答案的存档。试卷由Nsakrty开发的试卷生成器随机生成，题库涵盖天文知识、道德判断与绘画／视频能力三部分；不同时期对“第几卷”的划分略有差异，本文按存档原卷标注整理。试卷制度已于2024…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470114.9788218,
+      "url": "/wiki/examBank"
     },
     {
       "slug": "votingSystem",
@@ -1705,6 +2093,135 @@
       "url": "/wiki/subsidiarySystem"
     },
     {
+      "slug": "aiXingGe",
+      "title": "矮星阁",
+      "display": "矮星阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "矮星阁（英文缩写 DFPN）是星球圈组织，2025年6月9日由鸟神星建立，成立当天即被昴星阁纳为附属，规模约45人。据《昴星阁历史》，矮星阁此后长期不活跃，是昴星阁“大跃进”时期盲目扩张附属的案例之一。",
+      "aliases": [
+        "DFPN"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470114.9194717,
+      "url": "/wiki/aiXingGe"
+    },
+    {
+      "slug": "boJiangGe",
+      "title": "波江阁",
+      "display": "波江阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "波江阁（英文缩写 ERID）是星球圈组织，2025年5月13日成为昴星阁的第一个附属阁，规模约44人。其加入标志着昴星阁附属体系的开始。",
+      "aliases": [
+        "ERID"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470114.9335792,
+      "url": "/wiki/boJiangGe"
+    },
+    {
+      "slug": "xingChenXinGe",
+      "title": "星尘新阁",
+      "display": "星尘新阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星尘新阁（英文缩写 XCNPN）是星球圈组织，前身为星球共和阁的附属星尘阁。2025年3月26日“326星尘一事变”中，星尘阁脱离星球共体系独立，后改名星尘新阁，阁主为星尘一Aa。",
+      "aliases": [
+        "XCNPN"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.1764195,
+      "url": "/wiki/xingChenXinGe"
+    },
+    {
+      "slug": "xingYunGe",
+      "title": "星云阁",
+      "display": "星云阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星云阁是星球圈组织，2024年2月12日由明沃在“二·一一叛乱”后成立，并加入星水阁。此后星云阁曾参与五行联盟／G7集团，现存资料记载有限。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.1905675,
+      "url": "/wiki/xingYunGe"
+    },
+    {
+      "slug": "xingShuiGe",
+      "title": "星水阁",
+      "display": "星水阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星水阁是星球圈组织，2024年1月由水益将粉丝群改造而成。1月26日，星水阁（时约416人）投票决定加入星联阁，但当晚科普君要求星联阁高层踢出星水阁，被拒后踢掉星联阁高层全部成员；几经波折后，2月8日鱼土迫于压力将星水阁移出星联。《水武合约》签订后，星水阁旗下两个群被改为军武阁群…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.180545,
+      "url": "/wiki/xingShuiGe"
+    },
+    {
+      "slug": "xingTianGe",
+      "title": "星天阁",
+      "display": "星天阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星天阁是星球圈组织，与星光阁系相关。据《昴星阁历史》，星光阁的天宿阁和星天阁均发生过“不良事件”；2026年，星天阁方面由开阳·北斗六（Mizar-开阳喵）代表，其抖音主群约205人、副群约95人。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.1835394,
+      "url": "/wiki/xingTianGe"
+    },
+    {
+      "slug": "tianBangGe",
+      "title": "天棓阁",
+      "display": "天棓阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "天棓阁是星球圈组织。2024年2月4日，天棓阁宣布组建“十阁联军”对军武阁发动全局战争；2月8日，十阁联军又有四阁加入，组成“十四阁联军”，军武阁主群同日被封。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.1460583,
+      "url": "/wiki/tianBangGe"
+    },
+    {
+      "slug": "xingTiGe",
+      "title": "星体阁",
+      "display": "星体阁",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "星体阁是星球圈组织。2024年8月10日，明沃对外招收了一个名为“星体阁”的加盟组织；除此之外，存档仅在其他组织列表中提及该名称，未保存更多细节。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.1865315,
+      "url": "/wiki/xingTiGe"
+    },
+    {
+      "slug": "qianYanShe",
+      "title": "前沿社",
+      "display": "前沿社",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "前沿社（后期相关组织亦称正弦社、前正弦社）是星球圈的大型联合组织。2026年1月11日，昴星阁与前沿社-前正弦社建立合作关系；3月29日，前沿社主席幻境发布“幻境理论”规划，核心成员洛雨稠召集临时议事会并告知昴宿一，幻境被移出高层，洛雨稠率多个联合社群脱离，前沿社因此基本解体；5…",
+      "aliases": [
+        "正弦社",
+        "前正弦社"
+      ],
+      "search_aliases": [],
+      "mtime": 1796470115.0711484,
+      "url": "/wiki/qianYanShe"
+    },
+    {
+      "slug": "qunJiFen",
+      "title": "群积分制度",
+      "display": "群积分制度",
+      "category": "cat_组织与制度",
+      "author": "",
+      "summary": "群积分制度是昴星阁于2025年5月24日由昴宿一与极光讨论后在抖音群发布的群成员行为规范与积分制度。QQ群因本身较为和平未采用该制度。制度在前期一定程度上减少了乱象，但总体未能有效起到维护群秩序的作用。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.077409,
+      "url": "/wiki/qunJiFen"
+    },
+    {
       "slug": "goldenAge",
       "title": "黄金时代",
       "display": "黄金时代",
@@ -1763,7 +2280,7 @@
       "summary": "LESH事件（Mr.Liu、Earth-1、石浪、海稻事件）是星球阁历史上破坏性最强、影响力最大的事件之一，与新智彗星事件紧密关联并共同构成了星球圈长达两年动乱的起点。该事件始于2023年1月3日新智彗星事件后，由Mr.Liu退阁并发布批判视频引发，随后迅速演变为大规模的内部争论…",
       "aliases": [],
       "search_aliases": [],
-      "mtime": 1792829899.1516364,
+      "mtime": 1796470115.0305998,
       "url": "/wiki/LESH"
     },
     {
@@ -1927,11 +2444,60 @@
       "author": "",
       "summary": "2025年高层分裂事件链（别名 E2-S9SNS-NK天白事件，见星球阁存档计划）是2025年星球阁内部围绕招新改革与创作立场对立而多次升级的一组连锁矛盾的合称，主要由三条支线构成：S9SNS事件（8月1日）、8·10事件（8月1日—11日）以及E2边缘化与Nsakrty—天白决…",
       "aliases": [
-        "E2-S9SNS-NK天白事件"
+        "E2-S9SNS-NK天白事件",
+        "高层分裂事件"
       ],
       "search_aliases": [],
-      "mtime": 1792829899.0475297,
+      "mtime": 1796466424.3077357,
       "url": "/wiki/2025HighLevelSplit"
+    },
+    {
+      "slug": "maoYaoEvent",
+      "title": "猫妖事件",
+      "display": "猫妖事件",
+      "category": "cat_历史事件",
+      "author": "",
+      "summary": "猫妖事件是2026年8月17日至18日发生的一起星球阁主群封禁事件。星联阁一级黑名单成员“爱喝硫酸的Venus-2”（V2）利用小号趁审核空档加入星球阁主群，在群内“发酒疯”，并于凌晨管理员下线时发送呕吐物、不良语音等引人不适内容，随后举报自己发送的违规信息，导致主群被封禁；时任…",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.0397735,
+      "url": "/wiki/maoYaoEvent"
+    },
+    {
+      "slug": "tongmengHui",
+      "title": "同盟会",
+      "display": "同盟会",
+      "category": "cat_历史事件",
+      "author": "",
+      "summary": "同盟会是LESH事件期间成立的反星球阁组织。2023年1月30日，Mr.Liu、Earth-1、石浪、海稻四人因言行过激违反星球阁条例被踢出后，联合成立同盟会，以对抗星球阁为明确目标；2023年2月下旬，随着事件平息与成员陆续回归或退出，同盟会逐渐瓦解。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.155851,
+      "url": "/wiki/tongmengHui"
+    },
+    {
+      "slug": "shiGeLianJun",
+      "title": "十阁联军",
+      "display": "十阁联军",
+      "category": "cat_历史事件",
+      "author": "",
+      "summary": "十阁联军是2024年2月4日由天棓阁宣布组建的星球圈组织联合体，目标是对军武阁发动全局战争。2月8日，十阁联军又有四阁加入，组成“十四阁联军”，军武阁主群同日被封。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.0987706,
+      "url": "/wiki/shiGeLianJun"
+    },
+    {
+      "slug": "shiSiGe",
+      "title": "十四阁联军",
+      "display": "十四阁联军",
+      "category": "cat_历史事件",
+      "author": "",
+      "summary": "十四阁联军是2024年2月8日由十阁联军扩编而成的星球圈组织联合体。当日十阁联军又有四阁加入，遂称“十四阁联军”；同日军武阁主群被封，极光介入促成春节三天停战。",
+      "aliases": [],
+      "search_aliases": [],
+      "mtime": 1796470115.101763,
+      "url": "/wiki/shiSiGe"
     },
     {
       "slug": "groupLifeCycle",
@@ -1976,9 +2542,12 @@
       "category": "cat_议题分析",
       "author": "",
       "summary": "转型运动的制约因素是指2024年8月至2026年间，在星球阁转型运动推进过程中，对其发展速度、方向和可持续性产生阻滞作用的一系列内部与外部因素。转型运动虽然使星球阁摆脱了2023年以来因星球圈低质低俗化导致的发展停滞，实现了流量和粉丝数的强势回升，但其推进过程中面临着同质化危机、…",
-      "aliases": [],
+      "aliases": [
+        "同质化危机",
+        "内容同质化"
+      ],
       "search_aliases": [],
-      "mtime": 1792829899.7642336,
+      "mtime": 1796466424.8149135,
       "url": "/wiki/resistance"
     },
     {
@@ -2076,7 +2645,7 @@
       "summary": "星球阁的治理模式变迁是星球阁组织制度研究的核心议题之一，分析时间范围为2019年3月（星球家族建立）—2026年8月，研究对象为星球阁决策方式、权力结构与职位的演变。核心发现是：星球阁治理模式经历了族长制—阁主制—双阁主/交替制—高层共同决策制—阁主制恢复五个阶段；决策方式由初期…",
       "aliases": [],
       "search_aliases": [],
-      "mtime": 1792829899.6076343,
+      "mtime": 1796470114.989269,
       "url": "/wiki/governance"
     },
     {
@@ -2214,62 +2783,5 @@
       "url": "/wiki/biechengYilan"
     }
   ],
-  "recent_entries": [
-    {
-      "slug": "CAS",
-      "display": "中文天文协会",
-      "url": "/wiki/CAS",
-      "mtime": 1792829899.1075177,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "CASwiki",
-      "display": "中文天文wiki",
-      "url": "/wiki/CASwiki",
-      "mtime": 1792829899.1105418,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "DYCY",
-      "display": "大眼苍蝇",
-      "url": "/wiki/DYCY",
-      "mtime": 1792829899.1195204,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "Jceair",
-      "display": "Jceair（AXTLK）",
-      "url": "/wiki/Jceair",
-      "mtime": 1792829899.143643,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "PSPN",
-      "display": "昴星阁",
-      "url": "/wiki/PSPN",
-      "mtime": 1792829899.1698961,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "SRAP",
-      "display": "星球阁存档计划",
-      "url": "/wiki/SRAP",
-      "mtime": 1792830457.2580993,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "SRAPMethod",
-      "display": "SRAP的方法论与编纂原则",
-      "url": "/wiki/SRAPMethod",
-      "mtime": 1792829961.347612,
-      "mtime_date": "2026-10-24"
-    },
-    {
-      "slug": "SRPN",
-      "display": "星球阁",
-      "url": "/wiki/SRPN",
-      "mtime": 1792829899.2368107,
-      "mtime_date": "2026-10-24"
-    }
-  ]
+  "recent_entries": []
 }

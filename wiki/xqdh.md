@@ -2,6 +2,7 @@
 customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
   <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球动画
+aliases: 星球动画圈
 description: 星球主题动画视频类型及其圈层的称谓，其词义与评价自2022年以来经历了从中性圈名、贬义标签到转型正面化的显著转变，各方至今仍存争议。
 ---
 

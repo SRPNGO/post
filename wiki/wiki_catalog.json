@@ -188,6 +188,106 @@
         {
           "slug": "lanmei",
           "display": "蓝莓"
+        },
+        {
+          "slug": "guShenXing",
+          "display": "谷神星"
+        },
+        {
+          "slug": "shanshuoYekong",
+          "display": "闪烁夜空"
+        },
+        {
+          "slug": "beiShate",
+          "display": "北沙特"
+        },
+        {
+          "slug": "yiZiDongHua",
+          "display": "一字动画"
+        },
+        {
+          "slug": "qingBai",
+          "display": "清白"
+        },
+        {
+          "slug": "gliese229",
+          "display": "格利泽229"
+        },
+        {
+          "slug": "chuanDiZuoEV",
+          "display": "船底座EV"
+        },
+        {
+          "slug": "chuanDiZuoHR",
+          "display": "船底座HR"
+        },
+        {
+          "slug": "R136A1",
+          "display": "R136A1"
+        },
+        {
+          "slug": "maoXiuEr",
+          "display": "昴宿二"
+        },
+        {
+          "slug": "xingChen1Aa",
+          "display": "星尘一Aa"
+        },
+        {
+          "slug": "tianSuSan",
+          "display": "天宿三"
+        },
+        {
+          "slug": "shiYi",
+          "display": "失忆"
+        },
+        {
+          "slug": "nineAlpha",
+          "display": "9'alpha"
+        },
+        {
+          "slug": "miGaoYang",
+          "display": "米高杨"
+        },
+        {
+          "slug": "laoZe486",
+          "display": "老泽486"
+        },
+        {
+          "slug": "WBK",
+          "display": "WBK"
+        },
+        {
+          "slug": "jiuXue",
+          "display": "玖雪"
+        },
+        {
+          "slug": "lColEnant",
+          "display": "L-Col Enant."
+        },
+        {
+          "slug": "deltaCru",
+          "display": "δ Cru"
+        },
+        {
+          "slug": "shaYu",
+          "display": "鲨鱼"
+        },
+        {
+          "slug": "dunPaiZuoUY",
+          "display": "盾牌座UY"
+        },
+        {
+          "slug": "canXiuLiu",
+          "display": "参宿六"
+        },
+        {
+          "slug": "tianJinSi",
+          "display": "天津四"
+        },
+        {
+          "slug": "kaiYang",
+          "display": "开阳·北斗六"
         }
       ]
     },
@@ -335,6 +435,10 @@
         {
           "slug": "chuangzuoBantu",
           "display": "星球阁创作版图"
+        },
+        {
+          "slug": "heidongWeiji",
+          "display": "黑洞危机"
         }
       ]
     },
@@ -418,6 +522,22 @@
         {
           "slug": "tiaoliEvolution",
           "display": "星球阁条例的演变"
+        },
+        {
+          "slug": "SRPNtiaoli",
+          "display": "星球阁条例"
+        },
+        {
+          "slug": "chufaTiaoli",
+          "display": "星球阁处罚条例"
+        },
+        {
+          "slug": "memberRanks",
+          "display": "星球阁成员分类"
+        },
+        {
+          "slug": "examBank",
+          "display": "星球阁入阁试卷题库"
         },
         {
           "slug": "votingSystem",
@@ -534,6 +654,46 @@
         {
           "slug": "subsidiarySystem",
           "display": "附属制度"
+        },
+        {
+          "slug": "aiXingGe",
+          "display": "矮星阁"
+        },
+        {
+          "slug": "boJiangGe",
+          "display": "波江阁"
+        },
+        {
+          "slug": "xingChenXinGe",
+          "display": "星尘新阁"
+        },
+        {
+          "slug": "xingYunGe",
+          "display": "星云阁"
+        },
+        {
+          "slug": "xingShuiGe",
+          "display": "星水阁"
+        },
+        {
+          "slug": "xingTianGe",
+          "display": "星天阁"
+        },
+        {
+          "slug": "tianBangGe",
+          "display": "天棓阁"
+        },
+        {
+          "slug": "xingTiGe",
+          "display": "星体阁"
+        },
+        {
+          "slug": "qianYanShe",
+          "display": "前沿社"
+        },
+        {
+          "slug": "qunJiFen",
+          "display": "群积分制度"
         }
       ]
     },
@@ -613,6 +773,22 @@
         {
           "slug": "2025HighLevelSplit",
           "display": "2025年高层分裂事件链"
+        },
+        {
+          "slug": "maoYaoEvent",
+          "display": "猫妖事件"
+        },
+        {
+          "slug": "tongmengHui",
+          "display": "同盟会"
+        },
+        {
+          "slug": "shiGeLianJun",
+          "display": "十阁联军"
+        },
+        {
+          "slug": "shiSiGe",
+          "display": "十四阁联军"
         }
       ]
     },

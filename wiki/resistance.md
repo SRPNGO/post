@@ -2,6 +2,7 @@
 customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
   <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 转型运动的制约因素
+aliases: 同质化危机, 内容同质化
 description: 2024年8月至2026年间，对星球阁转型运动发展产生阻滞作用的内部与外部因素。
 ---
 
