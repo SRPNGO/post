@@ -498,18 +498,7 @@ def build_index():
         })
         shards[f'index/{len(cat_meta) - 1}.json'] = payload
 
-    # 检索用的紧凑条目：标题、展示名、别名、分类、链接、类型
-    compact = []
-    for e in entries:
-        compact.append({
-            's': e['slug'],
-            'd': e['display'],
-            'a': _dedup((e.get('aliases') or []) + (e.get('search_aliases') or []))[:6],
-            'c': e['category'],
-            'u': e['url'],
-            'k': e.get('kind', 'wiki'),
-        })
-
+    # 元数据只放分类与计数：条目按分片加载，加载多少就能看到、检索到多少
     result = {
         'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         'category_order': [c['id'] for c in cat_meta],
@@ -520,7 +509,7 @@ def build_index():
             'link': sum(1 for e in entries if e.get('kind') == 'link'),
             'total': len(entries),
         },
-        'entries': compact,
+        'entries': [],
     }
     return result, shards
 

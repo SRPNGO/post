@@ -610,8 +610,6 @@
           <p>
             这里是星球阁 Wiki 与文章区的统一入口。
           </p>
-          <p>Wiki 条目按类别排在前面，投稿文章在后续的“文章区”。虽然是非官方文档汇总站，但我们也对官网各页进行了统一的索引，它们单独列在最后的“官方站”分区。
-            </p>
             <p>你可以直接在页面顶部的搜索框按名称、别名或关键词检索，结果会同时列出条目、原文与外链；也可以向下逐个分类浏览。</p>
           <div class="stat-row" id="statRow">
             <!-- 动态：条目总数 / 分类数 / 最近更新说明 -->
@@ -623,6 +621,7 @@
           <div class="qline">
             搜索关键词：<b id="searchKw"></b> · 找到
             <b id="searchCount">0</b> 条结果
+            <span id="searchScope" style="color:var(--wiki-muted)"></span>
           </div>
           <div class="wiki-filter-chips" id="filterChips">
             <!-- 分类筛选 chips（动态） -->
@@ -761,7 +760,8 @@
 
         function renderStats(index) {
           const catCount = Object.keys(index.categories || {}).length;
-          const total = (index.entries || []).length;
+          const loaded = (index.entries || []).length;
+          const total = (index.counts && index.counts.total) || loaded;
           const authorCount = new Set(
             (index.entries || [])
               .map((e) => (e.author || "").trim())
@@ -771,7 +771,7 @@
             (e) => e.aliases && e.aliases.length,
           ).length;
           $("#statRow").innerHTML = `
-            <span>📚 <b>${total}</b> 个条目</span>
+            <span>📚 <b>${loaded}</b> / ${total} 个条目已加载</span>
             <span>🗂 <b>${catCount}</b> 个分类</span>
             <span>🏷 <b>${withAliases}</b> 个条目含别名</span>
             ${authorCount ? `<span>✍️ <b>${authorCount}</b> 位作者</span>` : ""}
@@ -854,6 +854,18 @@
         }
 
         function renderCategorySection(cid, catName, entries) {
+          const meta =
+            (state.index && state.index.categories && state.index.categories[cid]) ||
+            null;
+          if (!entries.length && meta && meta.file && !loadedCats[cid]) {
+            const n = meta.count || 0;
+            return `
+              <section class="wiki-category" id="${escapeHtml(cid)}">
+                <h2>${escapeHtml(catName)}<span class="count-pill">${n} 个条目</span></h2>
+                <p style="color:var(--wiki-muted);margin:8px 0">滚动到此处会自动加载，也可 <a href="#" data-load-cat="${escapeHtml(cid)}">立即加载</a>。</p>
+              </section>
+            `;
+          }
           if (state.viewMode === "list") {
             const items = entries.map((e) => renderEntryListItem(e, "")).join("");
             return `
@@ -1114,6 +1126,15 @@
           list.sort((a, b) => b.s - a.s);
           const resultBox = $("#searchResultContainer");
           $("#searchCount").textContent = list.length;
+          const loaded = (state.index.entries || []).length;
+          const total = (state.index.counts && state.index.counts.total) || loaded;
+          const scope = $("#searchScope");
+          if (scope) {
+            scope.textContent =
+              loaded < total
+                ? `（当前仅检索已加载的 ${loaded}/${total} 条，继续往下滚动或返回列表可加载更多）`
+                : "";
+          }
           if (!list.length) {
             resultBox.innerHTML = `<div class="wiki-empty">
               没有找到与「<b>${escapeHtml(kw)}</b>」匹配的条目。<br />
@@ -1394,19 +1415,15 @@
             );
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const data = await resp.json();
-            const map = Object.create(null);
+            const have = new Set(state.index.entries.map((e) => e.slug));
             (data.entries || []).forEach((e) => {
-              map[e.slug] = e;
-            });
-            state.index.entries.forEach((e) => {
-              const full = map[e.slug];
-              if (!full) return;
-              e.summary = full.summary || "";
-              e.author = full.author || "";
-              e.mtime = full.mtime || 0;
+              if (have.has(e.slug)) return;
+              e.category = e.category || cid;
+              state.index.entries.push(e);
             });
             loadedCats[cid] = true;
             renderCategories(state.index);
+            renderStats(state.index);
             observeSections();
             applySearchView();
           } catch (err) {
@@ -1439,15 +1456,16 @@
           observeSections();
         }
 
-        // 空闲时按顺序补齐剩余分片，保证搜索摘要完整；不阻塞首屏
-        function idleLoadRest(delay) {
-          const order = (state.index && state.index.category_order) || [];
-          const next = order.find((cid) => !loadedCats[cid]);
-          if (!next) return;
-          setTimeout(() => {
-            loadShard(next).then(() => idleLoadRest(260));
-          }, delay);
-        }
+        // 占位块里的“立即加载”：手动触发某个分类的分片
+        document.addEventListener("click", (ev) => {
+          const a =
+            ev.target && ev.target.closest
+              ? ev.target.closest("[data-load-cat]")
+              : null;
+          if (!a) return;
+          ev.preventDefault();
+          loadShard(a.getAttribute("data-load-cat"));
+        });
 
         function applyLoadedIndex(data, sourceHint) {
           if (!data || !Array.isArray(data.entries)) {
@@ -1487,9 +1505,8 @@
             const short =
               (meta.counts ? meta.counts.total : data.entries.length) + " 条";
             applyLoadedIndex(data, "分段索引 · " + short);
-            // 首屏优先：前两个分类立刻加载，其余交给滚动与空闲加载
+            // 首屏优先：前两个分类立刻加载，其余滚动到再加载
             (data.category_order || []).slice(0, 2).forEach(loadShard);
-            idleLoadRest(800);
           } catch (e) {
             // 降级：本地 file:// 直接打开（或 JSON 缺失）时，改用整份快照渲染
             try {
