@@ -862,7 +862,7 @@
             return `
               <section class="wiki-category" id="${escapeHtml(cid)}">
                 <h2>${escapeHtml(catName)}<span class="count-pill">${n} 个条目</span></h2>
-                <p style="color:var(--wiki-muted);margin:8px 0">滚动到此处会自动加载，也可 <a href="#" data-load-cat="${escapeHtml(cid)}">立即加载</a>。</p>
+                <p style="color:var(--wiki-muted);margin:8px 0">该分类正在加载…</p>
               </section>
             `;
           }
@@ -1363,9 +1363,12 @@
 
         // ---------- 分段索引：元数据（紧凑）+ 分类分片（含摘要） ----------
         const SHARD_BASE = "wiki/";
+        const SHARD_CONCURRENCY = 3;
         const loadedCats = Object.create(null);
         const pendingCats = Object.create(null);
-        let sectionObserver = null;
+        let shardQueue = [];
+        let activeShards = 0;
+        const retriedShards = Object.create(null);
         let snapshotMode = false;
 
         // 把新的分段索引结构转成页面原有渲染所需的结构
@@ -1415,57 +1418,65 @@
             );
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const data = await resp.json();
-            const have = new Set(state.index.entries.map((e) => e.slug));
+            const have = new Set(
+              state.index.entries.map((e) => (e.kind || "wiki") + ":" + e.slug),
+            );
             (data.entries || []).forEach((e) => {
-              if (have.has(e.slug)) return;
+              const key = (e.kind || "wiki") + ":" + e.slug;
+              if (have.has(key)) return;
+              have.add(key);
               e.category = e.category || cid;
               state.index.entries.push(e);
             });
             loadedCats[cid] = true;
-            renderCategories(state.index);
+            patchCategory(cid);
             renderStats(state.index);
-            observeSections();
             applySearchView();
           } catch (err) {
             console.warn("[index] 分片加载失败", cid, err);
+            // 网络抖动时自动重试一次，避免某个分类永久空着
+            if (!retriedShards[cid]) {
+              retriedShards[cid] = true;
+              setTimeout(() => loadShard(cid), 1200);
+            }
           } finally {
             delete pendingCats[cid];
           }
         }
 
-        function observeSections() {
-          if (!sectionObserver) return;
-          sectionObserver.disconnect();
-          document.querySelectorAll("section.wiki-category").forEach((s) => {
-            if (!loadedCats[s.id]) sectionObserver.observe(s);
-          });
+        // 只重绘刚到达的那个分类，避免整页重排造成闪烁
+        function patchCategory(cid) {
+          const el = document.getElementById(cid);
+          const cat = state.index && state.index.categories[cid];
+          if (!el || !cat) return;
+          const entries = state.index.entries.filter((e) => e.category === cid);
+          el.outerHTML = renderCategorySection(cid, cat.name, entries);
         }
 
-        function setupSectionObserver() {
-          if (!("IntersectionObserver" in window)) return;
-          sectionObserver = new IntersectionObserver(
-            (list) => {
-              list.forEach((en) => {
-                if (!en.isIntersecting) return;
-                sectionObserver.unobserve(en.target);
-                loadShard(en.target.id);
-              });
-            },
-            { rootMargin: "240px 0px" },
-          );
-          observeSections();
+        // 分片按顺序分批并发加载：来一批渲染一批，不需要用户滚动
+        function pumpShards() {
+          while (activeShards < SHARD_CONCURRENCY && shardQueue.length) {
+            const cid = shardQueue.shift();
+            if (loadedCats[cid] || pendingCats[cid]) continue;
+            activeShards++;
+            loadShard(cid).finally(() => {
+              activeShards--;
+              pumpShards();
+            });
+          }
         }
 
-        // 占位块里的“立即加载”：手动触发某个分类的分片
-        document.addEventListener("click", (ev) => {
-          const a =
-            ev.target && ev.target.closest
-              ? ev.target.closest("[data-load-cat]")
-              : null;
-          if (!a) return;
-          ev.preventDefault();
-          loadShard(a.getAttribute("data-load-cat"));
-        });
+        function startShardLoading(order) {
+          if (snapshotMode) return;
+          shardQueue = (order || []).slice();
+          // 首批单独请求，不与后续分片抢带宽，保证弱网下也能最快出条目
+          const first = shardQueue.shift();
+          if (first) {
+            loadShard(first).finally(pumpShards);
+          } else {
+            pumpShards();
+          }
+        }
 
         function applyLoadedIndex(data, sourceHint) {
           if (!data || !Array.isArray(data.entries)) {
@@ -1489,7 +1500,7 @@
             sideFoot.appendChild(mark);
           }
           applySearchView();
-          if (!snapshotMode) setupSectionObserver();
+          startShardLoading(data.category_order);
           loadBackstageIndex();
         }
 
@@ -1505,8 +1516,6 @@
             const short =
               (meta.counts ? meta.counts.total : data.entries.length) + " 条";
             applyLoadedIndex(data, "分段索引 · " + short);
-            // 首屏优先：前两个分类立刻加载，其余滚动到再加载
-            (data.category_order || []).slice(0, 2).forEach(loadShard);
           } catch (e) {
             // 降级：本地 file:// 直接打开（或 JSON 缺失）时，改用整份快照渲染
             try {
@@ -1564,6 +1573,7 @@
     </script>
     <script
       src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"
+      async
       defer></script>
   </body>
 </html>
