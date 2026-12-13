@@ -747,15 +747,16 @@
           order.forEach((cid) => {
             const cat = catMap[cid];
             if (!cat) return;
-            const count = countByCat[cid] || 0;
+            const count =
+              cat.count != null ? cat.count : countByCat[cid] || 0;
             html += `<li><a href="#${cid}">${escapeHtml(cat.name)}<span class="count">${count}</span></a></li>`;
           });
           html += `<li><a href="#search-top" id="jumpSearchLink">🔍 搜索</a></li>`;
           html += `<li><a href="#" id="randomPageLink">🎲 随机条目</a></li>`;
           ul.innerHTML = html;
-          $("#sideTotalCount").textContent = index.entries
-            ? index.entries.length
-            : 0;
+          const declared =
+            (index.counts && index.counts.total) || (index.entries || []).length;
+          $("#sideTotalCount").textContent = declared;
         }
 
         function renderStats(index) {
