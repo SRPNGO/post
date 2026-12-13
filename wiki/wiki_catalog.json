@@ -288,6 +288,58 @@
         {
           "slug": "kaiYang",
           "display": "开阳·北斗六"
+        },
+        {
+          "slug": "keXueShang",
+          "display": "科学商所长"
+        },
+        {
+          "slug": "xueLei",
+          "display": "血泪"
+        },
+        {
+          "slug": "taiYangXi",
+          "display": "太阳系"
+        },
+        {
+          "slug": "dingGe",
+          "display": "丁哥"
+        },
+        {
+          "slug": "acanBR",
+          "display": "阿参BR"
+        },
+        {
+          "slug": "taoShiSi",
+          "display": "桃十四"
+        },
+        {
+          "slug": "biLinXingB2",
+          "display": "比邻星b-2"
+        },
+        {
+          "slug": "Rice",
+          "display": "Rice"
+        },
+        {
+          "slug": "tianGuanKeXing",
+          "display": "天关客星"
+        },
+        {
+          "slug": "qingYe",
+          "display": "清野"
+        },
+        {
+          "slug": "tianTiJun",
+          "display": "天体君"
+        },
+        {
+          "slug": "Zalume",
+          "display": "Zalume(Zhang)"
+        },
+        {
+          "slug": "tuXingBaNaDe",
+          "display": "土星巴纳德"
         }
       ]
     },
@@ -439,6 +491,10 @@
         {
           "slug": "heidongWeiji",
           "display": "黑洞危机"
+        },
+        {
+          "slug": "PG2",
+          "display": "行星生成器2"
         }
       ]
     },
@@ -694,6 +750,54 @@
         {
           "slug": "qunJiFen",
           "display": "群积分制度"
+        },
+        {
+          "slug": "zzb",
+          "display": "星球阁组织部"
+        },
+        {
+          "slug": "zhubu",
+          "display": "星球阁主群部"
+        },
+        {
+          "slug": "adminOffice",
+          "display": "管理员处"
+        },
+        {
+          "slug": "SRPCL",
+          "display": "SRPCL"
+        },
+        {
+          "slug": "ziyouShequn",
+          "display": "星球阁自由社群"
+        },
+        {
+          "slug": "yinyouQun",
+          "display": "音游交流群"
+        },
+        {
+          "slug": "SRCY",
+          "display": "星球化学"
+        },
+        {
+          "slug": "SRON",
+          "display": "星球观测"
+        },
+        {
+          "slug": "SRPY",
+          "display": "星球摄影"
+        },
+        {
+          "slug": "SRPB",
+          "display": "波兰星球"
+        },
+        {
+          "slug": "newStarClan",
+          "display": "新星球家族"
+        },
+        {
+          "slug": "guanzhiTiaoli",
+          "display": "《星球阁主群及附属群聊管制一般条例》"
         }
       ]
     },
@@ -789,6 +893,18 @@
         {
           "slug": "shiSiGe",
           "display": "十四阁联军"
+        },
+        {
+          "slug": "powerTransfer2026",
+          "display": "2026年主群权力交接"
+        },
+        {
+          "slug": "huaiyiEvent",
+          "display": "怀壹事件"
+        },
+        {
+          "slug": "xingwuTiaoyue",
+          "display": "星武互不侵犯条约"
         }
       ]
     },

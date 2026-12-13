@@ -4,11 +4,10 @@ Wiki 主页条目索引生成器
 ========================
 
 功能：
-  1. 读取 wiki/wiki_catalog.json 中的分类目录（分类 + 条目 slug + 显示名），决定每个条目的分类顺序与显示名
-  2. 扫描 wiki/ 目录下所有 .md 条目文件，从 YAML frontmatter 读取 title，首段摘取 140 字摘要
-  3. 输出 wiki/wiki_index.json：{categories, entries}，供 wiki_intro.html 在线 fetch 读取
-  4. 同步输出 wiki/wiki_index_snapshot.js：把索引挂在 window.WIKI_INDEX_SNAPSHOT 上，
-     作为 fetch JSON 失败时的兜底（例如直接 file:// 打开 HTML 时），让页面始终能渲染。
+  1. 读取 wiki/wiki_catalog.json 中的分类目录，决定每个 wiki 条目的分类顺序与显示名
+  2. 扫描 wiki/*.md 与 docs/ 下的文章，从 YAML frontmatter 读取标题，首段摘取 140 字摘要
+  3. 输出 wiki/wiki_index.json：分类清单 + 检索用紧凑条目（不含摘要），供首页与搜索使用
+  4. 输出 wiki/index/<n>.json：按分类切分的数据分片，带内容哈希版本，供首页按需分段加载
 
 说明：
   - 分类与排序完全由 wiki_catalog.json 决定（手改该文件即可调整分类/顺序/显示名）。
@@ -24,56 +23,57 @@ import re
 import json
 import sys
 import datetime
-import subprocess
+import hashlib
 from html import escape
 
 # 脚本位于根目录 scripts/ 下，wiki 目录在 scripts 的上一级
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 WIKI_DIR = os.path.join(PROJECT_ROOT, 'wiki')
+DOCS_DIR = os.path.join(PROJECT_ROOT, 'docs')
 CATALOG_JSON = os.path.join(WIKI_DIR, 'wiki_catalog.json')
 OUT_JSON = os.path.join(WIKI_DIR, 'wiki_index.json')
-OUT_JS   = os.path.join(WIKI_DIR, 'wiki_index_snapshot.js')
+OUT_DIR = os.path.join(WIKI_DIR, 'index')
+
+# 文章区（docs/）分组：文件名 → 分组名。未列出的默认归入「星球圈相关」。
+DOC_GROUPS = {
+    'SRP-PL': '技术与规范',
+    'ptcd': '技术与规范',
+    'tutorial': '技术与规范',
+    'zrmfzm': '技术与规范',
+    'rsc': '城市介绍',
+    'sls': '城市介绍',
+    'jyr': '城市介绍',
+    'top': '其他',
+    'transformAnalyzing': '其他',
+    'transformation': '其他',
+    'conflictRes': '其他',
+}
+DOC_GROUP_ORDER = ['星球圈相关', '技术与规范', '城市介绍', '其他']
+
+# 官网（srpn.top）固定外链：不抓取正文，只挂标题、简介与外链，单独成一个分类。
+EXTERNAL_SITE_NAME = '官方站 · 星球阁官网（外链）'
+EXTERNAL_SITE_ID = 'ext_srpn'
+EXTERNAL_LINKS = [
+    ('星球阁官网首页', '官网入口：组织简介、成员名单、加入方式与基本数据。', 'https://srpn.top/'),
+    ('星球阁历史', '官方通史，从2019年建阁讲起，按年份分章。', 'https://srpn.top/srpn/history'),
+    ('星球阁时间轴', '按日期排列的大事记，适合快速定位事件发生时间。', 'https://srpn.top/srpn/timeline.html'),
+    ('星球阁成员分类', '阁主、副阁主、管理员等职务层级的官方说明。', 'https://srpn.top/srpn/memClass'),
+    ('星球阁主群管理员行事规则', '主群管理员的职责边界与日常操作规范。', 'https://srpn.top/srpn/moderatorRule'),
+    ('星球阁现行条例', '现行《星球阁主群及附属群聊管制一般条例》全文。', 'https://srpn.top/srpn/TL.html'),
+    ('星球阁旧版条例备份页', '已废止的《星球阁条例》历代版本存档，仅作查证。', 'https://srpn.top/srpn/TL_old.html'),
+    ('星球阁处罚条例', '随《星球阁条例》废止的处罚条例，页面保留废止说明与历史条款。', 'https://srpn.top/srpn/violations'),
+    ('星球阁旧处罚条例备份页', '旧版处罚条例与历史处罚标准存档。', 'https://srpn.top/srpn/violations_old.html'),
+    ('星球阁的附属组织', '分组织总览：星球地理等分支的定位与现状。', 'https://srpn.top/affiliateed/affiliateed'),
+    ('星球地理', '分组织星球地理（SRPG）的介绍页。', 'https://srpn.top/affiliateed/srpg'),
+    ('星球阁的代表作品', '成员代表作品的官方展示页。', 'https://srpn.top/masterpiece.html'),
+    ('测试页面', '官网的测试页（/test），放的是《星球阁历史》三版文本的逐段差异对照，草稿性质，不作正式条目。', 'https://srpn.top/test'),
+    ('网页统计页面', '官网访问量统计。', 'https://srpn.top/traffic.html'),
+]
+# docs/ 下不作为文章收录的文件（首页、模板等）
+DOC_EXCLUDE = {'index', 'wiki_intro', 'README'} 
 
 EXCLUDE_SLUGS = {'wiki_intro'}
-
-
-def get_git_recent(max_commits=2):
-    """取最近 max_commits 笔 git 提交中发生变动的 wiki 条目，作为"近期更新"来源。
-
-    语义：近期更新 = 本次与上次提交里改动/新增过的条目，而不是文件 mtime
-    （批量构建/脚本改写会让大量 mtime 同时变化，导致"最近更新"失真）。
-
-    返回: [{'slug': str, 'date': 'YYYY-MM-DD'}], 按提交新旧排序、同提交内
-    按 git 报告顺序；git 不可用、无提交或非 wiki 变更时返回 []。
-    """
-    items = []
-    seen = set()
-    try:
-        for i in range(max_commits):
-            proc = subprocess.run(
-                ['git', '-C', PROJECT_ROOT, 'log', '--max-count=1', '--skip', str(i),
-                 '--pretty=format:%aI', '--name-only'],
-                capture_output=True, text=True, encoding='utf-8', timeout=15,
-            )
-            lines = proc.stdout.splitlines()
-            if not lines:
-                continue
-            date = ''
-            if lines[0][:10] and lines[0][4] == '-' and lines[0][7] == '-':
-                date = lines[0][:10]  # 作者时间戳的 YYYY-MM-DD
-            for ln in lines[1:]:
-                ln = ln.strip()
-                if not ln.endswith('.md'):
-                    continue
-                slug = os.path.splitext(os.path.basename(ln))[0]
-                if slug in seen:
-                    continue
-                seen.add(slug)
-                items.append({'slug': slug, 'date': date})
-    except Exception:
-        return []
-    return items
 
 
 def extract_frontmatter_and_body(content):
@@ -304,6 +304,106 @@ def _is_valid_alias(b, title):
     return True
 
 
+def _strip_html(text):
+    text = re.sub(r'<script[\s\S]*?</script>', ' ', text, flags=re.I)
+    text = re.sub(r'<style[\s\S]*?</style>', ' ', text, flags=re.I)
+    text = re.sub(r'<[^>]+>', ' ', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def scan_docs():
+    """扫描 docs/ 下的 .md 与 .html，生成文章区条目。
+
+    文章区按 DOC_GROUPS 分成四组，分类 id 为 art_<分组名>，排在 wiki 分类之后。
+    返回 (articles, group_categories)；articles 中的 entry 与 wiki 条目同构。
+    """
+    articles = []
+    if not os.path.isdir(DOCS_DIR):
+        return articles, []
+    files = sorted(os.listdir(DOCS_DIR))
+    for fname in files:
+        ext = os.path.splitext(fname)[1].lower()
+        if ext not in ('.md', '.html'):
+            continue
+        slug = os.path.splitext(fname)[0]
+        if slug in DOC_EXCLUDE:
+            continue
+        path = os.path.join(DOCS_DIR, fname)
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                content = f.read()
+        except Exception:
+            continue
+        title, author, summary = '', '', ''
+        if ext == '.md':
+            fm, body = extract_frontmatter_and_body(content)
+            title = fm.get('title') or slug
+            author = fm.get('author', '')
+            summary = fm.get('description', '') or extract_summary(body)
+        else:
+            m = re.search(r'<title[^>]*>([\s\S]*?)</title>', content, re.I)
+            title = _strip_html(m.group(1)) if m else ''
+            if not title:
+                m = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', content, re.I)
+                title = _strip_html(m.group(1)) if m else slug
+            m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)', content, re.I)
+            summary = m.group(1) if m else ''
+            if not summary:
+                m = re.search(r'<p[^>]*>([\s\S]*?)</p>', content, re.I)
+                summary = _strip_html(m.group(1)) if m else ''
+        if len(summary) > 140:
+            summary = summary[:140] + '…'
+        group = DOC_GROUPS.get(slug, '星球圈相关')
+        if group not in DOC_GROUP_ORDER:
+            group = '其他'
+        url = f'/docs/{slug}.html' if ext == '.html' else f'/docs/{slug}'
+        # 文章按文件名倒序以外的方式排序：交给前端按标题排，这里保持稳定顺序
+        try:
+            mtime = os.path.getmtime(path)
+        except Exception:
+            mtime = 0
+        articles.append({
+            'slug': slug,
+            'title': title,
+            'display': title,
+            'category': 'art_' + group,
+            'author': author,
+            'summary': summary,
+            'aliases': [],
+            'search_aliases': [],
+            'mtime': mtime,
+            'url': url,
+            'kind': 'article',
+            'group': group,
+        })
+    cats = []
+    for i, g in enumerate(DOC_GROUP_ORDER):
+        cats.append({'id': 'art_' + g, 'name': '文章区 · ' + g, 'order': 100 + i, 'group': g})
+    return articles, cats
+
+
+def build_external_site():
+    """官网固定外链：写死标题、简介与外链，不抓取正文，单独成一个分类。"""
+    entries = []
+    for i, (title, desc, url) in enumerate(EXTERNAL_LINKS):
+        entries.append({
+            'slug': 'ext_' + str(i),
+            'title': title,
+            'display': title,
+            'category': EXTERNAL_SITE_ID,
+            'author': '',
+            'summary': desc,
+            'aliases': [],
+            'search_aliases': [],
+            'mtime': 0,
+            'url': url,
+            'kind': 'link',
+            'order': i,
+        })
+    cat = {'id': EXTERNAL_SITE_ID, 'name': EXTERNAL_SITE_NAME, 'order': 200, 'kind': 'link'}
+    return entries, cat
+
+
 def build_index():
     categories, slug_to_cat, slug_to_display = load_catalog(CATALOG_JSON)
 
@@ -355,80 +455,134 @@ def build_index():
             'search_aliases': search_aliases,
             'mtime': mtime,
             'url': f'/wiki/{slug}',
+            'kind': 'wiki',
         })
 
-    # 按照 wiki_catalog.json 中的分类顺序对 entries 排序（未分类的排到最后）
+    # 合并文章区（docs/）与官网固定外链，并打包为「元数据 + 分片」
+    articles, art_cats = scan_docs()
+    for c in art_cats:
+        categories.append(c)
+    external, ext_cat = build_external_site()
+    categories.append(ext_cat)
+
+    # 按 catalog 顺序排序 wiki 条目；文章按分组 + 标题排序；外链单独排在最后
     rank = {}
     for cidx, cat in enumerate(categories):
-        for eidx, e in enumerate(cat['entries']):
+        for eidx, e in enumerate(cat.get('entries') or []):
             rank[e['slug']] = (cidx, eidx)
-    entries.sort(key=lambda x: rank.get(x['slug'], (9999, 9999)))
+    wiki_entries = [e for e in entries if e['kind'] == 'wiki']
+    wiki_entries.sort(key=lambda x: rank.get(x['slug'], (9999, 9999)))
+    articles.sort(key=lambda x: (DOC_GROUP_ORDER.index(x['group']), x['display']))
+    entries = wiki_entries + articles + external
 
-    # 近期更新：取最近两笔 git 提交变动的 wiki 条目（"本次和上次更新"），
-    # 而非 mtime 降序——避免批量构建/脚本改动让 mtime 集体变化导致失真。
-    # git 不可用或无 wiki 变更时 recent_entries 为空，前端会自动隐藏该区块。
-    slug_to_entry = {e['slug']: e for e in entries}
-    recent_entries = []
-    for it in get_git_recent(max_commits=2):
-        e = slug_to_entry.get(it['slug'])
-        if not e:
+    # ---- 打包：每个分类一个分片，元数据只保留检索必需字段 ----
+    cat_meta = []
+    shards = {}
+    for c in categories:
+        items = [e for e in entries if e['category'] == c['id']]
+        if not items:
             continue
-        recent_entries.append({
-            'slug': e['slug'],
-            'display': e['display'],
-            'url': e['url'],
-            'mtime': e.get('mtime', 0),
-            'mtime_date': it['date'] or datetime.date.today().strftime('%Y-%m-%d'),
+        payload = json.dumps(
+            {'id': c['id'], 'name': c['name'], 'entries': items},
+            ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        ver = hashlib.sha1(payload).hexdigest()[:10]
+        cid = c['id']
+        cat_meta.append({
+            'id': cid,
+            'name': c['name'],
+            'count': len(items),
+            'kind': 'article' if cid.startswith('art_')
+                    else ('link' if cid == EXTERNAL_SITE_ID else 'wiki'),
+            'file': f'index/{len(cat_meta)}.json',
+            'v': ver,
         })
-    recent_entries = recent_entries[:8]
+        shards[f'index/{len(cat_meta) - 1}.json'] = payload
+
+    # 检索用的紧凑条目：标题、展示名、别名、分类、链接、类型
+    compact = []
+    for e in entries:
+        compact.append({
+            's': e['slug'],
+            'd': e['display'],
+            'a': _dedup((e.get('aliases') or []) + (e.get('search_aliases') or []))[:6],
+            'c': e['category'],
+            'u': e['url'],
+            'k': e.get('kind', 'wiki'),
+        })
 
     result = {
-        'generated_at_hint': '请运行 scripts/wiki_build_index.py 重新生成此文件',
-        'category_order': [c['id'] for c in categories],
-        'categories': {c['id']: {'name': c['name'], 'order': c['order']} for c in categories},
-        'entries': entries,
-        'recent_entries': recent_entries,
+        'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'category_order': [c['id'] for c in cat_meta],
+        'categories': cat_meta,
+        'counts': {
+            'wiki': sum(1 for e in entries if e.get('kind') == 'wiki'),
+            'article': sum(1 for e in entries if e.get('kind') == 'article'),
+            'link': sum(1 for e in entries if e.get('kind') == 'link'),
+            'total': len(entries),
+        },
+        'entries': compact,
     }
-    return result
+    return result, shards
 
 
 def main():
-    data = build_index()
+    data, shards = build_index()
     if '--dry' in sys.argv:
         print(json.dumps(data, ensure_ascii=False, indent=2))
-        print(f'\n[INFO] 共 {len(data["entries"])} 条，{len(data["categories"])} 个分类')
+        print(f'\n[INFO] 共 {data["counts"]["total"]} 条'
+              f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}），'
+              f'{len(data["categories"])} 个分类，{len(shards)} 个分片')
         return
 
-    # 1) JSON 版本：给前端 fetch 用（主路径）
-    with open(OUT_JSON, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f'[OK] 已生成: {OUT_JSON}')
-    print(f'     条目数: {len(data["entries"])}, 分类数: {len(data["categories"])}')
+    # 1) 分片：每个分类一个文件，文件名带内容哈希版本，便于长缓存 + 更新即失效
+    os.makedirs(OUT_DIR, exist_ok=True)
+    # 清理旧分片（分类数量变化时避免残留）
+    for old in os.listdir(OUT_DIR):
+        if old.endswith('.json') and ('index/' + old) not in shards:
+            os.remove(os.path.join(OUT_DIR, old))
+    for rel, payload in shards.items():
+        with open(os.path.join(WIKI_DIR, rel), 'wb') as f:
+            f.write(payload)
 
-    # 2) JS 快照版本：兜底路径。把数据挂到全局变量，不依赖 fetch / 同源策略。
-    #    文件末尾附加 CRC 字节数和条目数，便于肉眼快速比对版本。
-    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-    size = len(payload.encode('utf-8'))
-    js = (
-        '// Wiki 条目快照（自动生成，勿手改。运行 python scripts/wiki_build_index.py 重新生成）\n'
-        '// 此脚本会在 wiki_intro.html 中被 <script src="./wiki_index_snapshot.js"> 加载，\n'
-        '// 作为 fetch(./wiki_index.json) 失败时的降级数据源，确保即便在 file:// 直开\n'
-        '// 或某些静态托管缺失 JSON mime 类型的情况下也能渲染条目。\n'
-        '(function () {\n'
-        '  try {\n'
-        '    window.WIKI_INDEX_SNAPSHOT = ' + payload + ';\n'
-        '  } catch (e) {\n'
-        '    console.error("[wiki] snapshot failed to parse", e);\n'
-        '  }\n'
-        '})();\n'
-        '// meta: entries=' + str(len(data['entries'])) +
-        ' categories=' + str(len(data['categories'])) +
-        ' size=' + str(size) + 'B\n'
+    # 2) 元数据：分类清单 + 检索用的紧凑条目（不含摘要，体积最小）
+    with open(OUT_JSON, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+
+    # 3) 本地快照：仅在 file:// 直接打开时按需加载，HTTP 下不会请求
+    full_entries = []
+    for c in data['categories']:
+        payload = shards.get(c['file'])
+        if not payload:
+            continue
+        try:
+            full_entries.extend(json.loads(payload.decode('utf-8')).get('entries', []))
+        except Exception:
+            continue
+    snap = {
+        'category_order': data['category_order'],
+        'categories': {
+            c['id']: {'name': c['name'], 'order': i}
+            for i, c in enumerate(data['categories'])
+        },
+        'entries': full_entries,
+    }
+    snap_js = (
+        '// 本地快照（自动生成，勿手改）：仅用于 file:// 直接打开时的降级数据源。\n'
+        '// 通过 HTTP 访问时不会加载此文件。\n'
+        '(function(){try{window.WIKI_INDEX_SNAPSHOT='
+        + json.dumps(snap, ensure_ascii=False, separators=(',', ':'))
+        + ';}catch(e){console.error("[index] snapshot parse failed",e);}})();\n'
     )
-    with open(OUT_JS, 'w', encoding='utf-8') as f:
-        f.write(js)
-    print(f'[OK] 已生成: {OUT_JS}')
-    print(f'     大小: {size}B ({len(data["entries"])} 条 / {len(data["categories"])} 类)')
+    snap_path = os.path.join(WIKI_DIR, 'wiki_index_full_snapshot.js')
+    with open(snap_path, 'w', encoding='utf-8') as f:
+        f.write(snap_js)
+
+    meta_size = len(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+    shard_sizes = sum(len(p) for p in shards.values())
+    print(f'[OK] 已生成: {OUT_JSON}')
+    print(f'     条目：wiki {data["counts"]["wiki"]} + 文章 {data["counts"]["article"]}'
+          f' = {data["counts"]["total"]}，分类 {len(data["categories"])} 个')
+    print(f'     元数据 {meta_size}B / 分片 {len(shards)} 个共 {shard_sizes}B / 本地快照 {len(snap_js.encode("utf-8"))}B')
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ Wiki 维护一条龙工作流（workflow.py）
   Step 2  wiki_normalize_links.py   ← 把旧格式 `./slug` 内链统一规范化为 `/wiki/slug`，并校验目标存在
   Step 3  wiki_deadlink_fix.py      ← ★ 交互式断链修复操作台：展示所有死链、搜索候选、批量修、解除链接
   Step 4  wiki_auto_link.py         ← 给正文中首次出现的专有名词自动补互链（首次出现加链接）
-  Step 5  wiki_build_index.py       ← 依据 catalog + .md 内容重新生成 wiki_index.json + snapshot 供主页渲染
+  Step 5  wiki_build_index.py       ← 依据 catalog + wiki/*.md + docs/ 重新生成元数据与分类分片，供首页渲染
 
 两种模式：
   python scripts/workflow.py            # 完整流程（含 Step 1 交互，新词条首次入库时使用）
@@ -231,7 +231,7 @@ def main():
     build_argv = ['--dry'] if dry_mode else []
     run_step(
         step_counter,
-        '重新生成 wiki_index.json + wiki_index_snapshot.js（主页数据源）',
+        '重新生成 wiki_index.json（元数据）+ wiki/index/*.json（分类分片）',
         BUILDINDEX_PY,
         build_argv
     )

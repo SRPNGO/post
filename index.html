@@ -1,204 +1,1552 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-cn">
   <head>
+    <meta charset="utf-8" />
     <title>星球阁非官方文档汇总站</title>
-    <link rel="Shortcut Icon" href="./icon/SRPNlogo.svg" />
+    <link rel="Shortcut Icon" href="icon/SRPNlogo.svg" />
     <link
       rel="Shortcut Icon"
       href="https://s1.imagehub.cc/images/2024/02/20/79130709905453796af9c9c876e6cb90.png" />
-    <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <meta
       name="description"
-      content="星球阁非官方文档汇总站，收录星球圈内外成员撰写的各类文章，其内容不代表星球阁官方立场" />
+      content="这里是星球阁非官方文档汇总站，支持对整个星球阁内容生态页面的搜索功能" />
     <meta name="author" content="Nsakrty" />
-    <meta name="keywords" content="星球阁, 非官方立场" />
-    <link rel="stylesheet" href="./css/basic.css" />
-    <link rel="stylesheet" href="./css/article.css" />
+    <meta name="keywords" content="星球阁, Wiki, SRPN, 星球圈, 星球阁存档计划" />
+
+    <!-- 保持星球阁原有样式（颜色、链接、按钮、行高、标题权重） -->
+    <link rel="stylesheet" href="css/basic.css" />
+    <link rel="stylesheet" href="css/article.css" />
+
     <style>
-      header {
+      /* ============================================================
+        Wiki 主页专用样式
+        - 基础变量沿用 basic.css 里的 --bgColor / --linkColor / --textColor
+        - 只增加布局/组件层，不覆盖原有正文排版手感
+        ============================================================ */
+      :root {
+        --wiki-border: #d9d9d2;
+        --wiki-muted: #6a737d;
+        --wiki-sidebar-bg: #fafaf7;
+        --wiki-accent: var(--linkColor); /* 保持星球阁链接蓝，不硬切维基蓝黑 */
+        --wiki-card-bg: #ffffff;
+        --wiki-chip-bg: #ececec;
+      }
+
+      /* 覆盖 article.css 里 600px 居中限制，因为主页要承载侧栏 */
+      body {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bgColor);
+      }
+
+      /* ===== 顶部站头：保持星球阁原居中标题 + 细分割线 ===== */
+      .wiki-header {
+        text-align: center;
+        padding: 18px 16px 0;
+        border-bottom: 1px solid var(--wiki-border);
+        background: #fff;
+      }
+      .wiki-header h1 {
+        font-size: 1.9rem;
+        margin-bottom: 4px;
+      }
+      .wiki-header .sub {
+        color: var(--wiki-muted);
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+      }
+      .wiki-header .crumbs {
+        font-size: 0.85rem;
+        color: var(--wiki-muted);
+        padding-bottom: 10px;
+      }
+      .wiki-header .crumbs a {
+        color: var(--wiki-muted);
+      }
+
+      /* ===== Hero 搜索条（维基风：白底 + 细边框 + 圆角） ===== */
+      .wiki-hero {
+        background: #fff;
+        border-bottom: 1px solid var(--wiki-border);
+        padding: 18px 16px 22px;
+      }
+      .wiki-hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .wiki-search {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .wiki-search input[type="text"] {
+        flex: 1;
+        padding: 10px 14px;
+        font-size: 1rem;
+        border: 1px solid var(--wiki-border);
+        border-radius: 6px;
+        outline: none;
+        background: #fff;
+        color: var(--textColor);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .wiki-search input[type="text"]:focus {
+        border-color: var(--wiki-accent);
+        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.12);
+      }
+      .wiki-search button {
+        padding: 0 18px;
+        border-radius: 6px;
+      }
+      .wiki-hero-tips {
+        max-width: 720px;
+        margin: 10px auto 0;
+        color: var(--wiki-muted);
+        font-size: 0.85rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+      }
+      .wiki-hero-tips .chip {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--wiki-chip-bg);
+        color: var(--textColor);
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .wiki-hero-tips .chip:hover {
+        background: #dfe7ef;
+      }
+
+      /* 近期更新条（每日自动展示最近新增/修改的条目，位于热门下方、不干扰热门布局） */
+      .wiki-recent {
+        max-width: 720px;
+        margin: 12px auto 0;
+        padding-top: 10px;
+        border-top: 1px dashed var(--wiki-border);
+        color: var(--wiki-muted);
+        font-size: 0.82rem;
+        line-height: 1.9;
         text-align: center;
       }
-      article :is(h3, h4) {
+      .wiki-recent .recent-title {
+        font-weight: 600;
+        color: var(--textColor);
+        margin-right: 4px;
+      }
+      .wiki-recent .recent-li {
+        color: var(--wiki-muted);
+        font-size: 0.76rem;
+        margin-left: 3px;
+      }
+      .wiki-recent a {
+        color: var(--wiki-accent);
+        margin: 0 5px;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .wiki-recent a:hover {
+        text-decoration: underline;
+      }
+
+      /* ===== 主体双栏 ===== */
+      .wiki-main {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 24px;
+        padding: 24px 16px 48px;
+      }
+      /* 侧栏 TOC（维基灰底 + 标题 + 目录链接） */
+      .wiki-sidebar {
+        position: sticky;
+        top: 8px;
+        z-index: 20; /* 让侧栏导航始终位于正文（含 hover 卡片）之上，修复层叠冲突 */
+        align-self: start;
+        background: var(--wiki-sidebar-bg);
+        border: 1px solid var(--wiki-border);
+        border-radius: 6px;
+        padding: 10px 12px 14px;
+        font-size: 0.9rem;
+      }
+      .wiki-sidebar h3 {
+        margin: 4px 0 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--textColor);
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--wiki-border);
+      }
+      .wiki-sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .wiki-sidebar li {
+        margin: 4px 0;
+      }
+      .wiki-sidebar li a {
+        display: block;
+        padding: 4px 6px;
+        border-radius: 4px;
+        color: var(--textColor);
+      }
+      .wiki-sidebar li a:hover {
+        background: #ececec;
+        text-decoration: none;
+      }
+      .wiki-sidebar .count {
+        color: var(--wiki-muted);
+        font-size: 0.8rem;
+        margin-left: 4px;
+      }
+      .wiki-sidebar .sidebar-foot {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--wiki-border);
+        color: var(--wiki-muted);
+        font-size: 0.8rem;
+        line-height: 1.7;
+      }
+
+      /* 汉堡导航按钮（默认隐藏，窄屏显示）与展开遮罩 */
+      .nav-toggle {
+        display: none;
+      }
+      .wiki-scrim {
+        display: none;
+      }
+
+      /* 主内容 */
+      .wiki-content {
+        min-width: 0;
+      }
+
+      /* 欢迎卡片（维基风 info box） */
+      .wiki-intro-card {
+        background: var(--wiki-card-bg);
+        border: 1px solid var(--wiki-border);
+        border-left: 4px solid var(--wiki-accent);
+        border-radius: 4px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        line-height: 1.8;
+      }
+      .wiki-intro-card h2 {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+      }
+      .wiki-intro-card p {
+        text-indent: 0;
+        color: #3a3a3a;
+      }
+      .wiki-intro-card .stat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 10px;
+        color: var(--wiki-muted);
+        font-size: 0.88rem;
+      }
+      .wiki-intro-card .stat-row b {
+        color: var(--textColor);
+        font-weight: 600;
+      }
+      .wiki-intro-card { position: relative; }
+      .view-toggle {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        border: 1px solid var(--wiki-border);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--textColor);
+        cursor: pointer;
+        line-height: 1.5;
+      }
+      .view-toggle:hover { background: #f0f0eb; }
+
+      /* 分类段 */
+      .wiki-category {
+        margin-bottom: 26px;
+        scroll-margin-top: 10px;
+      }
+      .wiki-category h2 {
+        font-size: 1.35rem;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--wiki-border);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .wiki-category h2 .count-pill {
+        font-size: 0.78rem;
+        color: var(--wiki-muted);
+        background: var(--wiki-chip-bg);
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-weight: 400;
+      }
+
+      /* 条目网格：卡片列表（标题 + 摘要 + 别名） */
+      .entry-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .entry-card {
+        background: var(--wiki-card-bg);
+        border: 1px solid var(--wiki-border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        transition:
+          border-color 0.15s,
+          transform 0.1s,
+          box-shadow 0.15s;
+        display: block;
+        color: inherit;
+      }
+      .entry-card:hover {
+        border-color: var(--wiki-accent);
+        box-shadow: 0 2px 8px rgba(30, 144, 255, 0.08);
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+      .entry-card .entry-title {
+        font-size: 1rem;
+        margin-bottom: 4px;
+        color: var(--wiki-accent);
+      }
+      .entry-card .entry-aliases {
+        color: var(--wiki-muted);
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+      }
+      .entry-card .entry-summary {
+        color: #444;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        line-clamp: 3;
+        overflow: hidden;
+      }
+
+      /* 紧凑标题列表视图（仿 wiki_intro.md） */
+      .entry-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        columns: 2;
+        column-gap: 24px;
+      }
+      .entry-list li {
+        margin: 3px 0;
+        break-inside: avoid;
+      }
+      .entry-list li a {
+        color: var(--wiki-accent);
+      }
+      .li-aliases {
+        color: var(--wiki-muted);
+        font-size: 0.82rem;
+      }
+      @media (max-width: 640px) {
+        .entry-list { columns: 1; }
+      }
+
+      /* 搜索结果覆盖层（直接显示在主内容区，不弹模态） */
+      .wiki-search-header {
+        display: none;
+        margin-bottom: 16px;
+      }
+      .wiki-search-header.active {
+        display: block;
+      }
+      .wiki-search-header .qline {
+        font-size: 0.95rem;
+        color: var(--textColor);
+        margin-bottom: 8px;
+      }
+      .wiki-search-header .qline b {
+        color: var(--wiki-accent);
+      }
+      .wiki-filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .wiki-filter-chips .fchip {
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--wiki-border);
+        background: #fff;
+        font-size: 0.82rem;
+        cursor: pointer;
+        color: var(--textColor);
+        user-select: none;
+      }
+      .wiki-filter-chips .fchip.active {
+        background: var(--wiki-accent);
+        color: #fff;
+        border-color: var(--wiki-accent);
+      }
+      .wiki-result-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 10px;
+      }
+      .wiki-empty {
+        padding: 28px 12px;
         text-align: center;
+        color: var(--wiki-muted);
+        background: #fff;
+        border: 1px dashed var(--wiki-border);
+        border-radius: 6px;
+      }
+      mark.hit {
+        background: #fff1a8;
+        padding: 0 1px;
+        border-radius: 2px;
+      }
+
+      /* 站点底部：和其他页面保持一致 */
+      .wiki-footer {
+        max-width: 1100px;
+        margin: 0 auto 30px;
+        padding: 0 16px;
+        color: var(--wiki-muted);
+        font-size: 0.85rem;
+        line-height: 1.8;
+        text-align: center;
+      }
+      .wiki-footer hr {
+        border-top: 1px dashed #bbb;
+      }
+
+      /* 加载态 */
+      .loading {
+        color: var(--wiki-muted);
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* ============================================================
+        移动端（窄屏）覆盖——必须放在所有基础样式之后，
+        同优先级规则下"后者生效"，否则会被下方基础样式覆盖。
+        ============================================================ */
+      @media (max-width: 820px) {
+        .wiki-main {
+          grid-template-columns: 1fr;
+        }
+        /* 小屏：汉堡按钮（固定左上角），点开为抽屉式导航 */
+        .nav-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0;
+          position: fixed;
+          top: 12px;
+          left: 12px;
+          z-index: 70;
+          width: 40px;
+          height: 40px;
+          border: 1px solid var(--wiki-border);
+          border-radius: 6px;
+          background: #fff;
+          color: var(--textColor);
+          cursor: pointer;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+        .nav-toggle:hover {
+          background: #f2f4f7;
+        }
+        /* 抽屉式导航栏：左侧滑入，默认收起 */
+        .wiki-sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 100vh;
+          width: 252px;
+          max-width: 82vw;
+          margin: 0;
+          border-radius: 0;
+          transform: translateX(-103%);
+          transition: transform 0.22s ease;
+          z-index: 60;
+          overflow-y: auto;
+          border-right: 1px solid var(--wiki-border);
+        }
+        .wiki-sidebar.expanded {
+          transform: none;
+        }
+        .wiki-sidebar h3 {
+          cursor: pointer;
+          user-select: none;
+          position: relative;
+          margin: 0;
+          padding-right: 28px;
+        }
+        .wiki-sidebar h3::after {
+          content: "×";
+          position: absolute;
+          right: 8px;
+          color: var(--wiki-muted);
+        }
+        /* 展开时遮罩显示（由 JS 切换 .show） */
+        .wiki-scrim.show {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.35);
+          z-index: 55;
+        }
       }
     </style>
   </head>
+
   <body>
-    <header>
-      <h1>欢迎来到星球阁非官方文档汇总站！</h1>
-      <hr />
-    </header>
-    <article>
-      <div>
-        <h2>介绍</h2>
-        <p>
-          星球阁非官方文档<small
-            >(域名"oc"取自Other Content，意为非官方内容)</small
-          >汇总站，拆分于原官网的article目录，作为星球阁官网的分站独立运营。本站专注于收录星球圈内外成员撰写的各类文章，其内容均不代表星球阁官方立场——这也是与星球阁官网最核心的区别。目前网站尚处于初创阶段，希望大家能够多多支持。
-        </p>
+    <!-- ===== 顶部站头（星球阁原有居中大标题风格） ===== -->
+    <header class="wiki-header">
+      <h1>星球阁非官方文档汇总站</h1>
+      <div class="sub">
+        收录和星球圈、星球阁有关的人物、组织、事件、议题与文化现象和各类文章原文；Wiki条目用于速查，原文用于查证，基于<a
+          href="wiki/SRAP"
+          target="_blank"
+          rel="noopener"
+          >《星球阁存档计划》</a
+        >资料整理
       </div>
-      <div>
-        <!-- 这里以后改成分类，用户可以展开 -->
-        <h2 id="siteMap-title">SiteMap</h2>
-        <div class="sitemap">
-          <ul>
-            <li><a href="index.html">主页</a></li>
-            <li>
-              文章
-              <ul>
-                <li>
-                  星球圈相关
-                  <ul>
-                    <li>
-                      <a href="docs/creativeDrive">组织成员创作动力不足及制约因素研究</a>
-                    </li>
-                    <li><a href="docs/viewSRPN">论星球阁</a></li>
-                    <li>
-                      <a href="docs/ks.html"
-                        >关于快手星球动画圈低创风气的蔓延</a
-                      >
-                    </li>
-                    <li><a href="docs/hiswy.html">星球阁历史(文言文)</a></li>
-                    <li><a href="docs/sj">散热片圣经（不是</a></li>
-                    <li><a href="docs/SC_now">关于星球圈现状的一些补充说明</a></li>
-                    <li><a href="docs/430EventXBJ">430事件</a></li>
-                    <li>
-                      <a href="docs/affiliateInefficiency"
-                        >为什么在星球圈发展附属是极其低效的？</a
-                      >
-                    </li>
-                    <li>
-                      <a href="docs/maoxinggeShift"
-                        >昴星阁重心转移为什么会发生？</a
-                      >
-                    </li>
-                    <li>
-                      <a href="docs/maoxinggeActive"
-                        >昴星阁为何能持续活跃——抖音星圈和B站星圈的本质区别</a
-                      >
-                    </li>
-                  </ul>
-                </li>
+      <div class="crumbs">
+        <a href="traffic.html">流量统计</a>
+        &nbsp;·&nbsp;
+        <a href="https://srpn.top" target="_blank" rel="noopener"
+          >星球阁官网 srpn.top</a
+        >
+        &nbsp;·&nbsp;
+        <a href="wiki/wikiRule">Wiki 编写规范</a>
+      </div>
+    </header>
 
-                <!-- 技术与规范 -->
-                <li>
-                  技术与规范
-                  <ul>
-                    <li><a href="docs/SRP-PL.html">SRP语言文档</a></li>
-                    <li>
-                      <a href="docs/ptcd.html">星球圈绘画守则(征求意见)</a>
-                    </li>
-                    <li><a href="docs/tutorial">Markdown教学</a></li>
-                    <li><a href="_layouts/default.html">页面模板</a></li>
-                  </ul>
-                </li>
-
-                <!-- 城市介绍 -->
-                <li>
-                  城市介绍
-                  <ul>
-                    <li><a href="docs/rsc.html">红石城介绍</a></li>
-                    <li><a href="docs/sls.html">三柳市介绍</a></li>
-                    <li><a href="docs/jyr">江雅市介绍</a></li>
-                  </ul>
-                </li>
-
-                <!-- 其他 -->
-                <li>
-                  其他
-                  <ul>
-                    <li><a href="docs/transformAnalyzing">论转型运动当前所遇到的问题</a></li>
-                    <li><a href="docs/transformation.html">“转型运动”</a></li>
-                    <li><a href="docs/conflictRes">冲突调节指南</a></li>
-                    <li><a href="traffic.html">流量统计</a></li>
-                    <li><a href="docs/top.html">Top 10 Number!</a></li>
-                    <li><a href="docs/zrmfzm.html">自然码部件拆分原理与辅助形码表(转载)</a></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li><a href="wiki/wiki_intro">星球阁Wiki界面</a></li>
-          </ul>
+    <!-- ===== Hero 搜索框 ===== -->
+    <section class="wiki-hero">
+      <div class="wiki-hero-inner">
+        <form
+          class="wiki-search"
+          id="wikiSearchForm"
+          autocomplete="off"
+          onsubmit="return false;">
+          <input
+            id="wikiSearchInput"
+            type="text"
+            placeholder="搜索条目、原文、别名或关键词…"
+            aria-label="Wiki 搜索" />
+          <button type="submit" id="wikiSearchBtn">搜索</button>
+        </form>
+        <div class="wiki-hero-tips" id="heroTips">
+          <span>热门：</span>
+          <!-- 热门关键词由 JS 从各分类条目中每日推荐挑出（仅条目，不含分类名） -->
         </div>
       </div>
-      <div>
-        <h2>内容规范和文章格式</h2>
-        <ul>
-          <li>内容规范</li>
-          <ol>
-            <li>
-              本网站目前仅收录星球圈内外成员的投稿，对文章主题限制较少，鼓励多元表达。
-            </li>
-            <li>拒绝收录任何违反法律法规及公序良俗的内容。</li>
-            <li>
-              我们倡导收录内容减少过度情绪化表述，力求从客观视角展开论述与分析。
-            </li>
-            <li>投稿内容需为原创或已获合法授权，禁止抄袭等侵权行为。</li>
-          </ol>
-          <li>文章格式</li>
-          <ol>
-            <li>
-              在页面头部，必须注明文章的标题（可选副标题），且必须标明作者，如果是记述历史，请标明历史事件的时间。
-            </li>
-            <li>我们建议文章安排几个概括性的小标题。</li>
-            <li>文章可以加上几个超链接以此补充信息。</li>
-            <li>文章末尾需署名。</li>
-          </ol>
-        </ul>
-      </div>
-      <div>
-        <h2>如何投稿？</h2>
-        <!-- <p>对本站投稿的方式如下:</p> -->
-        <ul>
-          <li>
-            对于任何人，可以联系本站管理员进行投稿。
-            <ul>
-              <li>
-                Nsakrty
-                <ul>
-                  <li>
-                    邮箱：<a href="mailto:nsakrty@163.com">nsakrty@163.com</a>
-                  </li>
-                  <li>
-                    抖音：<a href="https://v.douyin.com/NFYeNtm/"
-                      >Nsakrty的主页</a
-                    >
-                  </li>
-                </ul>
-              </li>
-              <li>
-                水益
-                <ul>
-                  <li>
-                    抖音：<a href="https://v.douyin.com/iNemFoES/"
-                      >水益的主页</a
-                    >
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li>
-            对于星球阁成员，可以到专门的网页去进行共同编辑，网页在此不公开。
-          </li>
-        </ul>
-      </div>
-    </article>
-    <div>
-      <h2 style="text-align: center">更多操作</h2>
-      <button
-        style="display: block; margin: 0 auto"
-        onclick="window.location.href='https:\/\/srpn.top'">
-        返回星球阁官网
-      </button>
-      <div style="padding: 10px 0"></div>
-      <!-- 占位用 -->
-    </div>
-    <script src="../script/update.js"></script>
-        <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
+    </section>
 
+    <!-- 汉堡导航按钮 + 遮罩：置于 main（grid 容器）之外，避免固定定位嵌入网格导致占位 -->
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="打开或收起导航"
+      aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <path
+          d="M3 6h18M3 12h18M3 18h18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+    </button>
+    <div class="wiki-scrim" id="navScrim" aria-hidden="true"></div>
+
+    <!-- ===== 双栏主体 ===== -->
+    <div class="wiki-main">
+      <!-- 左：侧栏目录（维基风 TOC；窄屏为抽屉式导航） -->
+      <aside class="wiki-sidebar" id="wikiSidebar">
+        <h3>导航</h3>
+        <ul id="sidebarToc">
+          <!-- 动态插入分类锚点 + 计数 -->
+        </ul>
+        <div class="sidebar-foot">
+          共 <b id="sideTotalCount">—</b> 个条目 · 索引来源：<code
+            >wiki_index.json</code
+          ><br />
+        </div>
+      </aside>
+
+      <!-- 右：主内容 -->
+      <main class="wiki-content" id="wikiContent">
+        <!-- 欢迎介绍 -->
+        <section class="wiki-intro-card" id="introCard">
+          <button class="view-toggle" id="viewToggle" type="button" title="切换为紧凑列表视图">▤ 紧凑列表</button>
+          <h2>星球阁非官方文档汇总站！</h2>
+          <p>
+            这里是星球阁 Wiki 与文章区的统一入口。
+          </p>
+          <p>Wiki 条目按类别排在前面，投稿文章在后续的“文章区”。虽然是非官方文档汇总站，但我们也对官网各页进行了统一的索引，它们单独列在最后的“官方站”分区。
+            </p>
+            <p>你可以直接在页面顶部的搜索框按名称、别名或关键词检索，结果会同时列出条目、原文与外链；也可以向下逐个分类浏览。</p>
+          <div class="stat-row" id="statRow">
+            <!-- 动态：条目总数 / 分类数 / 最近更新说明 -->
+          </div>
+        </section>
+
+        <!-- 搜索结果头部 & 结果区 -->
+        <div class="wiki-search-header" id="searchHeader">
+          <div class="qline">
+            搜索关键词：<b id="searchKw"></b> · 找到
+            <b id="searchCount">0</b> 条结果
+          </div>
+          <div class="wiki-filter-chips" id="filterChips">
+            <!-- 分类筛选 chips（动态） -->
+          </div>
+        </div>
+        <div id="searchResultContainer" style="display: none"></div>
+
+        <!-- 分类浏览（默认展示，搜索时隐藏） -->
+        <div id="categoryContainer">
+          <!-- 分类段 + 条目卡片（动态渲染） -->
+        </div>
+
+        <div class="loading" id="loadingHint">正在加载 Wiki 索引…</div>
+      </main>
+    </div>
+
+    <footer class="wiki-footer">
+      <hr />
+      <p>
+        以上 Wiki 页面由 AI 经《星球阁存档计划》资料整理而生成，并经过 Nsakrty
+        的审核和修改。内容仅供参考，不代表官方立场。
+      </p>
+      <p>
+        更多详情请参考星球阁官网：<a
+          href="https://srpn.top"
+          target="_blank"
+          rel="noopener"
+          >srpn.top</a
+        >
+      </p>
+    </footer>
+
+    <!-- 内部资料的展开控制由该脚本统一处理（参数由维护者掌握） -->
+    <script src="js/srp-backstage.js"></script>
+    <!-- ===== 资料站首页 & 搜索 逻辑（索引分段加载） ===== -->
+    <script>
+      (function () {
+        "use strict";
+
+        const INDEX_URL = "wiki/wiki_index.json";
+        const $ = (sel) => document.querySelector(sel);
+
+        const state = {
+          index: null,
+          currentKw: "",
+          activeCatFilter: "all", // all | cat_xxx
+          viewMode: "card", // card | list（紧凑标题列表，仿 wiki_intro.md）
+          // 内部资料：仅在内部视图下加载隐藏内容的全文索引
+          backstage: { requested: false, loaded: false, entries: 0, blocks: 0 },
+        };
+
+        // ---------- 工具 ----------
+        function escapeHtml(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function escapeForRegex(s) {
+          return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function highlight(text, kw) {
+          const safe = escapeHtml(text || "");
+          if (!kw) return safe;
+          const re = new RegExp("(" + escapeForRegex(kw) + ")", "ig");
+          return safe.replace(re, '<mark class="hit">$1</mark>');
+        }
+
+        function normalize(s) {
+          return String(s || "")
+            .trim()
+            .toLowerCase();
+        }
+
+        // ---------- 以当天日期为种子的确定性伪随机（热门"每日推荐"） ----------
+        // 同一天内刷新页面结果不变，跨天自动换新；不依赖外部库，纯原生实现。
+        function daySeedString() {
+          const d = new Date();
+          return (
+            String(d.getFullYear()) +
+            String(d.getMonth() + 1).padStart(2, "0") +
+            String(d.getDate()).padStart(2, "0")
+          );
+        }
+
+        // FNV-1a 32bit：把日期串收敛成一个稳定的无符号整数种子
+        function hashSeed(str) {
+          let h = 0x811c9dc5;
+          for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
+          }
+          return h >>> 0;
+        }
+
+        // mulberry32：32bit 种子 → 返回取值 [0,1) 的确定性伪随机函数
+        function mulberry32(seed) {
+          let a = seed >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // ---------- 初始渲染 ----------
+        function renderSidebar(index) {
+          const ul = $("#sidebarToc");
+          const order = index.category_order || [];
+          const catMap = index.categories || {};
+          const countByCat = {};
+          (index.entries || []).forEach((e) => {
+            if (e.category)
+              countByCat[e.category] = (countByCat[e.category] || 0) + 1;
+          });
+          let html = "";
+          order.forEach((cid) => {
+            const cat = catMap[cid];
+            if (!cat) return;
+            const count = countByCat[cid] || 0;
+            html += `<li><a href="#${cid}">${escapeHtml(cat.name)}<span class="count">${count}</span></a></li>`;
+          });
+          html += `<li><a href="#search-top" id="jumpSearchLink">🔍 搜索</a></li>`;
+          html += `<li><a href="#" id="randomPageLink">🎲 随机条目</a></li>`;
+          ul.innerHTML = html;
+          $("#sideTotalCount").textContent = index.entries
+            ? index.entries.length
+            : 0;
+        }
+
+        function renderStats(index) {
+          const catCount = Object.keys(index.categories || {}).length;
+          const total = (index.entries || []).length;
+          const authorCount = new Set(
+            (index.entries || [])
+              .map((e) => (e.author || "").trim())
+              .filter(Boolean),
+          ).size;
+          const withAliases = (index.entries || []).filter(
+            (e) => e.aliases && e.aliases.length,
+          ).length;
+          $("#statRow").innerHTML = `
+            <span>📚 <b>${total}</b> 个条目</span>
+            <span>🗂 <b>${catCount}</b> 个分类</span>
+            <span>🏷 <b>${withAliases}</b> 个条目含别名</span>
+            ${authorCount ? `<span>✍️ <b>${authorCount}</b> 位作者</span>` : ""}
+          `;
+        }
+
+        function renderHeroTips(index) {
+          // 从各分类中挑 1 个代表条目做热门 chip（仅条目，不含分类名）
+          // 随机来源改为"以当天日期为种子的确定性伪随机"：同一天刷新不变、每天自动换新。
+          const rand = mulberry32(hashSeed(daySeedString()));
+          const picks = [];
+          const order = index.category_order || [];
+          const entries = index.entries || [];
+          order.forEach((cid) => {
+            const catEntries = entries.filter((e) => e.category === cid);
+            if (catEntries.length > 0) {
+              const randomEntry = catEntries[Math.floor(rand() * catEntries.length)];
+              picks.push(randomEntry.display || randomEntry.title);
+            }
+          });
+          // Fisher–Yates 洗牌（沿用以日期种子生成的第 2~n 次随机值）
+          for (let i = picks.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [picks[i], picks[j]] = [picks[j], picks[i]];
+          }
+          // 去重 + 取前 8
+          const seen = new Set();
+          const tips = [];
+          picks.forEach((p) => {
+            if (!p || seen.has(p)) return;
+            seen.add(p);
+            tips.push(p);
+          });
+          const box = $("#heroTips");
+          // 保留"热门："span（第一个子元素）
+          const label = box.querySelector("span");
+          box.innerHTML = "";
+          if (label) box.appendChild(label);
+          tips.slice(0, 8).forEach((t) => {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = t;
+            chip.addEventListener("click", () => {
+              $("#wikiSearchInput").value = t;
+              doSearch(t);
+              $("#wikiSearchInput").focus();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            box.appendChild(chip);
+          });
+        }
+
+        function renderCategories(index) {
+          const container = $("#categoryContainer");
+          const order = index.category_order || [];
+          const catMap = index.categories || {};
+          // 按分类分组
+          const groups = {};
+          (index.entries || []).forEach((e) => {
+            const cid = e.category || "cat_other";
+            if (!groups[cid]) groups[cid] = [];
+            groups[cid].push(e);
+          });
+          let html = "";
+          order.forEach((cid) => {
+            const cat = catMap[cid];
+            if (!cat) return;
+            const entries = groups[cid] || [];
+            html += renderCategorySection(cid, cat.name, entries);
+          });
+          // 未分类兜底
+          if (groups.cat_other && groups.cat_other.length) {
+            html += renderCategorySection(
+              "cat_other",
+              "其他",
+              groups.cat_other,
+            );
+          }
+          container.innerHTML = html;
+        }
+
+        function renderCategorySection(cid, catName, entries) {
+          if (state.viewMode === "list") {
+            const items = entries.map((e) => renderEntryListItem(e, "")).join("");
+            return `
+              <section class="wiki-category wiki-category-list" id="${escapeHtml(cid)}">
+                <h2>${escapeHtml(catName)}<span class="count-pill">${entries.length} 个条目</span></h2>
+                <ul class="entry-list">${items || '<li style="color:var(--wiki-muted)">该分类下暂无条目。</li>'}</ul>
+              </section>
+            `;
+          }
+          const cards = entries.map((e) => renderEntryCard(e, "")).join("");
+          return `
+            <section class="wiki-category" id="${escapeHtml(cid)}">
+              <h2>${escapeHtml(catName)}<span class="count-pill">${entries.length} 个条目</span></h2>
+              <div class="entry-grid">${cards || '<p style="color:var(--wiki-muted)">该分类下暂无条目。</p>'}</div>
+            </section>
+          `;
+        }
+
+        function renderEntryListItem(e, kw) {
+          const title = highlight(e.display || e.title, kw);
+          const aliasesHtml =
+            e.aliases && e.aliases.length
+              ? `<span class="li-aliases">（${e.aliases
+                  .map((a) => highlight(a, kw))
+                  .join("·")}）</span>`
+              : "";
+          const bsBadge = e._bs
+            ? '<span class="srp-entry-badge">含后台层</span>'
+            : "";
+          const kindBadge = e.kind === "article"
+            ? '<span class="srp-entry-badge">原文</span>'
+            : e.kind === "link"
+              ? '<span class="srp-entry-badge">外链</span>'
+              : "";
+          const extAttr =
+            e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
+          return `<li><a href="${escapeHtml(e.url)}"${extAttr}>${title}</a>${kindBadge}${bsBadge}${aliasesHtml}</li>`;
+        }
+
+        function renderEntryCard(e, kw) {
+          const title = highlight(e.display || e.title, kw);
+          const aliasesHtml =
+            e.aliases && e.aliases.length
+              ? `<div class="entry-aliases">别名：${e.aliases
+                  .map((a) => highlight(a, kw))
+                  .join(" · ")}</div>`
+              : "";
+          const summary = highlight(e.summary || "", kw);
+          const bsBadge = e._bs
+            ? '<span class="srp-entry-badge">含后台层</span>'
+            : "";
+          const kindBadge = e.kind === "article"
+            ? '<span class="srp-entry-badge">原文</span>'
+            : e.kind === "link"
+              ? '<span class="srp-entry-badge">外链</span>'
+              : "";
+          const extAttr =
+            e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
+          return `
+            <a class="entry-card" href="${escapeHtml(e.url)}"${extAttr}>
+              <div class="entry-title">${title}${kindBadge}${bsBadge}</div>
+              ${aliasesHtml}
+              <div class="entry-summary">${summary}</div>
+            </a>
+          `;
+        }
+
+        // ---------- 搜索 ----------
+        function buildSearchable(entry) {
+          // 搜索域：标题 / 别名 / 摘要 / slug / 作者
+          const haystacks = [
+            entry.title || "",
+            entry.display || "",
+            (entry.aliases || []).join(" "),
+            // search_aliases：仅参与检索、不在结果卡片中展示的别名（如条目改名前的旧名）
+            (entry.search_aliases || []).join(" "),
+            entry.slug || "",
+            entry.author || "",
+            entry.summary || "",
+            entry._bs || "", // 隐藏内容全文（默认视图为空，仅内部视图注入）
+          ];
+          return normalize(haystacks.join(" \u0001 "));
+        }
+
+        function score(entry, kwNorm) {
+          if (!kwNorm) return 0;
+          let score = 0;
+          const title = normalize(entry.display || entry.title);
+          const aliases = (entry.aliases || [])
+            .concat(entry.search_aliases || [])
+            .map(normalize);
+          const slug = normalize(entry.slug);
+          const summary = normalize(entry.summary || "");
+          // 标记：是否在"强域"（标题 / 别名 / slug）命中 — 摘要命中仅作为辅助分，不单独作为命中条件
+          let strongHit = false;
+          // 完全命中标题/别名：最高分
+          if (title === kwNorm) {
+            score += 100;
+            strongHit = true;
+          }
+          if (aliases.includes(kwNorm)) {
+            score += 90;
+            strongHit = true;
+          }
+          if (slug === kwNorm) {
+            score += 85;
+            strongHit = true;
+          }
+          // 标题前缀/包含
+          if (title.startsWith(kwNorm)) {
+            score += 55;
+            strongHit = true;
+          } else if (title.includes(kwNorm)) {
+            score += 45;
+            strongHit = true;
+          }
+          // 别名包含
+          aliases.forEach((a) => {
+            if (a.startsWith(kwNorm)) {
+              score += 40;
+              strongHit = true;
+            } else if (a.includes(kwNorm)) {
+              score += 30;
+              strongHit = true;
+            }
+          });
+          if (slug.includes(kwNorm)) {
+            score += 25;
+            strongHit = true;
+          }
+          if (summary.includes(kwNorm)) {
+            score += 10;
+            strongHit = true;
+          }
+          // 隐藏内容全文：仅当已加载隐藏内容索引时，_bs 才非空。
+          // 默认视图下 _bs 为空，隐藏内容不会出现在搜索结果里。
+          const bsText = normalize(entry._bs || "");
+          if (bsText && bsText.includes(kwNorm)) {
+            score += 6;
+            strongHit = true;
+          }
+          // 多关键词 AND（按空白分割）
+          const tokens = kwNorm.split(/\s+/).filter(Boolean);
+          if (tokens.length > 1) {
+            let anyStrong = false;
+            tokens.forEach((tok) => {
+              const inTitle = title.includes(tok);
+              const inAlias = aliases.some((a) => a.includes(tok));
+              const inSlug = slug.includes(tok);
+              const inSummary = summary.includes(tok);
+              const inBs = bsText.includes(tok);
+              if (inTitle || inAlias || inSlug || inBs) {
+                score += 8;
+                anyStrong = true;
+                strongHit = true;
+              } else if (inSummary) {
+                score += 2;
+              } else {
+                // 任一 token 完全没命中 → 视为不符合 AND 条件
+                score -= 9999;
+              }
+            });
+            if (!anyStrong) score -= 9999;
+          }
+          // 关键！单 token 搜索如果只命中了摘要，不算一次"条目"
+          // — 避免搜"青菜"把所有提到"青菜"的历史背景文章全列出来淹没标题/别名。
+          if (!strongHit) score -= 9999;
+          return score;
+        }
+
+        function doSearch(kwRaw) {
+          const kw = (kwRaw || "").trim();
+          state.currentKw = kw;
+          state.activeCatFilter = "all";
+          $("#searchKw").textContent = kw;
+          applySearchView();
+        }
+
+        function applySearchView() {
+          const kw = state.currentKw;
+          const header = $("#searchHeader");
+          const catContainer = $("#categoryContainer");
+          const intro = $("#introCard");
+          const resultBox = $("#searchResultContainer");
+
+          if (!kw) {
+            header.classList.remove("active");
+            resultBox.style.display = "none";
+            catContainer.style.display = "";
+            intro.style.display = "";
+            return;
+          }
+          header.classList.add("active");
+          catContainer.style.display = "none";
+          intro.style.display = "none";
+          resultBox.style.display = "";
+
+          renderFilterChips();
+          runAndRenderSearchQuery();
+        }
+
+        function renderFilterChips() {
+          const box = $("#filterChips");
+          const index = state.index;
+          if (!index) return;
+          const order = index.category_order || [];
+          const catMap = index.categories || {};
+          // 统计命中候选（仅按关键词，不含分类过滤）数量
+          const kwNorm = normalize(state.currentKw);
+          const countByCat = {};
+          (index.entries || []).forEach((e) => {
+            if (score(e, kwNorm) > 0) {
+              const cid = e.category || "cat_other";
+              countByCat[cid] = (countByCat[cid] || 0) + 1;
+            }
+          });
+          const totalHit = Object.values(countByCat).reduce((a, b) => a + b, 0);
+          const active = state.activeCatFilter;
+          let html = `<span class="fchip ${active === "all" ? "active" : ""}" data-cid="all">全部 · ${totalHit}</span> `;
+          order.forEach((cid) => {
+            const cat = catMap[cid];
+            if (!cat) return;
+            const cnt = countByCat[cid] || 0;
+            html += `<span class="fchip ${active === cid ? "active" : ""}" data-cid="${escapeHtml(
+              cid,
+            )}">${escapeHtml(cat.name)} · ${cnt}</span> `;
+          });
+          box.innerHTML = html.trim();
+          // 使用事件委托绑定一次即可（在父节点上），避免每次重渲染都重新挂监听。
+          if (!box._wiki_bound) {
+            box._wiki_bound = true;
+            box.addEventListener("click", (ev) => {
+              const el =
+                ev.target && ev.target.closest && ev.target.closest(".fchip");
+              if (!el) return;
+              state.activeCatFilter = el.getAttribute("data-cid") || "all";
+              renderFilterChips();
+              runAndRenderSearchQuery();
+            });
+          }
+        }
+
+        function runAndRenderSearchQuery() {
+          const index = state.index;
+          if (!index) return;
+          const kw = state.currentKw;
+          const kwNorm = normalize(kw);
+          let list = (index.entries || [])
+            .map((e) => ({ e, s: score(e, kwNorm) }))
+            .filter((x) => x.s > 0);
+
+          // 分类过滤
+          if (state.activeCatFilter !== "all") {
+            list = list.filter(
+              (x) => (x.e.category || "cat_other") === state.activeCatFilter,
+            );
+          }
+          list.sort((a, b) => b.s - a.s);
+          const resultBox = $("#searchResultContainer");
+          $("#searchCount").textContent = list.length;
+          if (!list.length) {
+            resultBox.innerHTML = `<div class="wiki-empty">
+              没有找到与「<b>${escapeHtml(kw)}</b>」匹配的条目。<br />
+              试试减少关键词？
+            </div>`;
+            return;
+          }
+          // 高亮优先使用用户原文 kw（最左完整 token）
+          const firstTok = kw.split(/\s+/).filter(Boolean)[0] || kw;
+          if (state.viewMode === "list") {
+            resultBox.innerHTML =
+              `<ul class="entry-list">` +
+              list.map((x) => renderEntryListItem(x.e, firstTok)).join("") +
+              `</ul>`;
+          } else {
+            resultBox.innerHTML =
+              `<div class="wiki-result-list">` +
+              list.map((x) => renderEntryCard(x.e, firstTok)).join("") +
+              `</div>`;
+          }
+        }
+
+        function bindEvents() {
+          const form = $("#wikiSearchForm");
+          const input = $("#wikiSearchInput");
+          const btn = $("#wikiSearchBtn");
+          if (!form || !input || !btn) return; // 防御式：元素缺失不阻塞后续流程
+
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            doSearch(input.value);
+          });
+          btn.addEventListener("click", () => {
+            doSearch(input.value);
+            // 用 scrollIntoView 而非改 hash：hash 重复设置不会再次触发跳转
+            const target = $("#searchHeader").classList.contains("active")
+              ? $("#searchHeader")
+              : $("#categoryContainer");
+            if (target)
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          // 输入时实时过滤（延迟 120ms），清空时回到分类视图
+          let t;
+          input.addEventListener("input", () => {
+            clearTimeout(t);
+            const v = input.value;
+            t = setTimeout(() => doSearch(v), 120);
+          });
+
+          // URL hash 支持：#q=xxx 打开自动搜索
+          const hash = new URLSearchParams(
+            window.location.hash.replace(/^#/, ""),
+          );
+          const q = hash.get("q");
+          if (q) {
+            input.value = q;
+            doSearch(q);
+          }
+
+          // 侧栏"🔍 搜索"锚点：使用事件委托，避免元素尚未渲染时 addEventListener 在 null 上抛错
+          document.addEventListener("click", (ev) => {
+            const link =
+              ev.target &&
+              ev.target.closest &&
+              ev.target.closest("#jumpSearchLink");
+            if (!link) return;
+            ev.preventDefault();
+            input.focus();
+            try {
+              input.select();
+            } catch (_) {}
+            if (window.scrollTo)
+              window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          // 侧栏"🎲 随机条目"：从已加载索引随机挑一页跳转（事件委托，元素稍后才渲染）
+          document.addEventListener("click", (ev) => {
+            const link =
+              ev.target &&
+              ev.target.closest &&
+              ev.target.closest("#randomPageLink");
+            if (!link) return;
+            ev.preventDefault();
+            const entries = state.index && state.index.entries;
+            if (entries && entries.length) {
+              const pick = entries[Math.floor(Math.random() * entries.length)];
+              if (pick && pick.url) window.location.href = pick.url;
+            }
+          });
+
+          // 导航栏展开/折叠：汉堡按钮、标题、遮罩、TOC 链接均触发（scrim 由 JS 同步显隐）
+          const sidebar = $("#wikiSidebar");
+          const sidebarTitle = sidebar && sidebar.querySelector("h3");
+          const navToggle = $("#navToggle");
+          const navScrim = $("#navScrim");
+          const tocList = sidebar && sidebar.querySelector("#sidebarToc");
+          const syncScrim = () => {
+            if (navScrim && sidebar)
+              navScrim.classList.toggle("show", sidebar.classList.contains("expanded"));
+          };
+          const closeNav = () => {
+            if (!sidebar) return;
+            sidebar.classList.remove("expanded");
+            syncScrim();
+          };
+          const toggleNav = () => {
+            if (!sidebar) return;
+            sidebar.classList.toggle("expanded");
+            syncScrim();
+            if (navToggle)
+              navToggle.setAttribute("aria-expanded", String(sidebar.classList.contains("expanded")));
+          };
+          if (sidebarTitle) sidebarTitle.addEventListener("click", toggleNav);
+          if (navToggle) navToggle.addEventListener("click", toggleNav);
+          if (navScrim) navScrim.addEventListener("click", closeNav);
+          if (tocList) {
+            tocList.addEventListener("click", (e) => {
+              if (e.target.closest("a")) closeNav();
+            });
+          }
+
+          // 视图切换：卡片 ↔ 紧凑标题列表（偏好记入 localStorage）
+          const toggleBtn = $("#viewToggle");
+          if (toggleBtn) {
+            try {
+              const saved = localStorage.getItem("wikiViewMode");
+              if (saved === "list" || saved === "card") state.viewMode = saved;
+            } catch (_) {}
+            updateViewToggle();
+            toggleBtn.addEventListener("click", () => {
+              state.viewMode = state.viewMode === "list" ? "card" : "list";
+              try {
+                localStorage.setItem("wikiViewMode", state.viewMode);
+              } catch (_) {}
+              updateViewToggle();
+              if (state.index) renderCategories(state.index);
+            });
+          }
+        }
+
+        function updateViewToggle() {
+          const toggleBtn = $("#viewToggle");
+          if (!toggleBtn) return;
+          if (state.viewMode === "list") {
+            toggleBtn.textContent = "▦ 卡片视图";
+            toggleBtn.title = "切换为卡片视图";
+          } else {
+            toggleBtn.textContent = "▤ 紧凑列表";
+            toggleBtn.title = "切换为紧凑列表视图";
+          }
+        }
+
+        // ---------- 内部资料的按需检索 ----------
+        // 默认视图不加载隐藏内容；只有以内部视图打开时才按需加载，
+        // 并把后台全文并入搜索域（搜索结果卡片会带"含后台层"角标）。
+        function renderBackstageHint(data) {
+          const host = $("#statRow");
+          if (!host || $("#backstageStat")) return;
+          const n =
+            (data && data.entry_count) ||
+            Object.keys((data && data.entries) || {}).length ||
+            0;
+          const b = (data && data.block_count) || 0;
+          const span = document.createElement("span");
+          span.id = "backstageStat";
+          span.innerHTML = `🔒 backstage 内部检索已启用 · <b>${n}</b> 个条目含隐藏内容（<b>${b}</b> 段）`;
+          host.appendChild(span);
+        }
+
+        function applyBackstageIndex(data) {
+          if (!data || !data.entries || !state.index) return false;
+          const bySlug = {};
+          (state.index.entries || []).forEach((e) => {
+            bySlug[e.slug] = e;
+          });
+          let n = 0;
+          Object.keys(data.entries).forEach((slug) => {
+            const e = bySlug[slug];
+            if (!e) return;
+            e._bs = data.entries[slug].text || "";
+            e._bsLayers = data.entries[slug].layers || [];
+            n++;
+          });
+          state.backstage.loaded = true;
+          state.backstage.entries = n;
+          state.backstage.blocks = data.block_count || 0;
+          renderBackstageHint(data);
+          // 若当前正处于搜索态，重新跑一次查询把后台命中带出来
+          if (state.currentKw) runAndRenderSearchQuery();
+          return true;
+        }
+
+        function loadBackstageScript(src) {
+          return new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = src;
+            s.onload = () => resolve(true);
+            s.onerror = () => reject(new Error("script load failed: " + src));
+            document.head.appendChild(s);
+          });
+        }
+
+        async function loadBackstageIndex() {
+          if (!(window.SRP_BACKSTAGE && window.SRP_BACKSTAGE.on)) return;
+          if (state.backstage.requested) return;
+          state.backstage.requested = true;
+          // 路径 1：fetch JSON
+          try {
+            const resp = await fetch("wiki/wiki_backstage_index.json", {
+              cache: "no-cache",
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            if (applyBackstageIndex(await resp.json())) return;
+          } catch (_) {}
+          // 路径 2：兜底快照 JS（按需注入，不占默认视图的流量）
+          try {
+            if (!window.WIKI_BACKSTAGE_SNAPSHOT) {
+              await loadBackstageScript("wiki/wiki_backstage_index_snapshot.js");
+            }
+            if (window.WIKI_BACKSTAGE_SNAPSHOT) {
+              if (applyBackstageIndex(window.WIKI_BACKSTAGE_SNAPSHOT)) return;
+            }
+          } catch (_) {}
+          console.warn("[wiki] backstage 索引未能加载，内部检索不可用");
+        }
+
+        // ---------- 分段索引：元数据（紧凑）+ 分类分片（含摘要） ----------
+        const SHARD_BASE = "wiki/";
+        const loadedCats = Object.create(null);
+        const pendingCats = Object.create(null);
+        let sectionObserver = null;
+        let snapshotMode = false;
+
+        // 把新的分段索引结构转成页面原有渲染所需的结构
+        function normalizeIndex(meta) {
+          const cats = {};
+          const order = [];
+          (meta.categories || []).forEach((c, i) => {
+            cats[c.id] = {
+              name: c.name,
+              order: i,
+              count: c.count,
+              kind: c.kind,
+              file: c.file,
+              v: c.v,
+            };
+            order.push(c.id);
+          });
+          const entries = (meta.entries || []).map((e) => ({
+            slug: e.s,
+            title: e.d,
+            display: e.d,
+            aliases: e.a || [],
+            search_aliases: [],
+            category: e.c,
+            url: e.u,
+            kind: e.k,
+            summary: "",
+          }));
+          return {
+            category_order: meta.category_order || order,
+            categories: cats,
+            entries,
+            counts: meta.counts || {},
+            generated_at: meta.generated_at || "",
+          };
+        }
+
+        async function loadShard(cid) {
+          if (!cid || loadedCats[cid] || pendingCats[cid]) return;
+          const cat = state.index && state.index.categories[cid];
+          if (!cat || !cat.file) return;
+          pendingCats[cid] = true;
+          try {
+            const resp = await fetch(
+              SHARD_BASE + cat.file + "?v=" + encodeURIComponent(cat.v || ""),
+              { cache: "force-cache" },
+            );
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const data = await resp.json();
+            const map = Object.create(null);
+            (data.entries || []).forEach((e) => {
+              map[e.slug] = e;
+            });
+            state.index.entries.forEach((e) => {
+              const full = map[e.slug];
+              if (!full) return;
+              e.summary = full.summary || "";
+              e.author = full.author || "";
+              e.mtime = full.mtime || 0;
+            });
+            loadedCats[cid] = true;
+            renderCategories(state.index);
+            observeSections();
+            applySearchView();
+          } catch (err) {
+            console.warn("[index] 分片加载失败", cid, err);
+          } finally {
+            delete pendingCats[cid];
+          }
+        }
+
+        function observeSections() {
+          if (!sectionObserver) return;
+          sectionObserver.disconnect();
+          document.querySelectorAll("section.wiki-category").forEach((s) => {
+            if (!loadedCats[s.id]) sectionObserver.observe(s);
+          });
+        }
+
+        function setupSectionObserver() {
+          if (!("IntersectionObserver" in window)) return;
+          sectionObserver = new IntersectionObserver(
+            (list) => {
+              list.forEach((en) => {
+                if (!en.isIntersecting) return;
+                sectionObserver.unobserve(en.target);
+                loadShard(en.target.id);
+              });
+            },
+            { rootMargin: "240px 0px" },
+          );
+          observeSections();
+        }
+
+        // 空闲时按顺序补齐剩余分片，保证搜索摘要完整；不阻塞首屏
+        function idleLoadRest(delay) {
+          const order = (state.index && state.index.category_order) || [];
+          const next = order.find((cid) => !loadedCats[cid]);
+          if (!next) return;
+          setTimeout(() => {
+            loadShard(next).then(() => idleLoadRest(260));
+          }, delay);
+        }
+
+        function applyLoadedIndex(data, sourceHint) {
+          if (!data || !Array.isArray(data.entries)) {
+            throw new Error("索引数据结构异常：缺少 entries 字段");
+          }
+          state.index = data;
+          const loading = $("#loadingHint");
+          if (loading) loading.style.display = "none";
+          renderSidebar(data);
+          renderStats(data);
+          renderHeroTips(data);
+          renderCategories(data);
+          // 把数据源写到侧栏脚注便于排查
+          const sideFoot = document.querySelector("#wikiSidebar .sidebar-foot");
+          if (sideFoot && sourceHint) {
+            const mark = document.createElement("div");
+            mark.style.marginTop = "6px";
+            mark.style.fontSize = "0.75rem";
+            mark.style.color = "var(--wiki-muted)";
+            mark.textContent = "数据源：" + sourceHint;
+            sideFoot.appendChild(mark);
+          }
+          applySearchView();
+          if (!snapshotMode) setupSectionObserver();
+          loadBackstageIndex();
+        }
+
+        async function loadIndex() {
+          const loading = $("#loadingHint");
+          try {
+            // 元数据每次都向服务器确认（304 时几乎零开销），确保内容更新后立即生效
+            const resp = await fetch(INDEX_URL, { cache: "no-cache" });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const meta = await resp.json();
+            const data = normalizeIndex(meta);
+            snapshotMode = false;
+            const short =
+              (meta.counts ? meta.counts.total : data.entries.length) + " 条";
+            applyLoadedIndex(data, "分段索引 · " + short);
+            // 首屏优先：前两个分类立刻加载，其余交给滚动与空闲加载
+            (data.category_order || []).slice(0, 2).forEach(loadShard);
+            idleLoadRest(800);
+          } catch (e) {
+            // 降级：本地 file:// 直接打开（或 JSON 缺失）时，改用整份快照渲染
+            try {
+              await loadSnapshotScript();
+              const snap = window.WIKI_INDEX_SNAPSHOT;
+              if (!snap || !Array.isArray(snap.entries)) {
+                throw new Error("快照文件缺失或结构异常");
+              }
+              snapshotMode = true;
+              applyLoadedIndex(snap, "本地快照 · " + snap.entries.length + " 条");
+              return;
+            } catch (e2) {
+              if (!loading) return;
+              loading.innerHTML =
+                '<b style="color:#b84d4d">索引未能正确加载。</b><br />' +
+                "请先在项目根目录运行 <code>python scripts/wiki_build_index.py</code>，" +
+                "生成 <code>wiki/wiki_index.json</code>、<code>wiki/index/*.json</code> 与 " +
+                "<code>wiki/wiki_index_full_snapshot.js</code>。" +
+                '<details style="margin-top:8px"><summary>调试信息</summary>' +
+                '<pre style="margin:6px 0 0">' +
+                escapeHtml(
+                  (e && e.message ? e.message : String(e)) +
+                    "\n快照：" +
+                    (e2 && e2.message ? e2.message : String(e2)),
+                ) +
+                "</pre></details>";
+            }
+          }
+        }
+
+        // 本地快照：仅当 fetch 索引失败时（典型是 file:// 直接打开）才注入
+        function loadSnapshotScript() {
+          if (window.WIKI_INDEX_SNAPSHOT) return Promise.resolve();
+          if (window.__snapshotLoading) return window.__snapshotLoading;
+          window.__snapshotLoading = new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = "wiki/wiki_index_full_snapshot.js";
+            s.onload = () => resolve();
+            s.onerror = () =>
+              reject(new Error("无法加载 wiki/wiki_index_full_snapshot.js"));
+            document.head.appendChild(s);
+          });
+          return window.__snapshotLoading;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+          try {
+            bindEvents();
+          } catch (e) {
+            /* 不阻塞加载索引 */ console.error(e);
+          }
+          loadIndex();
+        });
+      })();
+    </script>
+    <script
+      src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"
+      defer></script>
   </body>
 </html>
