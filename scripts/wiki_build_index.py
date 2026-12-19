@@ -51,24 +51,39 @@ DOC_GROUPS = {
 }
 DOC_GROUP_ORDER = ['星球圈相关', '技术与规范', '城市介绍', '其他']
 
-# 官网（srpn.top）固定外链：不抓取正文，只挂标题、简介与外链，单独成一个分类。
-EXTERNAL_SITE_NAME = '官方站 · 星球阁官网（外链）'
-EXTERNAL_SITE_ID = 'ext_srpn'
-EXTERNAL_LINKS = [
-    ('星球阁官网首页', '官网入口：组织简介、成员名单、加入方式与基本数据。', 'https://srpn.top/'),
-    ('星球阁历史', '官方通史，从2019年建阁讲起，按年份分章。', 'https://srpn.top/srpn/history'),
-    ('星球阁时间轴', '按日期排列的大事记，适合快速定位事件发生时间。', 'https://srpn.top/srpn/timeline.html'),
-    ('星球阁成员分类', '阁主、副阁主、管理员等职务层级的官方说明。', 'https://srpn.top/srpn/memClass'),
-    ('星球阁主群管理员行事规则', '主群管理员的职责边界与日常操作规范。', 'https://srpn.top/srpn/moderatorRule'),
-    ('星球阁现行条例', '现行《星球阁主群及附属群聊管制一般条例》全文。', 'https://srpn.top/srpn/TL.html'),
-    ('星球阁旧版条例备份页', '已废止的《星球阁条例》历代版本存档，仅作查证。', 'https://srpn.top/srpn/TL_old.html'),
-    ('星球阁处罚条例', '随《星球阁条例》废止的处罚条例，页面保留废止说明与历史条款。', 'https://srpn.top/srpn/violations'),
-    ('星球阁旧处罚条例备份页', '旧版处罚条例与历史处罚标准存档。', 'https://srpn.top/srpn/violations_old.html'),
-    ('星球阁的附属组织', '分组织总览：星球地理等分支的定位与现状。', 'https://srpn.top/affiliateed/affiliateed'),
-    ('星球地理', '分组织星球地理（SRPG）的介绍页。', 'https://srpn.top/affiliateed/srpg'),
-    ('星球阁的代表作品', '成员代表作品的官方展示页。', 'https://srpn.top/masterpiece.html'),
-    ('测试页面', '官网的测试页（/test），放的是《星球阁历史》三版文本的逐段差异对照，草稿性质，不作正式条目。', 'https://srpn.top/test'),
-    ('网页统计页面', '官网访问量统计。', 'https://srpn.top/traffic.html'),
+# 外站导航：站点 → 分区 → 链接。不抓取正文，只挂标题、简介与外链，合并成一个分类。
+# 二级结构（site + section）用于提高导航颗粒度：新增站点往 EXTERNAL_SITES 追加一项即可。
+EXTERNAL_SITE_NAME = '外站导航'
+EXTERNAL_SITE_ID = 'ext'
+EXTERNAL_SITES = [
+    {
+        'name': '星球阁官网',
+        'home': 'https://srpn.top/',
+        'sections': [
+            ('总览与人员', [
+                ('星球阁官网首页', '官网入口：组织简介、成员名单、加入方式与基本数据。', 'https://srpn.top/'),
+                ('星球阁历史', '官方通史，从2019年建阁讲起，按年份分章。', 'https://srpn.top/srpn/history'),
+                ('星球阁时间轴', '按日期排列的大事记，适合快速定位事件发生时间。', 'https://srpn.top/srpn/timeline.html'),
+                ('星球阁成员分类', '阁主、副阁主、管理员等职务层级的官方说明。', 'https://srpn.top/srpn/memClass'),
+                ('星球阁主群管理员行事规则', '主群管理员的职责边界与日常操作规范。', 'https://srpn.top/srpn/moderatorRule'),
+                ('星球阁的代表作品', '成员代表作品的官方展示页。', 'https://srpn.top/masterpiece.html'),
+            ]),
+            ('条例与规则', [
+                ('星球阁现行条例', '现行《星球阁主群及附属群聊管制一般条例》全文。', 'https://srpn.top/srpn/TL.html'),
+                ('星球阁旧版条例备份页', '已废止的《星球阁条例》历代版本存档，仅作查证。', 'https://srpn.top/srpn/TL_old.html'),
+                ('星球阁处罚条例', '随《星球阁条例》废止的处罚条例，页面保留废止说明与历史条款。', 'https://srpn.top/srpn/violations'),
+                ('星球阁旧处罚条例备份页', '旧版处罚条例与历史处罚标准存档。', 'https://srpn.top/srpn/violations_old.html'),
+            ]),
+            ('附属组织', [
+                ('星球阁的附属组织', '分组织总览：星球地理等分支的定位与现状。', 'https://srpn.top/affiliateed/affiliateed'),
+                ('星球地理', '分组织星球地理（SRPG）的介绍页。', 'https://srpn.top/affiliateed/srpg'),
+            ]),
+            ('站点与其他', [
+                ('网页统计页面', '官网访问量统计。', 'https://srpn.top/traffic.html'),
+                ('测试页面', '官网的测试页（/test），放的是《星球阁历史》三版文本的逐段差异对照，草稿性质，不作正式条目。', 'https://srpn.top/test'),
+            ]),
+        ],
+    },
 ]
 # docs/ 下不作为文章收录的文件（首页、模板等）
 DOC_EXCLUDE = {'index', 'wiki_intro', 'README'} 
@@ -311,11 +326,32 @@ def _strip_html(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
+def _plain_text(text, limit=2000):
+    """把 markdown / html 正文压成检索用纯文本：去代码块与标记、压空白、截断。
+
+    只给文章生成正文检索域（约 2000 字），避免把整站体积撑大。
+    """
+    text = re.sub(r'```[\s\S]*?```', ' ', text)
+    text = re.sub(r'<script[\s\S]*?</script>', ' ', text, flags=re.I)
+    text = re.sub(r'<style[\s\S]*?</style>', ' ', text, flags=re.I)
+    text = re.sub(r'<[^>]+>', ' ', text)
+    text = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', text)
+    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)
+    text = re.sub(r'^\s{0,3}#{1,6}\s*', '', text, flags=re.M)
+    text = re.sub(r'^\s{0,3}(?:>\s*)+', '', text, flags=re.M)
+    text = re.sub(r'^\s{0,3}[-*+]\s+', '', text, flags=re.M)
+    text = re.sub(r'^\s*\|', '', text, flags=re.M)
+    text = re.sub(r'[*_`~|]+', ' ', text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text[:limit]
+
+
 def scan_docs():
     """扫描 docs/ 下的 .md 与 .html，生成文章区条目。
 
-    文章区按 DOC_GROUPS 分成四组，分类 id 为 art_<分组名>，排在 wiki 分类之后。
-    返回 (articles, group_categories)；articles 中的 entry 与 wiki 条目同构。
+    全部文章合并为一个分类（id=art），组别放在条目的 group 字段里，
+    由前端在分类内部按 group 出小标题，侧栏不再拆成四行。
+    返回 (articles, categories)；articles 中的 entry 与 wiki 条目同构。
     """
     articles = []
     if not os.path.isdir(DOCS_DIR):
@@ -334,12 +370,13 @@ def scan_docs():
                 content = f.read()
         except Exception:
             continue
-        title, author, summary = '', '', ''
+        title, author, summary, text = '', '', '', ''
         if ext == '.md':
             fm, body = extract_frontmatter_and_body(content)
             title = fm.get('title') or slug
             author = fm.get('author', '')
             summary = fm.get('description', '') or extract_summary(body)
+            text = _plain_text(body)
         else:
             m = re.search(r'<title[^>]*>([\s\S]*?)</title>', content, re.I)
             title = _strip_html(m.group(1)) if m else ''
@@ -351,6 +388,7 @@ def scan_docs():
             if not summary:
                 m = re.search(r'<p[^>]*>([\s\S]*?)</p>', content, re.I)
                 summary = _strip_html(m.group(1)) if m else ''
+            text = _plain_text(content)
         if len(summary) > 140:
             summary = summary[:140] + '…'
         group = DOC_GROUPS.get(slug, '星球圈相关')
@@ -366,9 +404,11 @@ def scan_docs():
             'slug': slug,
             'title': title,
             'display': title,
-            'category': 'art_' + group,
+            'category': 'art',
             'author': author,
             'summary': summary,
+            # 正文纯文本：仅用于全文检索（前端 score 里作为弱域），不在卡片上展示
+            'text': text,
             'aliases': [],
             'search_aliases': [],
             'mtime': mtime,
@@ -376,30 +416,34 @@ def scan_docs():
             'kind': 'article',
             'group': group,
         })
-    cats = []
-    for i, g in enumerate(DOC_GROUP_ORDER):
-        cats.append({'id': 'art_' + g, 'name': '文章区 · ' + g, 'order': 100 + i, 'group': g})
+    cats = [{'id': 'art', 'name': '文章区', 'order': 100, 'kind': 'article'}]
     return articles, cats
 
 
 def build_external_site():
-    """官网固定外链：写死标题、简介与外链，不抓取正文，单独成一个分类。"""
+    """外站导航：按「站点 → 分区」写死标题、简介与外链，不抓取正文，合并成一个分类。"""
     entries = []
-    for i, (title, desc, url) in enumerate(EXTERNAL_LINKS):
-        entries.append({
-            'slug': 'ext_' + str(i),
-            'title': title,
-            'display': title,
-            'category': EXTERNAL_SITE_ID,
-            'author': '',
-            'summary': desc,
-            'aliases': [],
-            'search_aliases': [],
-            'mtime': 0,
-            'url': url,
-            'kind': 'link',
-            'order': i,
-        })
+    for site in EXTERNAL_SITES:
+        site_name = site.get('name', '')
+        for section, links in site.get('sections', []):
+            for title, desc, url in links:
+                entries.append({
+                    'slug': 'ext_' + str(len(entries)),
+                    'title': title,
+                    'display': title,
+                    'category': EXTERNAL_SITE_ID,
+                    'author': '',
+                    'summary': desc,
+                    'text': '',
+                    'aliases': [],
+                    'search_aliases': [],
+                    'mtime': 0,
+                    'url': url,
+                    'kind': 'link',
+                    'site': site_name,
+                    'section': section,
+                    'order': len(entries),
+                })
     cat = {'id': EXTERNAL_SITE_ID, 'name': EXTERNAL_SITE_NAME, 'order': 200, 'kind': 'link'}
     return entries, cat
 
@@ -458,7 +502,7 @@ def build_index():
             'kind': 'wiki',
         })
 
-    # 合并文章区（docs/）与官网固定外链，并打包为「元数据 + 分片」
+    # 合并文章区（docs/）与外站导航，并打包为「元数据 + 分片」
     articles, art_cats = scan_docs()
     for c in art_cats:
         categories.append(c)
@@ -491,7 +535,7 @@ def build_index():
             'id': cid,
             'name': c['name'],
             'count': len(items),
-            'kind': 'article' if cid.startswith('art_')
+            'kind': 'article' if cid == 'art'
                     else ('link' if cid == EXTERNAL_SITE_ID else 'wiki'),
             'file': f'index/{len(cat_meta)}.json',
             'v': ver,
@@ -519,7 +563,8 @@ def main():
     if '--dry' in sys.argv:
         print(json.dumps(data, ensure_ascii=False, indent=2))
         print(f'\n[INFO] 共 {data["counts"]["total"]} 条'
-              f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}），'
+              f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}'
+              f' / 外站 {data["counts"]["link"]}），'
               f'{len(data["categories"])} 个分类，{len(shards)} 个分片')
         return
 
@@ -570,7 +615,8 @@ def main():
     shard_sizes = sum(len(p) for p in shards.values())
     print(f'[OK] 已生成: {OUT_JSON}')
     print(f'     条目：wiki {data["counts"]["wiki"]} + 文章 {data["counts"]["article"]}'
-          f' = {data["counts"]["total"]}，分类 {len(data["categories"])} 个')
+          f' + 外站 {data["counts"]["link"]} = {data["counts"]["total"]}，'
+          f'分类 {len(data["categories"])} 个')
     print(f'     元数据 {meta_size}B / 分片 {len(shards)} 个共 {shard_sizes}B / 本地快照 {len(snap_js.encode("utf-8"))}B')
 
 
