@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <meta charset="utf-8" />
+    <title>SRAP 目录 · 星球阁非官方文档汇总站</title>
+    <link rel="Shortcut Icon" href="/icon/SRPNlogo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="《星球阁存档计划》（SRAP）文件级目录索引：层级、日期、字数与已审核章节，不含正文。" />
+    <link rel="stylesheet" href="/css/basic.css" />
+    <style>
+      :root {
+        --srap-border: #d9d9d2;
+        --srap-muted: #6a737d;
+        --srap-bg: #fafaf7;
+        --srap-accent: var(--linkColor);
+      }
+      body {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: var(--bgColor);
+      }
+      .srap-header {
+        background: #fff;
+        border-bottom: 1px solid var(--srap-border);
+        padding: 26px 16px 20px;
+        text-align: center;
+      }
+      .srap-header h1 {
+        font-size: 1.8rem;
+        margin: 0 0 6px;
+      }
+      .srap-header .sub {
+        color: var(--srap-muted);
+        font-size: 0.9rem;
+        line-height: 1.8;
+      }
+      .srap-header .crumbs {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: var(--srap-muted);
+      }
+      .srap-header .crumbs a {
+        color: var(--srap-accent);
+      }
+      .srap-wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      .srap-notice {
+        background: #fff;
+        border: 1px solid var(--srap-border);
+        border-left: 4px solid var(--srap-accent);
+        border-radius: 4px;
+        padding: 12px 16px;
+        color: #3a3a3a;
+        font-size: 0.88rem;
+        line-height: 1.8;
+        margin-bottom: 18px;
+      }
+      .srap-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .srap-search {
+        flex: 1 1 280px;
+        min-width: 220px;
+        padding: 9px 12px;
+        border: 1px solid var(--srap-border);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        outline: none;
+        background: #fff;
+        color: var(--textColor);
+      }
+      .srap-search:focus {
+        border-color: var(--srap-accent);
+        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.12);
+      }
+      .lvchips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .lvchip {
+        padding: 4px 11px;
+        border: 1px solid var(--srap-border);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 0.82rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lvchip:hover {
+        background: #f0f4f8;
+      }
+      .lvchip.active {
+        background: var(--srap-accent);
+        border-color: var(--srap-accent);
+        color: #fff;
+      }
+      .srap-count {
+        color: var(--srap-muted);
+        font-size: 0.85rem;
+        margin: 4px 0 18px;
+      }
+      .srap-level {
+        margin-bottom: 26px;
+      }
+      .srap-level h2 {
+        font-size: 1.15rem;
+        border-bottom: 1px solid var(--srap-border);
+        padding-bottom: 6px;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .srap-level h2 .lcount {
+        font-size: 0.78rem;
+        color: var(--srap-muted);
+        background: #ececec;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-weight: 400;
+      }
+      .srap-level h2 .ldesc {
+        font-size: 0.8rem;
+        color: var(--srap-muted);
+        font-weight: 400;
+      }
+      .srap-file {
+        background: #fff;
+        border: 1px solid var(--srap-border);
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        scroll-margin-top: 12px;
+      }
+      .srap-file:target {
+        border-color: var(--srap-accent);
+        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.1);
+      }
+      .sf-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .sf-level {
+        font-size: 0.74rem;
+        color: #fff;
+        background: #7b8794;
+        border-radius: 4px;
+        padding: 1px 7px;
+        line-height: 1.7;
+      }
+      .sf-level.zhu { background: #b45309; }
+      .sf-level.he { background: #1f6f8b; }
+      .sf-level.zhuan { background: #7c3aed; }
+      .sf-level.chang { background: #64748b; }
+      .sf-level.dang { background: #6b7280; }
+      .sf-level.ma { background: #0f766e; }
+      .sf-title {
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 600;
+      }
+      .sf-badge {
+        font-size: 0.72rem;
+        color: #92400e;
+        background: #fef3c7;
+        border: 1px solid #fde68a;
+        border-radius: 999px;
+        padding: 0 8px;
+        line-height: 1.7;
+      }
+      .sf-path {
+        margin: 6px 0 4px;
+        color: var(--srap-muted);
+        font-size: 0.78rem;
+        word-break: break-all;
+      }
+      .sf-summary {
+        margin: 4px 0;
+        color: #3a3a3a;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        text-indent: 0;
+      }
+      .sf-meta {
+        color: var(--srap-muted);
+        font-size: 0.78rem;
+        margin-top: 4px;
+      }
+      .sf-sections {
+        margin-top: 8px;
+        border-top: 1px dashed var(--srap-border);
+        padding-top: 6px;
+      }
+      .sf-sections summary {
+        cursor: pointer;
+        color: var(--srap-accent);
+        font-size: 0.84rem;
+        list-style: none;
+      }
+      .sf-sections summary::-webkit-details-marker {
+        display: none;
+      }
+      .sf-sections summary::before {
+        content: "▸ ";
+      }
+      .sf-sections[open] summary::before {
+        content: "▾ ";
+      }
+      .sf-sections ol {
+        margin: 8px 0 2px 18px;
+        padding: 0;
+        color: #3a3a3a;
+        font-size: 0.86rem;
+        line-height: 1.9;
+      }
+      .sf-note {
+        margin: 6px 0 0;
+        color: var(--srap-muted);
+        font-size: 0.8rem;
+        line-height: 1.7;
+        text-indent: 0;
+      }
+      .sf-hidden {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--srap-border);
+        color: var(--srap-muted);
+        font-size: 0.8rem;
+      }
+      .srap-footer {
+        max-width: 900px;
+        margin: 0 auto 34px;
+        padding: 0 16px;
+        color: var(--srap-muted);
+        font-size: 0.82rem;
+        line-height: 1.8;
+        text-align: center;
+      }
+      .srap-empty {
+        padding: 28px 12px;
+        text-align: center;
+        color: var(--srap-muted);
+        background: #fff;
+        border: 1px dashed var(--srap-border);
+        border-radius: 6px;
+      }
+      mark.hit {
+        background: #fff1a8;
+        padding: 0 1px;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="srap-header">
+      <h1>SRAP 目录</h1>
+      <div class="sub">
+        《星球阁存档计划》文件级目录索引 · 只公开文件名、层级、日期、字数与已审核章节，不含正文
+      </div>
+      <div class="crumbs">
+        <a href="/">返回首页</a> · <a href="/wiki/SRAP">SRAP 条目</a> ·
+        <a href="https://srpn.top" target="_blank" rel="noopener">星球阁官网</a>
+      </div>
+    </header>
+
+    <div class="srap-wrap">
+      <div class="srap-notice" id="srapNotice">
+        正在加载目录…
+      </div>
+
+      <div class="srap-toolbar">
+        <input
+          id="srapSearch"
+          class="srap-search"
+          type="text"
+          placeholder="搜索文件名或说明（[常] 仅可按文件名检索）…"
+          autocomplete="off" />
+      </div>
+      <div class="lvchips" id="srapLevelChips"></div>
+      <div class="srap-count" id="srapCount"></div>
+
+      <div id="srapLevels">
+        <div class="srap-empty">正在加载 SRAP 目录数据…</div>
+      </div>
+    </div>
+
+    <footer class="srap-footer">
+      <hr />
+      <p>
+        本页由脚本按本地存档文件自动生成目录，仅收录元数据与人工审核过的章节标题；
+        [专][常] 等对话类资料的正文与未公开章节不在本站发布，需授权查阅。
+      </p>
+      <p>内容仅供参考，不代表官方立场。更多详情请参考 <a href="https://srpn.top" target="_blank" rel="noopener">srpn.top</a>。</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var DATA_URL = "srap_catalog.json";
+        var state = { data: null, level: "all", kw: "" };
+        var $ = function (sel) {
+          return document.querySelector(sel);
+        };
+
+        function escapeHtml(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function escapeForRegex(s) {
+          return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function highlight(text, kw) {
+          var safe = escapeHtml(text || "");
+          if (!kw) return safe;
+          var re = new RegExp("(" + escapeForRegex(kw) + ")", "ig");
+          return safe.replace(re, '<mark class="hit">$1</mark>');
+        }
+
+        function fmt(n) {
+          return Number(n || 0).toLocaleString("zh-CN");
+        }
+
+        function load() {
+          fetch(DATA_URL, { cache: "no-cache" })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (data) {
+              state.data = data;
+              renderNotice();
+              renderChips();
+              render();
+              openFromHash();
+            })
+            .catch(function (err) {
+              $("#srapLevels").innerHTML =
+                '<div class="srap-empty">目录数据加载失败：' +
+                escapeHtml(err && err.message ? err.message : String(err)) +
+                "<br />请在项目根目录运行 <code>python scripts/build_srap_catalog.py</code> 生成 " +
+                "<code>srap/srap_catalog.json</code>。</div>";
+              $("#srapNotice").textContent =
+                "未能读取 srap/srap_catalog.json。";
+            });
+        }
+
+        function renderNotice() {
+          var d = state.data;
+          var box = $("#srapNotice");
+          var chips = (d.levels || [])
+            .map(function (lv) {
+              var n = d.files.filter(function (f) {
+                return f.level === lv.mark;
+              }).length;
+              return lv.mark + " " + n;
+            })
+            .join(" · ");
+          box.innerHTML =
+            escapeHtml(d.notice || "") +
+            "<br />版本 " +
+            escapeHtml(d.version || "—") +
+            " · 共 <b>" +
+            fmt(d.stats.files) +
+            "</b> 个文件（" +
+            escapeHtml(chips) +
+            "） · [主核专常] " +
+            fmt(d.stats.counted_chars) +
+            " 有效字符 · 全层级 " +
+            fmt(d.stats.chars) +
+            " 有效字符" +
+            (d.stats_note
+              ? '<br /><span style="font-size:0.8rem">' +
+                escapeHtml(d.stats_note) +
+                "</span>"
+              : "");
+        }
+
+        function renderChips() {
+          var box = $("#srapLevelChips");
+          var levels = state.data.levels || [];
+          var html =
+            '<span class="lvchip' +
+            (state.level === "all" ? " active" : "") +
+            '" data-level="all">全部 · ' +
+            state.data.files.length +
+            "</span>";
+          levels.forEach(function (lv) {
+            var n = state.data.files.filter(function (f) {
+              return f.level === lv.mark;
+            }).length;
+            if (!n) return;
+            html +=
+              '<span class="lvchip' +
+              (state.level === lv.mark ? " active" : "") +
+              '" data-level="' +
+              escapeHtml(lv.mark) +
+              '">' +
+              escapeHtml(lv.mark + " " + lv.name) +
+              " · " +
+              n +
+              "</span>";
+          });
+          box.innerHTML = html;
+          if (!box._bound) {
+            box._bound = true;
+            box.addEventListener("click", function (ev) {
+              var el = ev.target.closest && ev.target.closest(".lvchip");
+              if (!el) return;
+              state.level = el.getAttribute("data-level") || "all";
+              renderChips();
+              render();
+            });
+          }
+        }
+
+        function fileSearchText(f) {
+          var t = f.title + " " + f.file;
+          if (!f.title_only) t += " " + (f.summary || "");
+          return t.toLowerCase();
+        }
+
+        function matched(f) {
+          if (state.level !== "all" && f.level !== state.level) return false;
+          if (!state.kw) return true;
+          return fileSearchText(f).indexOf(state.kw) >= 0;
+        }
+
+        function render() {
+          var d = state.data;
+          var files = d.files.filter(matched);
+          $("#srapCount").textContent =
+            "显示 " +
+            files.length +
+            " / " +
+            d.files.length +
+            " 个文件" +
+            (state.kw ? "（关键词：" + state.kw + "）" : "");
+          if (!files.length) {
+            $("#srapLevels").innerHTML =
+              '<div class="srap-empty">没有匹配的文件。试试减少关键词或切换层级。</div>';
+            return;
+          }
+          var html = "";
+          (d.levels || []).forEach(function (lv) {
+            var list = files.filter(function (f) {
+              return f.level === lv.mark;
+            });
+            if (!list.length) return;
+            html +=
+              '<section class="srap-level"><h2>' +
+              escapeHtml("[" + lv.mark + "] " + lv.name) +
+              '<span class="lcount">' +
+              list.length +
+              '</span><span class="ldesc">' +
+              escapeHtml(lv.desc) +
+              "</span></h2>" +
+              list.map(renderFile).join("") +
+              "</section>";
+          });
+          $("#srapLevels").innerHTML = html;
+        }
+
+        function renderFile(f) {
+          var kw = state.kw;
+          var chapters = f.chapters || [];
+          var sections = "";
+          if (chapters.length) {
+            sections =
+              '<details class="sf-sections"><summary>章节（' +
+              chapters.length +
+              "）</summary><ol>" +
+              chapters
+                .map(function (c) {
+                  return "<li>" + highlight(c, kw) + "</li>";
+                })
+                .join("") +
+              "</ol>" +
+              (f.note
+                ? '<p class="sf-note">' + escapeHtml(f.note) + "</p>"
+                : "") +
+              "</details>";
+          } else if (f.chapters_hidden > 0) {
+            sections =
+              '<div class="sf-hidden">另有 ' +
+              f.chapters_hidden +
+              " 个章节因隐私风险未公开" +
+              (f.note ? "：" + escapeHtml(f.note) : "") +
+              "</div>";
+          } else if (f.note) {
+            sections = '<div class="sf-hidden">' + escapeHtml(f.note) + "</div>";
+          }
+          return (
+            '<article class="srap-file" id="' +
+            escapeHtml(f.id) +
+            '" data-level="' +
+            escapeHtml(f.level) +
+            '">' +
+            '<div class="sf-head">' +
+            '<span class="sf-level ' +
+            escapeHtml(f.level_id) +
+            '">' +
+            escapeHtml(f.level) +
+            "</span>" +
+            '<h3 class="sf-title">' +
+            highlight(f.title, kw) +
+            "</h3>" +
+            (f.sensitive
+              ? '<span class="sf-badge">需授权查阅</span>'
+              : "") +
+            "</div>" +
+            '<div class="sf-path"><code>' +
+            highlight(f.file, kw) +
+            "</code></div>" +
+            (f.summary
+              ? '<p class="sf-summary">' + highlight(f.summary, kw) + "</p>"
+              : "") +
+            '<div class="sf-meta">' +
+            escapeHtml(f.date || "—") +
+            " · " +
+            Math.max(1, Math.round((f.size || 0) / 1024)) +
+            " KB · " +
+            fmt(f.chars) +
+            " 有效字符 · " +
+            escapeHtml(f.type || "") +
+            (chapters.length ? " · " + chapters.length + " 个公开章节" : "") +
+            "</div>" +
+            sections +
+            "</article>"
+          );
+        }
+
+        function openFromHash() {
+          var id = (location.hash || "").replace(/^#/, "");
+          if (!id) return;
+          var el = document.getElementById(id);
+          if (!el) return;
+          var det = el.querySelector("details");
+          if (det) det.open = true;
+          setTimeout(function () {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+
+        $("#srapSearch").addEventListener("input", function (ev) {
+          state.kw = String(ev.target.value || "").trim().toLowerCase();
+          render();
+        });
+
+        window.addEventListener("hashchange", openFromHash);
+        load();
+      })();
+    </script>
+  </body>
+</html>

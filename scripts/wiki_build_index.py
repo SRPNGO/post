@@ -32,6 +32,7 @@ PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 WIKI_DIR = os.path.join(PROJECT_ROOT, 'wiki')
 DOCS_DIR = os.path.join(PROJECT_ROOT, 'docs')
 CATALOG_JSON = os.path.join(WIKI_DIR, 'wiki_catalog.json')
+SRAP_CATALOG = os.path.join(PROJECT_ROOT, 'srap', 'srap_catalog.json')
 OUT_JSON = os.path.join(WIKI_DIR, 'wiki_index.json')
 OUT_DIR = os.path.join(WIKI_DIR, 'index')
 
@@ -448,6 +449,49 @@ def build_external_site():
     return entries, cat
 
 
+def scan_srap():
+    """读取 srap/srap_catalog.json，生成首页可检索的 SRAP 目录条目。
+
+    只收录文件名与说明；标题标记 title_only 的条目（如 [常]）只按文件名检索，
+    章节标题一律不进入检索域，避免把未公开内容带进搜索结果。
+    """
+    if not os.path.isfile(SRAP_CATALOG):
+        return [], None
+    try:
+        with open(SRAP_CATALOG, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        return [], None
+    entries = []
+    for i, item in enumerate(data.get('files') or []):
+        fid = item.get('id') or ('f%02d' % (i + 1))
+        title = item.get('title') or item.get('file') or fid
+        entries.append({
+            'slug': 'srap_' + fid,
+            'title': title,
+            'display': title,
+            'category': 'srap',
+            'author': '',
+            'summary': item.get('summary') or '',
+            'text': '',
+            'aliases': [],
+            'search_aliases': [],
+            'mtime': 0,
+            'url': '/srap/#' + fid,
+            'kind': 'srap',
+            'level': item.get('level', ''),
+            'date': item.get('date', ''),
+            'srap_type': item.get('type', ''),
+            'chapters': len(item.get('chapters') or []),
+            'chapters_hidden': item.get('chapters_hidden') or 0,
+            'title_only': bool(item.get('title_only')),
+            'sensitive': bool(item.get('sensitive')),
+        })
+    cat = {'id': 'srap', 'name': 'SRAP 目录', 'order': 300, 'kind': 'srap',
+           'collapsed': True}
+    return entries, cat
+
+
 def build_index():
     categories, slug_to_cat, slug_to_display = load_catalog(CATALOG_JSON)
 
@@ -508,8 +552,11 @@ def build_index():
         categories.append(c)
     external, ext_cat = build_external_site()
     categories.append(ext_cat)
+    srap_entries, srap_cat = scan_srap()
+    if srap_cat:
+        categories.append(srap_cat)
 
-    # 按 catalog 顺序排序 wiki 条目；文章按分组 + 标题排序；外链单独排在最后
+    # 按 catalog 顺序排序 wiki 条目；文章按分组 + 标题排序；外链与 SRAP 目录排在最后
     rank = {}
     for cidx, cat in enumerate(categories):
         for eidx, e in enumerate(cat.get('entries') or []):
@@ -517,7 +564,7 @@ def build_index():
     wiki_entries = [e for e in entries if e['kind'] == 'wiki']
     wiki_entries.sort(key=lambda x: rank.get(x['slug'], (9999, 9999)))
     articles.sort(key=lambda x: (DOC_GROUP_ORDER.index(x['group']), x['display']))
-    entries = wiki_entries + articles + external
+    entries = wiki_entries + articles + external + srap_entries
 
     # ---- 打包：每个分类一个分片，元数据只保留检索必需字段 ----
     cat_meta = []
@@ -536,9 +583,11 @@ def build_index():
             'name': c['name'],
             'count': len(items),
             'kind': 'article' if cid == 'art'
-                    else ('link' if cid == EXTERNAL_SITE_ID else 'wiki'),
+                    else ('link' if cid == EXTERNAL_SITE_ID
+                          else ('srap' if cid == 'srap' else 'wiki')),
             'file': f'index/{len(cat_meta)}.json',
             'v': ver,
+            'collapsed': bool(c.get('collapsed')),
         })
         shards[f'index/{len(cat_meta) - 1}.json'] = payload
 
@@ -551,6 +600,7 @@ def build_index():
             'wiki': sum(1 for e in entries if e.get('kind') == 'wiki'),
             'article': sum(1 for e in entries if e.get('kind') == 'article'),
             'link': sum(1 for e in entries if e.get('kind') == 'link'),
+            'srap': sum(1 for e in entries if e.get('kind') == 'srap'),
             'total': len(entries),
         },
         'entries': [],
@@ -564,7 +614,7 @@ def main():
         print(json.dumps(data, ensure_ascii=False, indent=2))
         print(f'\n[INFO] 共 {data["counts"]["total"]} 条'
               f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}'
-              f' / 外站 {data["counts"]["link"]}），'
+              f' / 外站 {data["counts"]["link"]} / SRAP {data["counts"]["srap"]}），'
               f'{len(data["categories"])} 个分类，{len(shards)} 个分片')
         return
 
@@ -615,8 +665,8 @@ def main():
     shard_sizes = sum(len(p) for p in shards.values())
     print(f'[OK] 已生成: {OUT_JSON}')
     print(f'     条目：wiki {data["counts"]["wiki"]} + 文章 {data["counts"]["article"]}'
-          f' + 外站 {data["counts"]["link"]} = {data["counts"]["total"]}，'
-          f'分类 {len(data["categories"])} 个')
+          f' + 外站 {data["counts"]["link"]} + SRAP {data["counts"]["srap"]}'
+          f' = {data["counts"]["total"]}，分类 {len(data["categories"])} 个')
     print(f'     元数据 {meta_size}B / 分片 {len(shards)} 个共 {shard_sizes}B / 本地快照 {len(snap_js.encode("utf-8"))}B')
 
 
