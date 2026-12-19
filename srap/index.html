@@ -2,10 +2,10 @@
 <html lang="zh-cn">
   <head>
     <meta charset="utf-8" />
-    <title>SRAP 目录 · 星球阁非官方文档汇总站</title>
+    <title>SRAP 索引 · 星球阁非官方文档汇总站</title>
     <link rel="Shortcut Icon" href="/icon/SRPNlogo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="《星球阁存档计划》（SRAP）文件级目录索引：层级、日期、字数与已审核章节，不含正文。" />
+    <meta name="description" content="《星球阁存档计划》（SRAP）索引：层级、日期、字数与已公开的索引名称，不含正文。" />
     <link rel="stylesheet" href="/css/basic.css" />
     <style>
       :root {
@@ -264,13 +264,13 @@
   </head>
   <body>
     <header class="srap-header">
-      <h1>SRAP 目录</h1>
+      <h1>SRAP 索引</h1>
       <div class="sub">
-        《星球阁存档计划》文件级目录索引 · 只公开文件名、层级、日期、字数与已审核章节，不含正文
+        《星球阁存档计划》索引 · 只公开文件名、层级、日期、字数与已公开的索引名称，不含正文
       </div>
       <div class="crumbs">
         <a href="/">返回首页</a> ·
-        <a href="/?scope=srap">在首页搜索 SRAP</a> ·
+        <a href="/?scope=srap">首页 SRAP 索引</a> ·
         <a href="/wiki/SRAP">SRAP 条目</a> ·
         <a href="https://srpn.top" target="_blank" rel="noopener">星球阁官网</a>
       </div>
@@ -278,28 +278,28 @@
 
     <div class="srap-wrap">
       <div class="srap-notice" id="srapNotice">
-        正在加载目录…
+        正在加载索引…
       </div>
 
       <div class="srap-actions">
-        <a class="srap-gosearch" href="/?scope=srap">在首页搜索 SRAP 内容 →</a>
-        <span>首页搜索支持按文件、章节标题检索；[常] 只可按文件名检索。</span>
+        <a class="srap-gosearch" href="/?scope=srap">在首页查看 SRAP 索引 →</a>
+        <span>首页范围条选「SRAP」可浏览整份索引，也可直接输入关键词检索；[常] 只可按文件名检索。</span>
       </div>
       <div class="lvchips" id="srapLevelChips"></div>
       <div class="srap-count" id="srapCount"></div>
 
       <div id="srapLevels">
-        <div class="srap-empty">正在加载 SRAP 目录数据…</div>
+        <div class="srap-empty">正在加载 SRAP 索引数据…</div>
       </div>
     </div>
 
     <footer class="srap-footer">
       <hr />
       <p>
-        本页由脚本按本地存档文件自动生成目录，仅收录元数据与人工审核过的章节标题；
-        [专][常] 等对话类资料的正文与未公开章节不在本站发布，需授权查阅。
+        本页由脚本按本地存档文件自动生成索引，仅收录元数据与人工审核过的索引名称；
+        [专][常] 等对话类资料的正文与未公开索引不在本站发布，需授权查阅。
       </p>
-      <p>内容仅供参考，不代表官方立场。更多详情请参考 <a href="https://srpn.top" target="_blank" rel="noopener">srpn.top</a>。</p>
+      <p>内容仅供参考，不代表官方立场。更多详情请参考 <a href="https://oc.srpn.top" target="_blank" rel="noopener">oc.srpn.top</a>。</p>
     </footer>
 
     <script>
@@ -340,7 +340,7 @@
             })
             .catch(function (err) {
               $("#srapLevels").innerHTML =
-                '<div class="srap-empty">目录数据加载失败：' +
+                '<div class="srap-empty">索引数据加载失败：' +
                 escapeHtml(err && err.message ? err.message : String(err)) +
                 "<br />请在项目根目录运行 <code>python scripts/build_srap_catalog.py</code> 生成 " +
                 "<code>srap/srap_catalog.json</code>。</div>";
@@ -457,7 +457,7 @@
           var sections = "";
           if (chapters.length) {
             sections =
-              '<details class="sf-sections"><summary>章节（' +
+              '<details class="sf-sections"><summary>索引（' +
               chapters.length +
               "）</summary><ol>" +
               chapters
@@ -480,7 +480,7 @@
             sections =
               '<div class="sf-hidden">另有 ' +
               f.chapters_hidden +
-              " 个章节因隐私风险未公开" +
+              " 条索引因隐私风险未公开" +
               (f.note ? "：" + escapeHtml(f.note) : "") +
               "</div>";
           } else if (f.note) {
@@ -519,7 +519,7 @@
             fmt(f.chars) +
             " 有效字符 · " +
             escapeHtml(f.type || "") +
-            (chapters.length ? " · " + chapters.length + " 个公开章节" : "") +
+            (chapters.length ? " · " + chapters.length + " 条索引" : "") +
             "</div>" +
             sections +
             "</article>"
@@ -533,7 +533,7 @@
           if (!el) return;
           var det = (el.closest && el.closest("details")) || el.querySelector("details");
           if (det) det.open = true;
-          // 章节锚点：给目标行加高亮，避免只滚动却看不出落在哪一条
+          // 索引锚点：给目标行加高亮，避免只滚动却看不出落在哪一条
           if (el.tagName === "LI") el.classList.add("srap-target");
           setTimeout(function () {
             el.scrollIntoView({ behavior: "smooth", block: "center" });

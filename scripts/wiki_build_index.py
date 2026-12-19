@@ -450,10 +450,10 @@ def build_external_site():
 
 
 def scan_srap():
-    """读取 srap/srap_catalog.json，生成首页可检索的 SRAP 目录条目。
+    """读取 srap/srap_catalog.json，生成首页可检索的 SRAP 索引条目。
 
     文件条目只收录文件名与说明；标题标记 title_only 的条目（如 [常]）只按文件名检索。
-    已审核的公开章节单独成条，标题即章节原名，便于直接搜到具体文章/页面。
+    已审核的索引名称单独成条，标题即原名，便于直接搜到具体文章/页面。
     """
     if not os.path.isfile(SRAP_CATALOG):
         return [], None
@@ -487,8 +487,8 @@ def scan_srap():
             'title_only': bool(item.get('title_only')),
             'sensitive': bool(item.get('sensitive')),
         })
-        # 公开章节单独成条：搜索可直达章节，链接锚到目录页对应行。
-        # 标题只写章节原名，避免每条都重复文件名而把「星球阁」这类高频词刷屏。
+        # 索引名称单独成条：搜索可直达对应条目，链接锚到索引页对应行。
+        # 标题只写原名，避免每条都重复文件名而把「星球阁」这类高频词刷屏。
         for ci, ch in enumerate(item.get('chapters') or []):
             entries.append({
                 'slug': 'srap_%s_c%d' % (fid, ci + 1),
@@ -496,7 +496,7 @@ def scan_srap():
                 'display': ch,
                 'category': 'srap',
                 'author': '',
-                'summary': '《' + title + '》的公开章节',
+                'summary': '《' + title + '》的 SRAP 索引',
                 'text': '',
                 'aliases': [],
                 'search_aliases': [],
@@ -505,14 +505,14 @@ def scan_srap():
                 'kind': 'srap-chapter',
                 'level': item.get('level', ''),
                 'date': item.get('date', ''),
-                'srap_type': '章节',
+                'srap_type': '索引',
                 'chapters': 0,
                 'chapters_hidden': 0,
                 'title_only': True,
                 'sensitive': False,
                 'parent': title,
             })
-    cat = {'id': 'srap', 'name': 'SRAP 目录', 'order': 300, 'kind': 'srap',
+    cat = {'id': 'srap', 'name': 'SRAP 索引', 'order': 300, 'kind': 'srap',
            'collapsed': True}
     return entries, cat
 
@@ -581,7 +581,7 @@ def build_index():
     if srap_cat:
         categories.append(srap_cat)
 
-    # 按 catalog 顺序排序 wiki 条目；文章按分组 + 标题排序；外链与 SRAP 目录排在最后
+    # 按 catalog 顺序排序 wiki 条目；文章按分组 + 标题排序；外链与 SRAP 索引排在最后
     rank = {}
     for cidx, cat in enumerate(categories):
         for eidx, e in enumerate(cat.get('entries') or []):
@@ -641,7 +641,7 @@ def main():
         print(f'\n[INFO] 共 {data["counts"]["total"]} 条'
               f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}'
               f' / 外站 {data["counts"]["link"]} / SRAP {data["counts"]["srap"]}'
-              f'（含章节 {data["counts"]["srap_chapter"]}）），'
+              f'（含索引 {data["counts"]["srap_chapter"]}）），'
               f'{len(data["categories"])} 个分类，{len(shards)} 个分片')
         return
 
@@ -693,7 +693,7 @@ def main():
     print(f'[OK] 已生成: {OUT_JSON}')
     print(f'     条目：wiki {data["counts"]["wiki"]} + 文章 {data["counts"]["article"]}'
           f' + 外站 {data["counts"]["link"]} + SRAP {data["counts"]["srap"]}'
-          f'（另含 {data["counts"]["srap_chapter"]} 个公开章节）'
+          f'（另含 {data["counts"]["srap_chapter"]} 条索引）'
           f' = {data["counts"]["total"]}，分类 {len(data["categories"])} 个')
     print(f'     元数据 {meta_size}B / 分片 {len(shards)} 个共 {shard_sizes}B / 本地快照 {len(snap_js.encode("utf-8"))}B')
 

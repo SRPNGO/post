@@ -252,7 +252,7 @@
         padding-top: 8px;
         border-top: 1px dashed var(--wiki-border);
       }
-      /* 侧栏二级折叠菜单：SRAP 目录等冷门入口收在这里 */
+      /* 侧栏二级折叠菜单：SRAP 索引等冷门入口收在这里 */
       .side-more-wrap {
         margin-top: 10px;
         padding-top: 8px;
@@ -410,50 +410,6 @@
         margin-top: 4px;
       }
 
-      /* 首页 SRAP 目录：默认折叠，不抢 Wiki/文章的主视线 */
-      .srap-fold {
-        border: 1px solid var(--wiki-border);
-        border-radius: 6px;
-        background: var(--wiki-card-bg);
-        padding: 10px 14px;
-      }
-      .srap-fold > summary {
-        cursor: pointer;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 8px;
-        list-style: none;
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: var(--textColor);
-      }
-      .srap-fold > summary::-webkit-details-marker {
-        display: none;
-      }
-      .srap-fold > summary::before {
-        content: "▸";
-        color: var(--wiki-muted);
-        font-size: 0.9rem;
-      }
-      .srap-fold[open] > summary::before {
-        content: "▾";
-      }
-      .srap-fold .fold-hint {
-        font-size: 0.78rem;
-        font-weight: 400;
-        color: var(--wiki-muted);
-      }
-      .srap-fold .fold-desc {
-        font-size: 0.86rem;
-        color: var(--wiki-muted);
-        margin: 8px 0 4px;
-        text-indent: 0;
-      }
-      .srap-fold .fold-desc a {
-        color: var(--wiki-accent);
-      }
-
       /* 条目网格：卡片列表（标题 + 摘要 + 别名） */
       .entry-grid {
         display: grid;
@@ -564,39 +520,128 @@
         color: #fff;
         border-color: var(--wiki-accent);
       }
-      /* 搜索范围（全部 / Wiki / 文章 / 外站 / SRAP）：决定在哪一类内容里检索 */
-      .wiki-scope-chips {
+      /* SRAP 索引：文件卡片 + 二级折叠的索引名称 */
+      .srap-cat-note {
+        color: var(--wiki-muted);
+        font-size: 0.82rem;
+        line-height: 1.8;
+        margin: 0 0 10px;
+      }
+      .srap-level-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        margin: 16px 0 8px;
+      }
+      .srap-level-title .n {
+        font-size: 0.74rem;
+        color: var(--wiki-muted);
+        font-weight: 400;
+      }
+      .srap-level-badge {
+        font-size: 0.72rem;
+        color: #fff;
+        background: #7b8794;
+        border-radius: 4px;
+        padding: 1px 7px;
+        line-height: 1.7;
+        font-weight: 400;
+      }
+      .srap-level-badge.zhu { background: #b45309; }
+      .srap-level-badge.he { background: #1f6f8b; }
+      .srap-level-badge.zhuan { background: #7c3aed; }
+      .srap-level-badge.chang { background: #64748b; }
+      .srap-level-badge.dang { background: #6b7280; }
+      .srap-level-badge.ma { background: #0f766e; }
+      .srap-file-card {
+        background: #fff;
+        border: 1px solid var(--wiki-border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+      .srap-file-head {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 6px;
-        margin-bottom: 10px;
       }
-      .wiki-scope-chips .scope-label {
-        font-size: 0.8rem;
-        color: var(--wiki-muted);
+      .srap-file-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--textColor);
+        text-decoration: none;
       }
-      .wiki-scope-chips .schip {
-        padding: 4px 12px;
+      .srap-file-title:hover {
+        color: var(--wiki-accent);
+        text-decoration: underline;
+      }
+      .srap-badge {
+        font-size: 0.7rem;
+        color: #92400e;
+        background: #fef3c7;
+        border: 1px solid #fde68a;
         border-radius: 999px;
-        border: 1px solid var(--wiki-border);
-        background: #fff;
-        font-size: 0.82rem;
-        cursor: pointer;
-        user-select: none;
+        padding: 0 8px;
+        line-height: 1.7;
       }
-      .wiki-scope-chips .schip:hover {
-        background: #f0f4f8;
+      .srap-file-summary {
+        margin: 4px 0 2px;
+        color: #3a3a3a;
+        font-size: 0.86rem;
+        line-height: 1.7;
+        text-indent: 0;
       }
-      .wiki-scope-chips .schip.active {
-        background: var(--wiki-accent);
-        color: #fff;
-        border-color: var(--wiki-accent);
-      }
-      .wiki-scope-chips .schip .n {
-        margin-left: 4px;
+      .srap-file-meta {
+        color: var(--wiki-muted);
         font-size: 0.76rem;
-        opacity: 0.75;
+      }
+      .srap-idx {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--wiki-border);
+      }
+      .srap-idx summary {
+        cursor: pointer;
+        color: var(--wiki-accent);
+        font-size: 0.82rem;
+        list-style: none;
+      }
+      .srap-idx summary::-webkit-details-marker {
+        display: none;
+      }
+      .srap-idx summary::before {
+        content: "▸ ";
+      }
+      .srap-idx[open] summary::before {
+        content: "▾ ";
+      }
+      .srap-idx ul {
+        margin: 6px 0 0 18px;
+        padding: 0;
+        font-size: 0.84rem;
+        line-height: 1.9;
+      }
+      .srap-idx a {
+        color: var(--textColor);
+        text-decoration: none;
+      }
+      .srap-idx a:hover {
+        color: var(--wiki-accent);
+        text-decoration: underline;
+      }
+      .srap-idx-note {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--wiki-border);
+        color: var(--wiki-muted);
+        font-size: 0.78rem;
+      }
+      .srap-result-head {
+        font-size: 0.85rem;
+        color: var(--wiki-muted);
+        margin: 4px 0 8px;
       }
       /* 作者候选：搜索词命中作者时给出可点选的人名 */
       .wiki-author-suggest {
@@ -910,7 +955,7 @@
           <!-- 动态插入分类锚点 + 计数 -->
         </ul>
         <div id="sideMore" class="side-more-wrap">
-          <!-- 冷门入口（SRAP 目录 / 搜索 / 随机）折叠在二级菜单里 -->
+          <!-- 冷门入口（SRAP 索引 / 搜索 / 随机）折叠在二级菜单里 -->
         </div>
         <div class="sidebar-foot">
           共 <b id="sideTotalCount">—</b> 个条目 · 索引来源：<code
@@ -935,9 +980,6 @@
             搜索关键词：<b id="searchKw"></b> · 范围：<b id="searchScopeName">全部</b>
             · 找到 <b id="searchCount">0</b> 条结果
             <span id="searchScope" style="color: var(--wiki-muted)"></span>
-          </div>
-          <div class="wiki-scope-chips" id="scopeChips">
-            <!-- 搜索范围切换（全部 / Wiki / 文章 / 外站 / SRAP，计数动态） -->
           </div>
           <div class="wiki-filter-chips" id="filterChips">
             <!-- 分类筛选 chips（动态） -->
@@ -964,11 +1006,11 @@
         的审核和修改。内容仅供参考，不代表官方立场。
       </p>
       <p>
-        更多详情请参考星球阁官网：<a
-          href="https://srpn.top"
+        更多详情请参考：<a
+          href="https://oc.srpn.top"
           target="_blank"
           rel="noopener"
-          >srpn.top</a
+          >oc.srpn.top</a
         >
       </p>
     </footer>
@@ -987,8 +1029,8 @@
           index: null,
           currentKw: "",
           activeCatFilter: "all", // all | cat_xxx
-          activeKind: "all", // all | wiki | article | link（内容类型快捷筛选）
-          searchScope: "all", // all | wiki | article | link | srap（搜索范围）
+          // 统一范围：浏览与搜索共用一套「全部 / Wiki / 文章 / 外站 / SRAP」
+          activeKind: "all",
           viewMode: "card", // card | list（紧凑标题列表，仿 wiki_intro.md）
           // 内部资料：仅在内部视图下加载隐藏内容的全文索引
           backstage: { requested: false, loaded: false, entries: 0, blocks: 0 },
@@ -1084,7 +1126,7 @@
           order.forEach((cid) => {
             const cat = catMap[cid];
             if (!cat) return;
-            // SRAP 目录属冷门入口，收进下方二级菜单，不占主分类行
+            // SRAP 索引属冷门入口，收进下方二级菜单，不占主分类行
             if (cid === "srap") return;
             const count =
               cat.count != null ? cat.count : countByCat[cid] || 0;
@@ -1097,9 +1139,9 @@
             const c = index.counts || {};
             more.innerHTML = `
               <details class="side-more">
-                <summary>更多（目录与工具）</summary>
+                <summary>更多（索引与工具）</summary>
                 <ul>
-                  ${c.srap ? `<li><a href="/srap/">📦 SRAP 目录<span class="count">${c.srap}</span></a></li>` : ""}
+                  ${c.srap || c.srap_chapter ? `<li><a href="/srap/">📦 SRAP 索引<span class="count">${(c.srap || 0) + (c.srap_chapter || 0)}</span></a></li>` : ""}
                   <li><a href="#search-top" id="jumpSearchLink">🔍 搜索</a></li>
                   <li><a href="#" id="randomPageLink">🎲 随机条目</a></li>
                 </ul>
@@ -1118,16 +1160,16 @@
 
         function renderStats(index) {
           const c = (index && index.counts) || {};
-          // 分类数不含折叠在"更多"里的 SRAP 目录
+          // 分类数不含折叠在"更多"里的 SRAP 索引
           const catCount = Object.keys(index.categories || {}).filter(
             (id) => id !== "srap",
           ).length;
           const total = (index.counts && index.counts.total) || 0;
           const srapTotal = (c.srap || 0) + (c.srap_chapter || 0);
-          // 主统计只算 Wiki / 文章 / 外站，SRAP 文件与章节单独一条
+          // 主统计只算 Wiki / 文章 / 外站，SRAP 文件与索引单独一条
           const contentTotal = Math.max(0, total - srapTotal);
           const contentLoaded = (index.entries || []).filter(
-            (e) => e.kind !== "srap",
+            (e) => entryKind(e) !== "srap",
           ).length;
           // 仅统计带 author 字段的条目（Wiki 条目由 AI 整理，不单独署名）
           const authorKeys = new Set();
@@ -1206,42 +1248,27 @@
           });
         }
 
-        // ---------- 内容类型快捷筛选（全部 / Wiki / 文章 / 外站） ----------
-        // 只让人看文章时，不必先滚过 240 条 Wiki：选「文章」后主区只渲染文章区。
+        // 统一范围条：既是浏览筛选，也是搜索范围。
+        // 以前「浏览类型」和「搜索范围」是两排 chips，计数口径不同，容易看混。
         const KIND_META = [
           { kind: "all", label: "全部" },
           { kind: "wiki", label: "Wiki" },
           { kind: "article", label: "文章" },
           { kind: "link", label: "外站" },
+          { kind: "srap", label: "SRAP" },
         ];
+        const KIND_LABEL = KIND_META.reduce((m, k) => {
+          m[k.kind] = k.label;
+          return m;
+        }, {});
 
-        // 搜索范围：与浏览用的类型筛选分开，SRAP 只参与搜索，不在首页铺开浏览
-        const SCOPE_META = [
-          { id: "all", label: "全部" },
-          { id: "wiki", label: "Wiki" },
-          { id: "article", label: "文章" },
-          { id: "link", label: "外站" },
-          { id: "srap", label: "SRAP" },
-        ];
-        const SCOPE_LABEL = {
-          all: "全部",
-          wiki: "Wiki",
-          article: "文章",
-          link: "外站",
-          srap: "SRAP",
-        };
-
-        function entryScope(kind) {
-          return kind === "srap" || kind === "srap-chapter"
-            ? "srap"
-            : kind || "wiki";
+        // SRAP 条目：文件本身 kind=srap，文件内的索引名称 kind=srap-chapter
+        function entryKind(e) {
+          return e.kind === "srap-chapter" ? "srap" : e.kind || "wiki";
         }
 
-        function inSearchScope(e) {
-          return (
-            state.searchScope === "all" ||
-            entryScope(e.kind) === state.searchScope
-          );
+        function inActiveKind(e) {
+          return state.activeKind === "all" || entryKind(e) === state.activeKind;
         }
 
         function catKind(cid) {
@@ -1253,12 +1280,14 @@
 
         function kindCounts(index) {
           const c = (index && index.counts) || {};
-          // 类型筛选只覆盖 Wiki / 文章 / 外站，SRAP 目录不参与计数
+          const srapTotal = (c.srap || 0) + (c.srap_chapter || 0);
           return {
-            all: (c.wiki || 0) + (c.article || 0) + (c.link || 0),
+            all:
+              (c.wiki || 0) + (c.article || 0) + (c.link || 0) + srapTotal,
             wiki: c.wiki || 0,
             article: c.article || 0,
             link: c.link || 0,
+            srap: srapTotal,
           };
         }
 
@@ -1283,10 +1312,13 @@
 
         function setActiveKind(kind) {
           state.activeKind = kind || "all";
+          // 换范围后原来的分类筛选可能不属于新范围，直接回到「全部」
+          state.activeCatFilter = "all";
           if (!state.index) return;
           renderKindBar(state.index);
           renderCategories(state.index);
           ensureKindLoaded(state.activeKind);
+          if (state.currentKw) applySearchView();
         }
 
         // 切到某类型时，优先把该类分片拉下来（否则会等全站顺序加载完才能看到）
@@ -1395,9 +1427,67 @@
           码: "代码与记录",
         };
 
-        function renderSrapSection(entries) {
-          // 章节条目只参与全站搜索；首页目录区仍只列文件，避免 50 多条把折叠区撑长
+        const SRAP_LEVEL_CLASS = {
+          主: "zhu",
+          核: "he",
+          专: "zhuan",
+          常: "chang",
+          档: "dang",
+          码: "ma",
+        };
+
+        // 把 SRAP 文件与文件内索引名称按「文件 → 索引」两层拆开
+        function srapGroups(entries) {
           const files = entries.filter((e) => e.kind !== "srap-chapter");
+          const kidsByParent = {};
+          entries.forEach((e) => {
+            if (e.kind !== "srap-chapter") return;
+            const key = e.parent || "";
+            (kidsByParent[key] = kidsByParent[key] || []).push(e);
+          });
+          return { files, kidsByParent };
+        }
+
+        // 文件卡片：索引名称收在二级折叠菜单里，默认不展开
+        function renderSrapFileCard(file, kids, kw, open) {
+          const lv = file.level || "档";
+          const lvClass = SRAP_LEVEL_CLASS[lv] || "";
+          const summary = file.title_only ? "" : file.summary || "";
+          const meta = [
+            file.date || "",
+            (file.chapters || 0) + " 条索引",
+            file.sensitive ? "需授权查阅" : "",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          const kidsHtml = kids.length
+            ? `<details class="srap-idx"${open ? " open" : ""}><summary>${kids.length} 条索引</summary><ul>${kids
+                .map(
+                  (k) =>
+                    `<li><a href="${escapeHtml(k.url)}">${highlight(k.title, kw)}</a></li>`,
+                )
+                .join("")}</ul></details>`
+            : file.chapters_hidden
+              ? `<div class="srap-idx-note">${file.chapters_hidden} 条索引因隐私风险未公开</div>`
+              : "";
+          return `<article class="srap-file-card">
+              <div class="srap-file-head">
+                <span class="srap-level-badge ${lvClass}">${escapeHtml(lv)}</span>
+                <a class="srap-file-title" href="${escapeHtml(file.url)}">${highlight(file.title, kw)}</a>
+                ${file.sensitive ? '<span class="srap-badge">需授权查阅</span>' : ""}
+              </div>
+              ${summary ? `<p class="srap-file-summary">${highlight(summary, kw)}</p>` : ""}
+              <div class="srap-file-meta">${escapeHtml(meta)}</div>
+              ${kidsHtml}
+            </article>`;
+        }
+
+        function renderSrapSection(entries) {
+          const { files, kidsByParent } = srapGroups(entries);
+          const totalKids = Object.keys(kidsByParent).reduce(
+            (n, k) => n + kidsByParent[k].length,
+            0,
+          );
           const byLevel = {};
           files.forEach((e) => {
             const lv = e.level || "档";
@@ -1406,24 +1496,52 @@
           const blocks = SRAP_LEVEL_ORDER.filter((lv) => byLevel[lv])
             .map(
               (lv) => `
-              <h3 class="subgroup-title sub">[${lv}] ${escapeHtml(SRAP_LEVEL_NAMES[lv] || "")}<span class="count-pill">${byLevel[lv].length}</span></h3>
-              ${renderEntryBlock(byLevel[lv], "")}
+              <h3 class="srap-level-title">
+                <span class="srap-level-badge ${SRAP_LEVEL_CLASS[lv] || ""}">${lv}</span>
+                ${escapeHtml(SRAP_LEVEL_NAMES[lv] || "")}
+                <span class="n">${byLevel[lv].length} 个文件</span>
+              </h3>
+              ${byLevel[lv]
+                .map((f) =>
+                  renderSrapFileCard(f, kidsByParent[f.title] || [], "", false),
+                )
+                .join("")}
             `,
             )
             .join("");
           return `
             <section class="wiki-category" id="srap">
-              <details class="srap-fold">
-                <summary>
-                  <span class="fold-title">SRAP 目录</span>
-                  <span class="count-pill">${files.length} 个文件</span>
-                  <span class="fold-hint">默认折叠 · 点击展开文件与章节</span>
-                </summary>
-                <p class="fold-desc">《星球阁存档计划》的文件级目录：只公开文件名、层级、日期、字数与已审核章节，不含正文。<a href="/srap/">打开独立目录页 →</a></p>
-                ${blocks || '<p style="color:var(--wiki-muted)">目录正在加载…</p>'}
-              </details>
+              <h2>SRAP 索引<span class="count-pill">${files.length} 个文件 · ${totalKids} 条索引</span></h2>
+              <p class="srap-cat-note">《星球阁存档计划》的索引名称与元数据，不含正文；[常] 只公开文件名。<a href="/srap/">打开完整索引页 →</a></p>
+              ${blocks || '<p style="color:var(--wiki-muted)">索引正在加载…</p>'}
             </section>
           `;
+        }
+
+        // 搜索结果里的 SRAP：按文件归组，命中的索引名称放在文件卡片下面
+        function renderSrapResults(fileHits, kidHits, kw) {
+          const fileByTitle = {};
+          (state.index ? state.index.entries : []).forEach((e) => {
+            if (e.kind === "srap") fileByTitle[e.title] = e;
+          });
+          const kidsByParent = {};
+          kidHits.forEach((k) => {
+            const key = k.parent || "";
+            (kidsByParent[key] = kidsByParent[key] || []).push(k);
+          });
+          const files = [];
+          fileHits.forEach((f) => files.push(f));
+          Object.keys(kidsByParent).forEach((p) => {
+            if (files.some((f) => f.title === p)) return;
+            if (fileByTitle[p]) files.push(fileByTitle[p]);
+          });
+          const html = files
+            .map((f) => {
+              const kids = kidsByParent[f.title] || [];
+              return renderSrapFileCard(f, kids, kw, kids.length > 0 && kids.length <= 8);
+            })
+            .join("");
+          return `<div class="srap-result-head">SRAP 索引 · ${files.length} 个文件 / ${kidHits.length} 条索引命中</div>${html}`;
         }
 
         function renderCategorySection(cid, catName, entries) {
@@ -1492,9 +1610,9 @@
             : e.kind === "link"
               ? '<span class="srp-entry-badge">外链</span>'
               : e.kind === "srap"
-                ? '<span class="srp-entry-badge">目录</span>'
+                ? '<span class="srp-entry-badge">SRAP</span>'
                 : e.kind === "srap-chapter"
-                  ? '<span class="srp-entry-badge">章节</span>'
+                  ? '<span class="srp-entry-badge">SRAP</span>'
                   : "";
           const extAttr =
             e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
@@ -1516,7 +1634,7 @@
             if (snip) summaryText = snip;
           }
           const summary = highlight(summaryText, kw);
-          // 文章显示作者；外链条目显示站点与分区；SRAP 目录显示层级与章节数
+          // 文章显示作者；外链条目显示站点与分区；SRAP 显示层级与索引条数
           const metaBits = [];
           if (e.kind === "article" && e.author) metaBits.push("作者：" + e.author);
           if (e.kind === "link") {
@@ -1527,8 +1645,8 @@
             const bits = [];
             if (e.level) bits.push("[" + e.level + "]");
             if (e.date) bits.push(e.date);
-            if (e.chapters) bits.push(e.chapters + " 个公开章节");
-            else if (e.chapters_hidden) bits.push("章节未公开");
+            if (e.chapters) bits.push(e.chapters + " 条索引");
+            else if (e.chapters_hidden) bits.push("索引未公开");
             if (e.sensitive) bits.push("需授权查阅");
             metaBits.push(bits.join(" · "));
           }
@@ -1550,9 +1668,9 @@
             : e.kind === "link"
               ? '<span class="srp-entry-badge">外链</span>'
               : e.kind === "srap"
-                ? '<span class="srp-entry-badge">目录</span>'
+                ? '<span class="srp-entry-badge">SRAP</span>'
                 : e.kind === "srap-chapter"
-                  ? '<span class="srp-entry-badge">章节</span>'
+                  ? '<span class="srp-entry-badge">SRAP</span>'
                   : "";
           const extAttr =
             e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
@@ -1667,7 +1785,7 @@
           state.currentKw = kw;
           state.activeCatFilter = "all";
           $("#searchKw").textContent = kw;
-          ensureScopeLoaded(state.searchScope);
+          ensureKindLoaded(state.activeKind);
           applySearchView();
         }
 
@@ -1690,57 +1808,9 @@
           intro.style.display = "none";
           resultBox.style.display = "";
 
-          renderScopeChips();
           renderFilterChips();
           renderAuthorSuggest(kw);
           runAndRenderSearchQuery();
-        }
-
-        function renderScopeChips() {
-          const box = $("#scopeChips");
-          if (!box) return;
-          const index = state.index;
-          const kwNorm = normalize(state.currentKw);
-          const hit = { all: 0, wiki: 0, article: 0, link: 0, srap: 0 };
-          (index ? index.entries : []).forEach((e) => {
-            if (score(e, kwNorm) <= 0) return;
-            hit.all++;
-            const s = entryScope(e.kind);
-            if (hit[s] != null) hit[s]++;
-          });
-          let html = '<span class="scope-label">搜索范围</span>';
-          SCOPE_META.forEach((s) => {
-            html += `<span class="schip ${state.searchScope === s.id ? "active" : ""}" data-scope="${s.id}">${s.label}<span class="n">${hit[s.id]}</span></span>`;
-          });
-          box.innerHTML = html;
-          if (!box._wiki_bound) {
-            box._wiki_bound = true;
-            box.addEventListener("click", (ev) => {
-              const el =
-                ev.target && ev.target.closest && ev.target.closest(".schip");
-              if (!el) return;
-              setSearchScope(el.getAttribute("data-scope") || "all");
-            });
-          }
-        }
-
-        function setSearchScope(scope) {
-          state.searchScope = scope || "all";
-          // 原分类筛选可能已不在新范围内，直接回到「全部」
-          state.activeCatFilter = "all";
-          ensureScopeLoaded(state.searchScope);
-          renderScopeChips();
-          renderFilterChips();
-          runAndRenderSearchQuery();
-        }
-
-        // 切到某范围时先把对应分片拉下来，避免「搜不到」只是因为还没加载
-        function ensureScopeLoaded(scope) {
-          const index = state.index;
-          if (!index || snapshotMode || !scope || scope === "all") return;
-          (index.category_order || []).forEach((cid) => {
-            if (catKind(cid) === scope) loadShard(cid);
-          });
         }
 
         function renderFilterChips() {
@@ -1749,11 +1819,11 @@
           if (!index) return;
           const order = index.category_order || [];
           const catMap = index.categories || {};
-          // 统计命中候选（关键词 + 搜索范围，不含分类过滤）数量
+          // 统计命中候选（关键词 + 当前范围，不含分类过滤）数量
           const kwNorm = normalize(state.currentKw);
           const countByCat = {};
           (index.entries || []).forEach((e) => {
-            if (!inSearchScope(e)) return;
+            if (!inActiveKind(e)) return;
             if (score(e, kwNorm) > 0) {
               const cid = e.category || "cat_other";
               countByCat[cid] = (countByCat[cid] || 0) + 1;
@@ -1761,13 +1831,24 @@
           });
           const totalHit = Object.values(countByCat).reduce((a, b) => a + b, 0);
           const active = state.activeCatFilter;
-          let html = `<span class="fchip ${active === "all" ? "active" : ""}" data-cid="all">全部 · ${totalHit}</span> `;
-          order.forEach((cid) => {
+          // 当前范围内只有一个分类时（如 SRAP、文章区），分类 chips 与范围条重复，直接隐藏
+          const visibleCats = order.filter((cid) => {
             const cat = catMap[cid];
-            if (!cat) return;
-            // 分类 chips 只在当前搜索范围内显示，避免跨范围误点
-            if (state.searchScope !== "all" && catKind(cid) !== state.searchScope)
-              return;
+            if (!cat) return false;
+            if (state.activeKind === "srap") return false;
+            return (
+              state.activeKind === "all" || catKind(cid) === state.activeKind
+            );
+          });
+          if (visibleCats.length <= 1) {
+            box.innerHTML = "";
+            box.style.display = "none";
+            return;
+          }
+          box.style.display = "";
+          let html = `<span class="fchip ${active === "all" ? "active" : ""}" data-cid="all">全部 · ${totalHit}</span> `;
+          visibleCats.forEach((cid) => {
+            const cat = catMap[cid];
             const cnt = countByCat[cid] || 0;
             html += `<span class="fchip ${active === cid ? "active" : ""}" data-cid="${escapeHtml(
               cid,
@@ -1844,7 +1925,7 @@
           const kw = state.currentKw;
           const kwNorm = normalize(kw);
           let list = (index.entries || [])
-            .filter(inSearchScope)
+            .filter(inActiveKind)
             .map((e) => ({ e, s: score(e, kwNorm) }))
             .filter((x) => x.s > 0);
 
@@ -1859,7 +1940,7 @@
           $("#searchCount").textContent = list.length;
           const scopeName = $("#searchScopeName");
           if (scopeName)
-            scopeName.textContent = SCOPE_LABEL[state.searchScope] || "全部";
+            scopeName.textContent = KIND_LABEL[state.activeKind] || "全部";
           const loaded = (state.index.entries || []).length;
           const total = (state.index.counts && state.index.counts.total) || loaded;
           const scope = $("#searchScope");
@@ -1878,17 +1959,30 @@
           }
           // 高亮优先使用用户原文 kw（最左完整 token）
           const firstTok = kw.split(/\s+/).filter(Boolean)[0] || kw;
-          if (state.viewMode === "list") {
-            resultBox.innerHTML =
-              `<ul class="entry-list">` +
-              list.map((x) => renderEntryListItem(x.e, firstTok)).join("") +
-              `</ul>`;
-          } else {
-            resultBox.innerHTML =
-              `<div class="wiki-result-list">` +
-              list.map((x) => renderEntryCard(x.e, firstTok)).join("") +
-              `</div>`;
+          // SRAP 结果不铺成一长串：按文件归组，命中的索引名称放进文件卡片
+          const srapHits = list.filter((x) => entryKind(x.e) === "srap");
+          const otherHits = list.filter((x) => entryKind(x.e) !== "srap");
+          const srapFiles = srapHits
+            .filter((x) => x.e.kind === "srap")
+            .map((x) => x.e);
+          const srapKids = srapHits
+            .filter((x) => x.e.kind === "srap-chapter")
+            .map((x) => x.e);
+          let html = "";
+          if (otherHits.length) {
+            html +=
+              state.viewMode === "list"
+                ? `<ul class="entry-list">${otherHits
+                    .map((x) => renderEntryListItem(x.e, firstTok))
+                    .join("")}</ul>`
+                : `<div class="wiki-result-list">${otherHits
+                    .map((x) => renderEntryCard(x.e, firstTok))
+                    .join("")}</div>`;
           }
+          if (srapHits.length) {
+            html += renderSrapResults(srapFiles, srapKids, firstTok);
+          }
+          resultBox.innerHTML = html;
         }
 
         function bindEvents() {
@@ -2319,8 +2413,8 @@
           }
           applySearchView();
           startShardLoading(data.category_order);
-          // 带 ?scope=srap 进来的：优先把 SRAP 分片拉下来，搜索即刻可用
-          ensureScopeLoaded(state.searchScope);
+          // 带 ?scope=srap 进来的：优先把 SRAP 分片拉下来，直接显示索引
+          ensureKindLoaded(state.activeKind);
           loadBackstageIndex();
         }
 
@@ -2381,12 +2475,12 @@
           return window.__snapshotLoading;
         }
 
-        // 从 /srap/ 页跳过来时带 ?scope=srap，直接落在 SRAP 搜索范围
-        function initScopeFromUrl() {
+        // 从 /srap/ 页跳过来时带 ?scope=srap，直接落在 SRAP 范围并显示索引
+        function initKindFromUrl() {
           try {
             const s = new URLSearchParams(location.search).get("scope");
-            if (!s || !SCOPE_LABEL[s] || s === "all") return;
-            state.searchScope = s;
+            if (!s || !KIND_LABEL[s] || s === "all") return;
+            state.activeKind = s;
             const input = $("#wikiSearchInput");
             if (input) input.focus();
           } catch (e) {
@@ -2395,7 +2489,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-          initScopeFromUrl();
+          initKindFromUrl();
           try {
             bindEvents();
           } catch (e) {
