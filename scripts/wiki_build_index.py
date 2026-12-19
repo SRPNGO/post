@@ -452,8 +452,8 @@ def build_external_site():
 def scan_srap():
     """读取 srap/srap_catalog.json，生成首页可检索的 SRAP 目录条目。
 
-    只收录文件名与说明；标题标记 title_only 的条目（如 [常]）只按文件名检索，
-    章节标题一律不进入检索域，避免把未公开内容带进搜索结果。
+    文件条目只收录文件名与说明；标题标记 title_only 的条目（如 [常]）只按文件名检索。
+    已审核的公开章节单独成条，标题即章节原名，便于直接搜到具体文章/页面。
     """
     if not os.path.isfile(SRAP_CATALOG):
         return [], None
@@ -487,12 +487,13 @@ def scan_srap():
             'title_only': bool(item.get('title_only')),
             'sensitive': bool(item.get('sensitive')),
         })
-        # 公开章节单独成条：搜索可直达章节，链接锚到目录页对应行
+        # 公开章节单独成条：搜索可直达章节，链接锚到目录页对应行。
+        # 标题只写章节原名，避免每条都重复文件名而把「星球阁」这类高频词刷屏。
         for ci, ch in enumerate(item.get('chapters') or []):
             entries.append({
                 'slug': 'srap_%s_c%d' % (fid, ci + 1),
-                'title': title + ' · ' + ch,
-                'display': title + ' · ' + ch,
+                'title': ch,
+                'display': ch,
                 'category': 'srap',
                 'author': '',
                 'summary': '《' + title + '》的公开章节',

@@ -564,6 +564,40 @@
         color: #fff;
         border-color: var(--wiki-accent);
       }
+      /* 搜索范围（全部 / Wiki / 文章 / 外站 / SRAP）：决定在哪一类内容里检索 */
+      .wiki-scope-chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .wiki-scope-chips .scope-label {
+        font-size: 0.8rem;
+        color: var(--wiki-muted);
+      }
+      .wiki-scope-chips .schip {
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--wiki-border);
+        background: #fff;
+        font-size: 0.82rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .wiki-scope-chips .schip:hover {
+        background: #f0f4f8;
+      }
+      .wiki-scope-chips .schip.active {
+        background: var(--wiki-accent);
+        color: #fff;
+        border-color: var(--wiki-accent);
+      }
+      .wiki-scope-chips .schip .n {
+        margin-left: 4px;
+        font-size: 0.76rem;
+        opacity: 0.75;
+      }
       /* 作者候选：搜索词命中作者时给出可点选的人名 */
       .wiki-author-suggest {
         display: flex;
@@ -898,9 +932,12 @@
         <!-- 搜索结果头部 & 结果区 -->
         <div class="wiki-search-header" id="searchHeader">
           <div class="qline">
-            搜索关键词：<b id="searchKw"></b> · 找到
-            <b id="searchCount">0</b> 条结果
-            <span id="searchScope" style="color:var(--wiki-muted)"></span>
+            搜索关键词：<b id="searchKw"></b> · 范围：<b id="searchScopeName">全部</b>
+            · 找到 <b id="searchCount">0</b> 条结果
+            <span id="searchScope" style="color: var(--wiki-muted)"></span>
+          </div>
+          <div class="wiki-scope-chips" id="scopeChips">
+            <!-- 搜索范围切换（全部 / Wiki / 文章 / 外站 / SRAP，计数动态） -->
           </div>
           <div class="wiki-filter-chips" id="filterChips">
             <!-- 分类筛选 chips（动态） -->
@@ -951,6 +988,7 @@
           currentKw: "",
           activeCatFilter: "all", // all | cat_xxx
           activeKind: "all", // all | wiki | article | link（内容类型快捷筛选）
+          searchScope: "all", // all | wiki | article | link | srap（搜索范围）
           viewMode: "card", // card | list（紧凑标题列表，仿 wiki_intro.md）
           // 内部资料：仅在内部视图下加载隐藏内容的全文索引
           backstage: { requested: false, loaded: false, entries: 0, blocks: 0 },
@@ -1176,6 +1214,35 @@
           { kind: "article", label: "文章" },
           { kind: "link", label: "外站" },
         ];
+
+        // 搜索范围：与浏览用的类型筛选分开，SRAP 只参与搜索，不在首页铺开浏览
+        const SCOPE_META = [
+          { id: "all", label: "全部" },
+          { id: "wiki", label: "Wiki" },
+          { id: "article", label: "文章" },
+          { id: "link", label: "外站" },
+          { id: "srap", label: "SRAP" },
+        ];
+        const SCOPE_LABEL = {
+          all: "全部",
+          wiki: "Wiki",
+          article: "文章",
+          link: "外站",
+          srap: "SRAP",
+        };
+
+        function entryScope(kind) {
+          return kind === "srap" || kind === "srap-chapter"
+            ? "srap"
+            : kind || "wiki";
+        }
+
+        function inSearchScope(e) {
+          return (
+            state.searchScope === "all" ||
+            entryScope(e.kind) === state.searchScope
+          );
+        }
 
         function catKind(cid) {
           if (cid === "art") return "article";
@@ -1600,6 +1667,7 @@
           state.currentKw = kw;
           state.activeCatFilter = "all";
           $("#searchKw").textContent = kw;
+          ensureScopeLoaded(state.searchScope);
           applySearchView();
         }
 
@@ -1622,9 +1690,57 @@
           intro.style.display = "none";
           resultBox.style.display = "";
 
+          renderScopeChips();
           renderFilterChips();
           renderAuthorSuggest(kw);
           runAndRenderSearchQuery();
+        }
+
+        function renderScopeChips() {
+          const box = $("#scopeChips");
+          if (!box) return;
+          const index = state.index;
+          const kwNorm = normalize(state.currentKw);
+          const hit = { all: 0, wiki: 0, article: 0, link: 0, srap: 0 };
+          (index ? index.entries : []).forEach((e) => {
+            if (score(e, kwNorm) <= 0) return;
+            hit.all++;
+            const s = entryScope(e.kind);
+            if (hit[s] != null) hit[s]++;
+          });
+          let html = '<span class="scope-label">搜索范围</span>';
+          SCOPE_META.forEach((s) => {
+            html += `<span class="schip ${state.searchScope === s.id ? "active" : ""}" data-scope="${s.id}">${s.label}<span class="n">${hit[s.id]}</span></span>`;
+          });
+          box.innerHTML = html;
+          if (!box._wiki_bound) {
+            box._wiki_bound = true;
+            box.addEventListener("click", (ev) => {
+              const el =
+                ev.target && ev.target.closest && ev.target.closest(".schip");
+              if (!el) return;
+              setSearchScope(el.getAttribute("data-scope") || "all");
+            });
+          }
+        }
+
+        function setSearchScope(scope) {
+          state.searchScope = scope || "all";
+          // 原分类筛选可能已不在新范围内，直接回到「全部」
+          state.activeCatFilter = "all";
+          ensureScopeLoaded(state.searchScope);
+          renderScopeChips();
+          renderFilterChips();
+          runAndRenderSearchQuery();
+        }
+
+        // 切到某范围时先把对应分片拉下来，避免「搜不到」只是因为还没加载
+        function ensureScopeLoaded(scope) {
+          const index = state.index;
+          if (!index || snapshotMode || !scope || scope === "all") return;
+          (index.category_order || []).forEach((cid) => {
+            if (catKind(cid) === scope) loadShard(cid);
+          });
         }
 
         function renderFilterChips() {
@@ -1633,10 +1749,11 @@
           if (!index) return;
           const order = index.category_order || [];
           const catMap = index.categories || {};
-          // 统计命中候选（仅按关键词，不含分类过滤）数量
+          // 统计命中候选（关键词 + 搜索范围，不含分类过滤）数量
           const kwNorm = normalize(state.currentKw);
           const countByCat = {};
           (index.entries || []).forEach((e) => {
+            if (!inSearchScope(e)) return;
             if (score(e, kwNorm) > 0) {
               const cid = e.category || "cat_other";
               countByCat[cid] = (countByCat[cid] || 0) + 1;
@@ -1648,6 +1765,9 @@
           order.forEach((cid) => {
             const cat = catMap[cid];
             if (!cat) return;
+            // 分类 chips 只在当前搜索范围内显示，避免跨范围误点
+            if (state.searchScope !== "all" && catKind(cid) !== state.searchScope)
+              return;
             const cnt = countByCat[cid] || 0;
             html += `<span class="fchip ${active === cid ? "active" : ""}" data-cid="${escapeHtml(
               cid,
@@ -1724,6 +1844,7 @@
           const kw = state.currentKw;
           const kwNorm = normalize(kw);
           let list = (index.entries || [])
+            .filter(inSearchScope)
             .map((e) => ({ e, s: score(e, kwNorm) }))
             .filter((x) => x.s > 0);
 
@@ -1736,6 +1857,9 @@
           list.sort((a, b) => b.s - a.s);
           const resultBox = $("#searchResultContainer");
           $("#searchCount").textContent = list.length;
+          const scopeName = $("#searchScopeName");
+          if (scopeName)
+            scopeName.textContent = SCOPE_LABEL[state.searchScope] || "全部";
           const loaded = (state.index.entries || []).length;
           const total = (state.index.counts && state.index.counts.total) || loaded;
           const scope = $("#searchScope");
@@ -2195,6 +2319,8 @@
           }
           applySearchView();
           startShardLoading(data.category_order);
+          // 带 ?scope=srap 进来的：优先把 SRAP 分片拉下来，搜索即刻可用
+          ensureScopeLoaded(state.searchScope);
           loadBackstageIndex();
         }
 
@@ -2255,7 +2381,21 @@
           return window.__snapshotLoading;
         }
 
+        // 从 /srap/ 页跳过来时带 ?scope=srap，直接落在 SRAP 搜索范围
+        function initScopeFromUrl() {
+          try {
+            const s = new URLSearchParams(location.search).get("scope");
+            if (!s || !SCOPE_LABEL[s] || s === "all") return;
+            state.searchScope = s;
+            const input = $("#wikiSearchInput");
+            if (input) input.focus();
+          } catch (e) {
+            /* 老浏览器不支持 URLSearchParams 时忽略 */
+          }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
+          initScopeFromUrl();
           try {
             bindEvents();
           } catch (e) {

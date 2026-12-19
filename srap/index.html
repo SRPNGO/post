@@ -59,27 +59,28 @@
         line-height: 1.8;
         margin-bottom: 18px;
       }
-      .srap-toolbar {
+      .srap-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
         align-items: center;
         margin-bottom: 12px;
+        font-size: 0.85rem;
+        color: var(--srap-muted);
       }
-      .srap-search {
-        flex: 1 1 280px;
-        min-width: 220px;
-        padding: 9px 12px;
-        border: 1px solid var(--srap-border);
+      .srap-actions a.srap-gosearch {
+        display: inline-block;
+        padding: 7px 14px;
+        border: 1px solid var(--srap-accent);
         border-radius: 6px;
-        font-size: 0.95rem;
-        outline: none;
         background: #fff;
-        color: var(--textColor);
+        color: var(--srap-accent);
+        text-decoration: none;
+        font-size: 0.88rem;
       }
-      .srap-search:focus {
-        border-color: var(--srap-accent);
-        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.12);
+      .srap-actions a.srap-gosearch:hover {
+        background: var(--srap-accent);
+        color: #fff;
       }
       .lvchips {
         display: flex;
@@ -259,11 +260,6 @@
         border: 1px dashed var(--srap-border);
         border-radius: 6px;
       }
-      mark.hit {
-        background: #fff1a8;
-        padding: 0 1px;
-        border-radius: 2px;
-      }
     </style>
   </head>
   <body>
@@ -273,7 +269,9 @@
         《星球阁存档计划》文件级目录索引 · 只公开文件名、层级、日期、字数与已审核章节，不含正文
       </div>
       <div class="crumbs">
-        <a href="/">返回首页</a> · <a href="/wiki/SRAP">SRAP 条目</a> ·
+        <a href="/">返回首页</a> ·
+        <a href="/?scope=srap">在首页搜索 SRAP</a> ·
+        <a href="/wiki/SRAP">SRAP 条目</a> ·
         <a href="https://srpn.top" target="_blank" rel="noopener">星球阁官网</a>
       </div>
     </header>
@@ -283,13 +281,9 @@
         正在加载目录…
       </div>
 
-      <div class="srap-toolbar">
-        <input
-          id="srapSearch"
-          class="srap-search"
-          type="text"
-          placeholder="搜索文件名或说明（[常] 仅可按文件名检索）…"
-          autocomplete="off" />
+      <div class="srap-actions">
+        <a class="srap-gosearch" href="/?scope=srap">在首页搜索 SRAP 内容 →</a>
+        <span>首页搜索支持按文件、章节标题检索；[常] 只可按文件名检索。</span>
       </div>
       <div class="lvchips" id="srapLevelChips"></div>
       <div class="srap-count" id="srapCount"></div>
@@ -313,7 +307,7 @@
         "use strict";
 
         var DATA_URL = "srap_catalog.json";
-        var state = { data: null, level: "all", kw: "" };
+        var state = { data: null, level: "all" };
         var $ = function (sel) {
           return document.querySelector(sel);
         };
@@ -325,17 +319,6 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
-        }
-
-        function escapeForRegex(s) {
-          return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        }
-
-        function highlight(text, kw) {
-          var safe = escapeHtml(text || "");
-          if (!kw) return safe;
-          var re = new RegExp("(" + escapeForRegex(kw) + ")", "ig");
-          return safe.replace(re, '<mark class="hit">$1</mark>');
         }
 
         function fmt(n) {
@@ -435,28 +418,15 @@
           }
         }
 
-        function fileSearchText(f) {
-          var t = f.title + " " + f.file;
-          if (!f.title_only) t += " " + (f.summary || "");
-          return t.toLowerCase();
-        }
-
         function matched(f) {
-          if (state.level !== "all" && f.level !== state.level) return false;
-          if (!state.kw) return true;
-          return fileSearchText(f).indexOf(state.kw) >= 0;
+          return state.level === "all" || f.level === state.level;
         }
 
         function render() {
           var d = state.data;
           var files = d.files.filter(matched);
           $("#srapCount").textContent =
-            "显示 " +
-            files.length +
-            " / " +
-            d.files.length +
-            " 个文件" +
-            (state.kw ? "（关键词：" + state.kw + "）" : "");
+            "显示 " + files.length + " / " + d.files.length + " 个文件";
           if (!files.length) {
             $("#srapLevels").innerHTML =
               '<div class="srap-empty">没有匹配的文件。试试减少关键词或切换层级。</div>';
@@ -483,7 +453,6 @@
         }
 
         function renderFile(f) {
-          var kw = state.kw;
           var chapters = f.chapters || [];
           var sections = "";
           if (chapters.length) {
@@ -497,7 +466,7 @@
                     '<li id="' +
                     escapeHtml(f.id + "-c" + (i + 1)) +
                     '">' +
-                    highlight(c, kw) +
+                    escapeHtml(c) +
                     "</li>"
                   );
                 })
@@ -530,17 +499,17 @@
             escapeHtml(f.level) +
             "</span>" +
             '<h3 class="sf-title">' +
-            highlight(f.title, kw) +
+            escapeHtml(f.title) +
             "</h3>" +
             (f.sensitive
               ? '<span class="sf-badge">需授权查阅</span>'
               : "") +
             "</div>" +
             '<div class="sf-path"><code>' +
-            highlight(f.file, kw) +
+            escapeHtml(f.file) +
             "</code></div>" +
             (f.summary
-              ? '<p class="sf-summary">' + highlight(f.summary, kw) + "</p>"
+              ? '<p class="sf-summary">' + escapeHtml(f.summary) + "</p>"
               : "") +
             '<div class="sf-meta">' +
             escapeHtml(f.date || "—") +
@@ -570,11 +539,6 @@
             el.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 60);
         }
-
-        $("#srapSearch").addEventListener("input", function (ev) {
-          state.kw = String(ev.target.value || "").trim().toLowerCase();
-          render();
-        });
 
         window.addEventListener("hashchange", openFromHash);
         load();
