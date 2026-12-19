@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 波兰星球
 description: 星球阁分组织之一（SRPB，Star PolandBall），2022年2月28日由血泪与星球阁合作创建，因规则混乱与审核过宽不到一周即解散。
 ---

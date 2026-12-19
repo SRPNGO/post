@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天津四
 description: 星球阁早期成员（群名片Deneb天津四/FBJ），2021年前后活跃，与轩辕十四、青菜、Maugfy等有《我的世界》联机记录。
 ---

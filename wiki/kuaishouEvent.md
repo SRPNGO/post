@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 快手反星球圈事件
 description: 2023年7月中下旬快手平台爆发的大规模反星球圈热潮，由星球圈成员得罪狗头圈“宣战”及博主“疯狂的宇宙”低价售卖低质教程引发，大量创作者发布吐槽反对星球圈的视频。
 ---

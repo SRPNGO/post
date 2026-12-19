@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天宿阁
 description: 星光阁原附属组织，2025年7月其阁主未经授权另建昴星阁附属并增设独立主群，引发天宿独立事件与星昴对峙，后原阁被取消附属身份、改为星光阁基地之一。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星联阁系组织谱系
 description: 以星联阁（SKDC）为中心的下属与衍生组织谱系整合页，梳理星辰阁、星火阁、恒星阁、星金阁、星耀阁、星宇阁、星冰阁、星水阁及星光阁等组织的关系、成员与兴衰，并辨析星耀阁与星光阁同为SLPN的命名混淆。
 ---

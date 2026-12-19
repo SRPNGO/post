@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星冰阁
 description: 星联阁系分组织，2023年5月由甜瓜创立于抖音，英文Star Ice Pavilion缩写SIPN，记录其历史沿革、群规模发展与同星联阁及星火阁的关联。
 ---

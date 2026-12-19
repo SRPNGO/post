@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 清白
 aliases: Formalhaut清白
 description: 新星球动画圈燃剪创作者，2025年7—8月进入星球阁主群，是最早一批融入星球阁的新生代燃剪作者之一。

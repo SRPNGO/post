@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁成员分类
 description: 星球阁1.0.0版成员职位与权限说明，按阁主、副阁主、审核员、主/分群群主、普通高层成员、普通成员六个层级排列，并规定投票与弹劾规则。
 ---

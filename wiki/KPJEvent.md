@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 科普君事件
 description: 2023年9月—2024年1月星球阁与前星球阁成员、军武阁领导人科普君之间爆发的一系列冲突事件，分第一、第二次两个阶段，极大推动了星球阁与星球圈的脱钩。
 ---

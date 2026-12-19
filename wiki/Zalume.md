@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Zalume(Zhang)
 description: 星球阁管理员，2026年9月12日暂行职务表中在列，属于2026年下半年管理层成员。
 ---

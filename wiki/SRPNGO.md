@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球编程
 description: 星球阁分组织，2021年3月3日由Nsakrty建立并担任领导人，以编程为主题，是星球阁早期特色分组织之一。注意其缩写SRPG与星球地理相同，二者为不同组织。
 ---

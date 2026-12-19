@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 二群制度
 description: 星球阁2021年至2026年初实行的群组分层管理制度，从扩容缓冲群到审核过滤层的演变。
 ---

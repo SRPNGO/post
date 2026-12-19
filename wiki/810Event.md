@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 8·10事件
 description: 2025年8月星球阁由招新改革引发的大规模内部矛盾，经SYUN介入与BSTN建立后于8月10日冲突升级至顶点、8月11日和解，直接导致决策近乎阻滞、高层险些分裂。
 ---

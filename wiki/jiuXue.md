@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 玖雪
 description: 星球阁主群成员，2026年8月新高层安排中出任“大管理员”（主群统筹调度部）之一。
 ---

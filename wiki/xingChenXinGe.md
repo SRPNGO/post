@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星尘新阁
 description: 星球圈组织（XCNPN），原星球共和阁附属星尘阁，2025年3月26日“326星尘一事变”中独立后改名，阁主为星尘一Aa。
 ---

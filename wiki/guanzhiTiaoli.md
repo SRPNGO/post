@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁主群及附属群聊管制一般条例
 description: 星球阁现行管理规范，2026年12月12日由水益公布，全文8条，取代已废止的《星球阁条例》，确立管理员处的禁言、踢人与全员禁言程序。
 ---

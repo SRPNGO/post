@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 平台间发展路径差异（抖音vsB站）
 description: 星球圈研究议题，指星球题材创作在抖音与B站间因算法机制、用户结构、内容生态不同而形成的发展路径分化，2021—2023年间差异显著放大，为2023年星球动画病毒式传播及后续冲突埋下伏笔。
 ---

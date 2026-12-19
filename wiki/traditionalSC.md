@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 传统星球圈
 description: 星球动画加入并主导之前、以星球阁等早期创作脉络为核心的星球圈子，也是星球阁语境中认同所锚定的"星球圈"。
 ---

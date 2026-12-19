@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 猫妖事件
 description: 2026年8月17日至18日，V2利用小号趁审核空档加入星球阁主群并发送引人不适内容，导致主群被封禁的事件。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁条例
 description: 星球阁曾长期施行的根本组织规范，2026年12月11日废止，最后一版为3.0.1，现由《星球阁主群及附属群聊管制一般条例》取代。
 ---

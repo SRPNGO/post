@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球圈相关概念辨析
 description: 梳理"星球圈""星球动画""行星球（星球球）"三组概念的渊源、界限与演变，指出三者在2023年后界限模糊、2026年前后基本融合，并呈现"正统性"之争的双方观点。
 ---

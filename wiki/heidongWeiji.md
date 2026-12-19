@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 黑洞危机
 description: Maugfy于2021年12月25日至2022年8月14日连载的星球动画系列，共43集及番外篇，是星球阁早期代表作与2022—2023年的经典迷因之一。
 ---

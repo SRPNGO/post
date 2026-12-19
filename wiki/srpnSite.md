@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: SRPN网
 description: 星球阁的官方网站，现行域名为srpn.top，由Nsakrty担任站长并长期编写内容，是星球阁官方叙事的载体与星球阁存档计划（SRAP）的资料来源。
 ---

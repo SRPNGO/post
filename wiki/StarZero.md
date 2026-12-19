@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星零
 description: 星球家族（SRCN）创始人兼首任族长、前星球阁成员。2019年3月创建星球家族并发展至巅峰，2020年5月注销账号退网，被视为星球圈拟人化创作风格的开山鼻祖之一。
 ---

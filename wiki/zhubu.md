@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁主群部
 description: 星球阁于2026年8月21日成立的主群统筹调度部门，负责主群人员、活动与秩序的统筹，与10月成立的组织部协同工作。
 ---

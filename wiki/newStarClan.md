@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 新星球家族
 description: 2020年5月29日星球家族解散后成员自发建立的组织（New Star Clan），定下"人人平等""团结一心"等标准并实行投票制，同年6月21日改名星球阁。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星火阁
 description: 星联阁（SKDC）创始四大阁之一，历史可溯至2023年3月，2023年6月6日正式成立，阁主蓝莓，2023年7月加入星联阁，历经"二一一叛乱""四三〇事件"，2024年4月吞并恒星阁，被评"创始阁之一，四起三落"。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 鲨鱼
 description: 星球阁主群成员、绘画与动画创作者，曾与Acubens-A计划共创光的反射折射视频，并展示福瑞绘画。
 ---

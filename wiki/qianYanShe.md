@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 前沿社
 aliases: 正弦社, 前正弦社
 description: 星球圈大型联合组织，2026年1月与昴星阁建立合作，主席幻境；3月因“幻境理论”争议基本解体，前正弦社于5月10日解散。

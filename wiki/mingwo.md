@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 明沃
 description: 星联阁重要高层，现任星联阁正阁主之一，曾任星联阁审核员、副阁主，星金阁与前星宇阁领导人，"宇式招人"拉人方法的发明者，星球圈大规模混乱的主要参与者之一。
 ---

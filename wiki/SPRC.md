@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球共和阁
 description: 星球圈独立社群组织，英文缩写SPRC，阁主"依托B型恒星"（牢B），约2025年起存续，以招收附属著称，因与昴星阁、星联阁多次纠纷而见于资料，2025年8月14日后与昴星阁和解。
 ---

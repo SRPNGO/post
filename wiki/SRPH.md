@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 史书阁
 description: 星球阁分组织之一，2022年8月14日成立，以编撰文言文版星球阁历史《阁史》为主要职能，又称星球历史，缩写SRPH。
 ---

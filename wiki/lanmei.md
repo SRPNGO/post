@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 蓝莓
 description: 星联阁创始阁之一星火阁（SKPN）阁主，2024年二·一一叛乱发起人之一，2025年星联阁第二次改革的提出者，2026年任星联阁议会高层议员。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 北沙特
 description: 新星球动画圈核心创作者，星球meme与“星球碰撞”风格的代表人物，2025年下半年爆火，2026年2月后加入星球阁。
 ---

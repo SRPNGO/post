@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星尘一Aa
 description: 星尘阁、星尘新阁（XCNPN）阁主，2025年3月26日“326星尘一事变”中将星球共和阁134人踢出并宣布星尘阁独立。
 ---

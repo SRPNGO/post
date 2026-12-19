@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 2026年星球圈知识体系变革
 aliases: 星球圈大革命
 searchAliases: B站星球圈知识体系推翻星知司的历程, 昴星阁推翻星知司的历程

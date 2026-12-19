@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星水阁
 description: 星球圈组织，2024年1月由水益将粉丝群改造而成，曾加入星联阁，因科普君事件被移出，《水武合约》后旗下群改为军武阁群。
 ---

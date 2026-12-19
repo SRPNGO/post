@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星辰阁
 description: 星联阁四大加盟阁之一，2023年1月由佰玖创立，早期为星球阁分组织，2023年7月并入星联阁，历经多次分裂与独立风波，2025年12月阁主移交鱼土。
 ---

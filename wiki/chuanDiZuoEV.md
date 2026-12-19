@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 船底座EV
 description: B站星球圈与天文圈创作者，星知司核心成员、恒星吧吧主，2026年4月按《雅王院司-昴星阁条款》接手恒星数据世界。
 ---

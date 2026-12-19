@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 石浪
 description: 星球阁内部人物（原名天王星），LESH集团四核心成员之一，后转作波兰球视频获1.4万粉丝，2025年参与8·10事件；含与Earth-1身份辨析的叙事说明。
 ---

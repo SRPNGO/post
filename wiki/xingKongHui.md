@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星空绘
 description: 2024年5月13日在画世界成立的绘画组织，由尘蔚发起，旨在提高星球球、行星球与星球圈"三圈"的绘画质量，被视为中文星球球社区较早的小团体之一。
 aliases: 星空绘组织

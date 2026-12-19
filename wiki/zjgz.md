@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 最佳鸽子
 description: 中文Planetball早期重要创作者、星球阁元老级成员，原名青芒君，2019年创建星球家族群聊，2022年前后为Planetball圈画质方向的领军人物之一，2023年回归星球阁。
 ---

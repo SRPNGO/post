@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 昴星阁
 description: 星球圈独立组织（Pleiades Pavilion，PSPN），2025年2月由昴宿一创立，与星联阁、星光阁并称"新三阁"，系2026年B站星球圈知识体系革命的重要大本营。
 ---

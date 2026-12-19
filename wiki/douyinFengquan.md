@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 抖音风圈
 description: 抖音平台上由气象爱好者组成的交流圈子，又称抖音气象圈，简称风圈，以台风预报（台报）为主要衍生产物，2018年前后初现雏形，2020年正式成型，历经多次圈内冲突。
 aliases: 抖音气象圈, 风圈

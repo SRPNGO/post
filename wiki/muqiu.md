@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 暮秋
 description: 星球阁成员，天文水平位居阁内前列（2023年1月据摇光数据为IIb级），主张星球圈画风"星球球化"，活跃于主群天文交流与日常聊天。地区等个人资料未详。
 ---

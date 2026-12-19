@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星宇阁
 description: 星联阁系分阁，2023年9月30日由明沃建立，被视为"宇式招人"发源地，2024年2月在"二·一一叛乱"中灭亡，其灭亡被视为星联阁由盛转衰的开端。
 ---

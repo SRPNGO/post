@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 清野
 description: 星球阁官网（srpn.top）的代码贡献者之一，与Nsakrty、新智彗星、Hliva并列于官网贡献者名单。
 ---

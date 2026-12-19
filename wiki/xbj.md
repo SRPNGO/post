@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 小北菌
 description: 星球阁普通成员，2022年2月入阁，现为主群活跃成员并参加星球地理杯。
 ---

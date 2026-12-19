@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 失忆
 aliases: 失忆ANMESIA, AMNESIA
 description: 星球阁成员、政治类燃剪创作者，曾参与2025年8月1日的S9SNS事件。

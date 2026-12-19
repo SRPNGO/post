@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁入阁试卷题库
 description: 星球阁2019—2024年入阁试卷制度的题目与参考答案存档，含天文题、道德题评分标准及2023年最难时期题库构成，是审核制度的一手材料。
 ---

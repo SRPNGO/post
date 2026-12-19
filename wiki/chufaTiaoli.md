@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁处罚条例
 description: 星球阁曾依据《星球阁条例》对成员违规行为作出处理的规范，2026年12月11日随条例一并废止，最后一版为3.0.0 Alpha。
 ---

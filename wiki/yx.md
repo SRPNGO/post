@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 银杏
 description: 星球阁副阁主（2026年7月20日起）、前代理阁主（2026年8月24日—12月11日）、星球地理（SRPG）社长与星球地理杯主要组织者。
 ---

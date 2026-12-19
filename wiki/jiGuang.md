@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 极光
 description: 星球阁前日常代理阁主（2026年8月24日—12月11日）、阁主候选人，昴星阁副阁主，多组织高层成员，以非创作形式参与组织治理与跨阁协调；自称星联阁创始人及元老级成员。
 ---

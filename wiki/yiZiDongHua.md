@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 一字动画
 description: 新星球动画圈燃剪创作者，与北沙特、谷神星、清白并称新圈代表，2026年2月后加入星球阁主群。
 ---

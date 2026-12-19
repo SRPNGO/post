@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁Wiki
 description: 星球阁的对外公开Wiki站点，托管于oc.srpn.top/wiki，2026年7月17日建立，所有条目由AI依据《星球阁存档计划》资料生成并经Nsakrty审核，是SRAP的直接成果与星球圈知识体系的核心载体。
 ---
@@ -72,7 +70,7 @@ Wiki的建立与传播直接推动了[星球圈双线叙事](/wiki/dualNarrative
 
 ### 文件与渲染
 
-星球阁Wiki基于Jekyll静态站点生成器，使用Kramdown Markdown引擎渲染。所有条目为`.md`文件，存放于站点根目录下的`wiki/`文件夹内，不建立子目录。每个条目包含YAML frontmatter（含`customExtraContent`、`title`、`description`字段）和Markdown正文。
+星球阁Wiki基于Jekyll静态站点生成器，使用Kramdown Markdown引擎渲染。所有条目为`.md`文件，存放于站点根目录下的`wiki/`文件夹内，不建立子目录。每个条目包含YAML frontmatter（含`title`、`description`等字段）和Markdown正文。
 
 ### 索引与搜索
 

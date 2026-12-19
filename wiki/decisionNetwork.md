@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的决策网络
 description: 星球阁决策权力配置、制衡与执行结构的分析性条目，涵盖条例制度、历任阁主运作、派系制衡、AI辅助与危机处置，揭示其"形式投票制+实际高层集中"的复合特征与脆弱性。
 ---

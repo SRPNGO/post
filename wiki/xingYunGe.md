@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星云阁
 description: 星球圈组织，2024年2月12日由明沃在“二·一一叛乱”后成立并加入星水阁，后参与五行联盟／G7集团，资料记载有限。
 ---

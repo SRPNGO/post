@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球化学
 description: 星球阁分组织之一（SRCY，Star Pavilion Chemistry），2023年7月28日成立，负责人桃十四，官网标注为"正常运作"。
 ---

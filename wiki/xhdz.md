@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 小孩大战
 description: 星球圈成员对2024年星球圈各阁类组织之间"战争"现象的贬义代称，因参与者过于幼稚而得名，其群聊攻防直接导致四三〇事件封禁潮并终结了混乱期。
 ---

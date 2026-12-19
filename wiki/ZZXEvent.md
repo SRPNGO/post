@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 中子星事件
 description: 2023年7—8月星球阁与星球动画创作者中子星之间因立场分歧爆发的内部冲突事件，以中子星被踢出、建立光启阁为开端，严重打击了星球阁在圈内的地位，并间接引发第一次科普君事件。
 ---

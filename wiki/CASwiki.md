@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 中文天文wiki
 description: 中文天文协会直属的公共wiki，2025年8月15日建于Miraheze，采用CC0授权，设有中立公约，后因长期不活跃面临关闭。
 aliases: Chinese astronomy wiki, 中天协wiki

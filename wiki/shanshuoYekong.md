@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 闪烁夜空
 description: 星球圈、星球动画创作者，曾用名觜宿一、Meissa觜宿一星系，账号"闪烁夜空星球动画"，2022年B站天文圈"正统"之争与2023年反星球阁事件的参与者之一。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 参宿四
 description: 抖音平台星球类创作者、星光阁阁主、昴星阁高层，2025年星光阁复兴后的核心人物之一，参与星安共和联盟组建与星昴对峙交涉。
 aliases: Betelgeuse参宿四、udan参宿四

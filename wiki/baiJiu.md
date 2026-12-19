@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 佰玖
 description: 星辰阁创始人及首任阁主、星联阁缔造者和重要高层之一，现任星联阁审核员，2023年1月创立星辰阁，参与推动三大阁合并为星联阁，2026年4月再度出任星辰阁阁主。
 ---

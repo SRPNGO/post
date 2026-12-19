@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁创作版图
 description: 星球阁Wiki以"内容与创作"为维度的总览页，按内容品类串联星球阁及星球圈的创作生态、代表创作者与破纪录作品，与"组织与事件"维度并列。
 ---

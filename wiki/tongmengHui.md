@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 同盟会
 description: LESH事件期间由Mr.Liu、Earth-1、石浪、海稻四人于2023年1月30日成立的反星球阁组织，2023年2月下旬事件平息后瓦解。
 ---

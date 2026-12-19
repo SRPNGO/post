@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 群积分制度
 description: 昴星阁于2025年5月24日由昴宿一与极光讨论后发布的群成员行为规范与积分制度，QQ群未采用，实际维护秩序的效果有限。
 ---

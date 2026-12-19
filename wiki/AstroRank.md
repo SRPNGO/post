@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天文等级
 description: 2022年11月由229与01c达成共识后创立的一套用于划分B站天文圈成员天文水平的评价体系，后因内部争议被229废除。
 ---

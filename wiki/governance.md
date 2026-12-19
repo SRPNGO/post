@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的治理模式变迁
 description: 对星球阁自2019年星球家族时期以来决策方式、权力结构与职位演变的分析，治理模式经历族长制、阁主制、双阁主制、高层共同决策制、阁主制恢复到群主＋管理员处集体决议六个阶段。
 ---

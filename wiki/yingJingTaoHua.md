@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 樱井桃华
 description: 樱井桃华是星球圈反星知司一方的重要成员、雅王院司初期成员、两司叙事主要提出者，曾与躁酱发布《O型恒星光谱分类大全》。
 ---

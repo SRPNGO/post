@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 桃十四
 description: 星球阁分组织星球化学（SRCY）负责人，该组织2023年7月28日成立，官网标注为"正常运作"。
 ---

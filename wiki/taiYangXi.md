@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 太阳系
 description: 星球家族的第二名成员，2019年3月星零建立星球家族后数日加入，是星球阁谱系中可考的最早成员之一。
 ---

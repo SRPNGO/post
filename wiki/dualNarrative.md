@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球圈双线叙事
 description: 2026年7月星球阁Wiki建立后浮现并激烈交锋的两套星球圈历史叙述框架——星球阁叙事与两司叙事，双方对星球圈定位、历史划分、学术与创作关系存在根本分歧，交锋推动了星球圈资料的补全与思想交换。
 ---

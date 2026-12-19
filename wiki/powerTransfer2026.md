@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 2026年主群权力交接
 description: 2026年11月28日至12月12日星球阁主群群主三度转交失败、主群重组与新条例确立的全过程，是星球阁史上最严重的一次管理权危机。
 ---

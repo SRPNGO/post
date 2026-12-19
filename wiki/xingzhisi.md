@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星知司
 description: 星球圈外部知识体系组织，前身格利泽星团，由229创立，曾长期主导星球圈天文知识体系与天文等级，2026年4月被"雅王院司-昴星阁条款"终结。
 ---

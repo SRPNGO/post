@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星武互不侵犯条约
 description: 2023年9月27日星球阁与光启阁、军武阁签订的不平等条约，以换取短暂安宁，标志着第一次科普君事件的结束，被广泛视为星球阁的屈辱性文件。
 ---

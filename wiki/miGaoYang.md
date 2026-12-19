@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 米高杨
 aliases: CESA, CESA.srpn, CESA080929, MiG-18米高杨, MiG18-米高杨, 米高杨Крутой.sr, 米高杨MiG
 description: 星球阁主群成员，常用账号名米高杨Крутой.sr、米高杨MiG，另以CESA、CESA.srpn等账号活动，常在主群参与日常聊天，2026年6月曾担任高考志愿者。

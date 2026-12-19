@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Acubens-A
 description: 星球阁物理抽象科普创始人、转型运动发起者，首个破200万点赞视频创作者。
 ---

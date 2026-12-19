@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 怀壹事件
 description: 2022年1月中旬星球阁内部发生的一起冲突事件，涉及成员怀壹（h1/克林杰），与血泪事件并列为星球阁早期的内部动荡。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天体君
 description: 星球阁早期成员，网名OceanHalo，2020年4月与Nsakrty、水货等共同设计星球阁第二代logo。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 历史贡献者名单
 description: 收录自2019年星球家族创立以来，对星球阁组织建设、内容创作、制度发展做出重要贡献的成员。
 ---

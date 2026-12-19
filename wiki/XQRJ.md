@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球燃剪
 description: 2025年8月起在星球动画圈兴起的视频风格，将学科燃剪的动画化剪辑技术应用于星球题材，代表形式有"行星比大小"、星球Meme、视觉效果类等，促成"新星球动画圈"形成并取代原有星球圈。
 ---

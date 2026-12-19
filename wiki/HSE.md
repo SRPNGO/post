@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 海山二
 description: 星球阁创作型成员、学科燃剪头部创作者之一，来自天津，以化学抽象科普视频突破10万粉丝，是转型运动第二阶段吸粉效率最高的创作者之一。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 科学商所长
 description: 星球阁阁外博主，2023年科学商所长事件的主要当事人，因冒充阁主与制度抄袭与星球阁发生长期交涉。
 ---

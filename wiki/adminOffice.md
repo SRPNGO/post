@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 管理员处
 description: 星球阁2026年12月12日成立的主群管理决策机构，由主群现任群主及管理员组成，依《星球阁主群及附属群聊管制一般条例》集体行使禁言、踢人与全员禁言权。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 格利泽229
 aliases: 229, GJ229
 description: B站星球圈与天文圈创作者，星知司知识体系创立者、天文等级制度发明人之一，2026年3月“229对峙事件”后宣布淡圈。

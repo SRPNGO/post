@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 血泪事件
 description: 2021年7—8月星球阁与波兰球圈成员血泪之间的内部冲突事件，最终以"空城计"冷处理收场，反映了早期星球阁高层的管理困境。
 ---

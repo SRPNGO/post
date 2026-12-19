@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 鱼土
 description: 星球圈组织星联阁创始核心、星联阁正阁主之一（2026年5月起），曾任星辰阁阁主，星球阁主群管理员，曾签订《水武合约》并经历"二·一一叛乱"，以管理型成员著称。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 阿参BR
 description: 星球阁分组织星球理科（SRMP）负责人，该组织2022年12月9日成立，官网标注状态为"现状未知"。
 ---

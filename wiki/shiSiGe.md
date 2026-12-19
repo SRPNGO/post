@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 十四阁联军
 description: 2024年2月8日由十阁联军扩编而成的星球圈组织联合体，新增四阁加入，同日军武阁主群被封。
 ---

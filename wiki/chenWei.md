@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 尘蔚
 description: 百度星球球吧与中文天文协会（CAS）的领导人，兼天文爱好者吧吧主，中文星球球社区核心人物之一，坚持"星球球至上"的"正统"立场，2026年与星球圈部分社群产生交集与分歧。
 aliases: 尘蔚

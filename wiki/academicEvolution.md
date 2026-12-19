@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球圈学术体系演变
 description: 议题分析条目，梳理星球圈学术知识与权威体系的四个阶段演变——10180集团时期、星知司（格利泽星团）时期、转型期与4月后的学术去中心化，并对影响作出了评估。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁组织部
 description: 星球阁于2026年10月2日由原SRPCL改组成立的职能部门，全称星球阁组织督导权益部，与主群部协同承担组织督导与成员权益事务。
 ---

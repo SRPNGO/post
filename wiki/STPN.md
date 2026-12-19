@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 毕星阁
 description: 星球圈航天与天文主题组织（英文 Hyades Pavilion，缩写 HSPN），2023年8月以"正弦航天局"建群，历经多次改组；2026年9月整合为弦星联合（STUNI），同年11月"双中心计划"后重新拆分为毕星阁与正弦社。
 aliases: 弦星阁、华星阁

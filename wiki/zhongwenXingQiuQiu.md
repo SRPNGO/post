@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 中文星球球社区
 description: 以波兰球衍生创作"星球球"为核心的中文网络社群，2021年前后出现小团体萌芽，经历分裂、分立与重组，后由中文天文协会（CAS）主导整合。
 aliases: Planetball中文社区, 中文星球球圈

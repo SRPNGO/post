@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 血泪
 description: 前星球阁成员，来自福建，波兰球圈创作者，2022年2月与星球阁合作创建分组织波兰星球（SRPB），是血泪事件的关联人物。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 雅王院司
 description: 记录星球圈外部组织"天柱大将军雅王院司"的建立、成员构成、地下活动与2026年参与知识体系变革的历程。相关资料多来自其成员及反星知司支持者的单方叙述。
 ---

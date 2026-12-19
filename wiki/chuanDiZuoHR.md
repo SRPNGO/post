@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 船底座HR
 description: B站天文圈创作者，2022年12月8日指出星球阁成员水益视频中的严重天文错误，成为B站天文圈“正统”之争的导火索之一。
 ---

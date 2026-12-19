@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 水货
 description: 星球阁2020至2021年间的早期活跃成员，参与设计第二代标志，并创办群内新闻节目《水货新闻》。
 aliases: 水货工作室, 水货新闻

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁非官方文档汇总站
 description: 星球阁的对外非官方文档汇总站点（oc.srpn.top），2025年7月上线，整理非官方立场文章与文档，后承载星球阁Wiki。
 ---

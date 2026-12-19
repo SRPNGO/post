@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 中子星
 description: 抖音星球动画创作者、前星球阁成员，2023年7月因立场分歧被踢出后当日创办光启阁，是中子星事件的中心人物，并与科普君事件存在间接关联。
 ---

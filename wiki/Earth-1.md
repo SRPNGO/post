@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Earth-1
 description: 星球阁LESH事件四位核心成员之一的Earth-1的个人资料、历史定位与事件声明摘录，含与石浪/天王星名号交叉的资料辨析。
 ---

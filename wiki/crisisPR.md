@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的危机公关与对外发声短板
 description: 对2021年以来星球阁在内部矛盾、外部侵权与平台封禁等危机中应对方式的分析，官方简史以"危机公关、对外发声方面的短板"定性两次科普君事件，该短板在转型运动后有改善趋势。
 ---

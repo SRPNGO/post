@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 开阳·北斗六
 description: 星球阁主群成员，星天阁方面代表（Mizar-开阳喵），2026年参与主群星球圈历史讨论，并提供星天阁群信息。
 ---

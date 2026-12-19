@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 老泽486
 description: 星球阁主群成员，来自哈尔滨，常在主群参与日常聊天，展示自创双星系统天文设定，曾完整复刻《SRPN危机》经典文本。
 ---

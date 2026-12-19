@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 音游交流群
 description: 星球阁成员自发形成的音乐游戏交流群，2026年11月29日至12月4日主群"归档"期间成员交流的主要去处之一。
 ---

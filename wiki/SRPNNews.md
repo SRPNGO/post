@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁新闻联播
 description: 星球阁于2020年8月推出的群内自制新闻节目，全称"星球阁官方电视台｜星球阁新闻联播"，以双主播与语音合成播报为形式，多数期仅在群内播送。
 aliases: 星球阁官方电视台, XQTV, 联播

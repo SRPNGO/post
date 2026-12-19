@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 史小坑
 description: 星球阁（SRPN）的创建者与第一任阁主，原星球家族成员，2019年10月建立星球阁并任阁主至2020年2月，其建立动机至今成谜。
 ---

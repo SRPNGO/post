@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 盾牌座UY
 description: 星球阁主群成员，2026年前后活跃于主群日常聊天，资料较少。
 ---

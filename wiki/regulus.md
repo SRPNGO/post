@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 轩辕十四
 description: 轩辕十四（轩辕十四A，英文Regulus），星球圈早期星球动画创作者、星球阁成员，2021年10月入阁，以仿E2画风的"恒星生命历程"系列视频见长，2026年7月回坑后转型音游创作。
 ---

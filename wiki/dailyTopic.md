@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁主群日常话题
 description: 对星球阁主群日常聊天内容的类型分析，依据SRAP日常聊天记录（2025年7月—2026年7月）归纳出学习、创作、群务、娱乐、日常、圈子话题等多元并存的局面，话题结构随成员构成与外部事件动态变化。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球圈的圈子认同混乱
 description: 2025—2026年星球圈在星球圈/星球动画/星球球波圈、B站与抖音分支等层面呈现的身份与边界模糊现象，SRAP多段对话对其均有记载。
 ---

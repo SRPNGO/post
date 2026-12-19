@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁别称一览
 description: 星球阁/星球圈人物与组织谐音别称、黑话别名、曾用名与简称的汇总索引，收录已有独立条目的常见别称及散见于存档资料中的零散别称，并标注出处。
 ---

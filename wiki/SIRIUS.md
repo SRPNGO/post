@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: SIRIUS（大犬座）—A
 description: 2022年前后活跃于抖音的星球类内容创作者，2022年2月建立“星球阁（2）”并两次更名，是星球圈早期多组织并立现象的代表人物之一。
 ---

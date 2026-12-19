@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 十阁联军
 description: 2024年2月4日由天棓阁组建、对军武阁发动全局战争的星球圈组织联合体，2月8日扩为“十四阁联军”。
 ---

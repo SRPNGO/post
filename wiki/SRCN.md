@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球家族（SRCN）
 description: 星球阁的前身组织，2019年3月4日由星零于抖音建立，以星球科普视频创作为核心，高峰期总粉丝数突破10万、成员规模达70人，后于2019年10月解散。
 ---

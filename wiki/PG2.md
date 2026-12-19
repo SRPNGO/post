@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 行星生成器2
 description: 行星生成器2（Planet Generator 2，简称PG2）是由Nsakrty等星球阁老成员开发的纯前端行星图像生成网页，可用种子复现行星外观，是星球圈较有代表性的自制创作工具。
 aliases: PG2, Planet Generator 2, 行星生成器2

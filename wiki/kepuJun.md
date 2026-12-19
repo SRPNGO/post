@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 科普君
 description: 前星球阁成员、军武阁领导人科普君的传记条目，记录其背景、两次科普君事件中的角色、与星球阁的对立及最终结局。
 ---

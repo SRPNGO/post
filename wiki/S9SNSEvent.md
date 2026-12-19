@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: S9SNS事件
 description: 2025年8月1日星球阁新成员入群引发的个人冲突事件，SYUN介入评价后升级为主群风气大讨论，直接导致失忆退阁，是8·10事件爆发与高层分裂的重要前史。
 ---

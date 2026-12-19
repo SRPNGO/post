@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: SRAP的方法论与编纂原则
 description: 总结星球阁存档计划（SRAP）自2025年7月创立以来形成的资料整理与AI分析方法体系，核心原则包括客观真实、内部授权、时效跟进、不收录AI生成材料与资料间配合等。
 ---

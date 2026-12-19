@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的群聊氛围
 description: 星球阁主群内部交流氛围自2019年创立以来历经的多次显著变化，从轻松家园期到平静疏离期的演变。
 ---

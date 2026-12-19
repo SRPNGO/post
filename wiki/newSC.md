@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 新星球动画圈
 description: 2025年8月中旬起由原星球动画圈转型形成的以燃剪、动画、轻科普为主题的星球动画创作圈层，2026年2月起多位核心创作者陆续加入星球阁。
 ---

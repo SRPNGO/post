@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 水益
 description: 星球阁前任阁主（2025年9月—2026年8月）、现任主群群主（2026年12月5日起），2026年12月主群危机后重组群聊并主持新条例制定。
 ---

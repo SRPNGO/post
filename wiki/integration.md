@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的新人融入困境
 description: 星球阁2023—2026年长期存在的组织议题，指新成员难以融入主群氛围并获得组织认同，核心是保守与开放的拉锯，2026年8月以主群封禁与阁主更替集中显现。
 ---

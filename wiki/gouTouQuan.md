@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 狗头圈
 description: 2019年起以抖音"狗头"表情衍生短剧为核心题材的网络短视频亚文化圈层，与星球圈并行发展，2023年曾与星球圈发生跨圈冲突。
 aliases: 狗头小剧场圈, 狗头圈层

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 两只可爱的小昴宿
 description: 星球圈组织昴星阁（PSPN）创始人兼现任阁主，前星联阁高层，星球阁主群成员，反星知司星球圈大革命的重要参与者与"新三阁"时代核心组织者之一。
 ---

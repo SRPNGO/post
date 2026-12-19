@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁自由社群
 description: 星球阁主群的附属群聊，用于讨论主群内禁止类话题；2026年11月29日至12月4日主群"归档"期间，成员交流主要转移至此。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的叙事分层
 description: 星球阁对外表述与内部记录存在多个叙事层级（官网—Wiki—SRAP、官方叙事—非官方叙事），由Nsakrty统筹负责，并与星球圈外部叙事（两司叙事）存在视角差异。
 ---

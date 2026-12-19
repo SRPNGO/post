@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 矮星阁
 description: 星球圈组织（DFPN），2025年6月9日由鸟神星建立，成立当天即被昴星阁纳为附属，后长期不活跃。
 ---

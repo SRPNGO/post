@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 躺出名
 aliases: 结标淡希, 結標淡希, 躺哥
 description: B站星球圈早期参与者、雅王院司创建者，2026年星球圈知识体系变革中雅王院司一方的主要参与者之一，亦参与变革后关于组织中心的讨论。

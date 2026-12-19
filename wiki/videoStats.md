@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁成员视频制作领域统计
 description: 2026年3月由水益制作的星球阁成员视频创作学科分布统计，涵盖九大学科，以视频最高点赞量划分级别，反映转型运动第二阶段后星球阁成员的创作格局。
 ---

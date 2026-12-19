@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天棓阁
 description: 星球圈组织，2024年2月4日宣布组建“十阁联军”对军武阁发动全局战争，2月8日联军扩为“十四阁”，军武阁主群同日被封。
 ---

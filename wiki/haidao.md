@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 海稻
 description: 星球阁前成员、LESH集团（同盟会）的组织者之一，2023年1月13日发表激烈言论退阁并建立“同盟会议”群讨论对抗星球阁，LESH事件平息后注销账号彻底退出。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁六巨头
 description: 星球阁成员对2022年暑假（黄金时代）期间阁内最具影响力成员的回顾性合称，通行名单为Nsakrty、Earth-2、青菜、天白、Maugfy、水益。
 ---

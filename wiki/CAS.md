@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 中文天文协会
 description: 中文星球球社区（Planetball）以天文为主题的治理性网络组织，英文 Chinese Astronomical Society，缩写 CAS，又称中文天文交流协会、中天协，由中文星球球团队发展而来，核心人物为尘蔚。
 aliases: 中文天文交流协会, 中天协, Chinese Astronomical Society

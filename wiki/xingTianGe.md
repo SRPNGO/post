@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星天阁
 description: 星球圈组织，星光阁系相关阁之一，2026年由开阳·北斗六（Mizar-开阳喵）代表，抖音主群与副群合计约300人。
 ---

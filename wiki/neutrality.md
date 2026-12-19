@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 条目中立性与修正机制
 description: 说明星球阁Wiki在立场、资料局限上的已知问题，条目内容的分层呈现方式，以及面向所有读者的修正、补料与反馈渠道（nsakrty@163.com）。
 ---

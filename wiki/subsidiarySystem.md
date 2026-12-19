@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 附属制度
 description: 星球圈各组织以主阁与附属阁、基地构成的双层组织制度，涉及附属的建立、改旗易帜、独立与惩罚，以及围绕附属扩张低效性的长期反思。
 aliases: 附属关系、宗主—附属关系、宗藩关系

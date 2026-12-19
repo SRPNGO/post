@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁的退群与回归现象
 description: 星球阁成员退出（主动退群、被踢出、退网淡圈、注销）与回归（回归、回流、重新加入）现象的议题分析，涵盖类型、动因、制度机制与对成员结构的影响。
 ---

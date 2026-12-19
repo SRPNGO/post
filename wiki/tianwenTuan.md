@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天文团
 description: 2022年2月28日由抖音用户"后院天文创作者（土星）"建立的星球圈早期社群组织，以天文地理考核招新并公开标榜"打倒星球阁"，短期扩张后于3月5日宣布停战。
 aliases: 天团

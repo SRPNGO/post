@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: SRPCL
 description: 星球阁内部的一个工作单元（全称未见于存档记载），2026年8月19日由水益移交Nsakrty管理，10月2日改组为星球阁组织督导权益部。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 谷神星
 description: 星球动画与星球燃剪创作者（账号名"谷神星-Ceres"），新星球动画圈代表创作者之一，2025年7—8月进入星球阁主群，2026年8月粉丝约11.6万。
 ---

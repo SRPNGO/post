@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 四三零事件
 description: 2024年4月30日星球圈发生的大规模群体封号封群事件，被视为星球圈两年动乱与"星球圈时期"终结的标志性节点。
 ---

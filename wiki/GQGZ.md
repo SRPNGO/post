@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 光启阁
 description: 2023年7月26日由前星球阁成员中子星（ZZX）建立的抖音星球动画圈组织，与星球阁形成对立，加剧了星球阁与星球动画圈的整体矛盾，是两次科普君事件的重要背景之一。
 ---

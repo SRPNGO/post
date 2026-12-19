@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 次星球圈
 description: 2022年2月由抖音用户SIRIUS（大犬座）—A建立的星球圈早期社群组织，原名"星球阁（2）"，两次更名"星球圈""次星球圈"，以试卷审核与积分等级制招新。
 aliases: 星球阁（2）、星球圈（2022年）

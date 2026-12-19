@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 投票制
 description: 星球阁早期的核心决策机制，由新星球家族时期确立，历经0.5.2、1.0.4等条例版本成文，后于条例2.5.0被高层决策制取代，是星球阁"人人平等"理念的制度化体现。
 ---

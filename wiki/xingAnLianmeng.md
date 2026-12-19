@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星安共和联盟
 description: 2025年8月14日由星联阁、星光阁、昴星阁组成的跨组织合作联盟，此后光星阁加入；资料对其是否存在及实际运作程度记载不一，一般记为名义存在。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球摄影
 description: 星球阁分组织之一（SRPY，Star Photography），2022年4月6日成立，负责人新智彗星，同年9月25日改名为星球观测。
 ---

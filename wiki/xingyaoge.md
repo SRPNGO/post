@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星耀阁
 description: 星联阁创始四大阁之一，阁主饼干（北河二Aa），约2023—2024年存续，2024年2月因阁主账号注销、群聊涣散，成员并入星宇阁后解散。英文缩写SLPN。
 ---

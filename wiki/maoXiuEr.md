@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 昴宿二
 aliases: 焰火二, 焰火RS
 description: 又称焰火二、焰火RS，昴星阁早期核心成员与QQ分群创建贡献者，2025年9月20日退出昴星阁，史称“昴宿二叛阁事件”。

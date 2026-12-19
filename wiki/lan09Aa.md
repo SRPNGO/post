@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Lan09Aa
 description: 星球阁普通成员、中立成员，天津人，2022年以考试形式入阁，早期创作型成员，2023年后缓更停更但保持群内活跃，以反对"卷学习"风气与低质低俗化著称。
 ---

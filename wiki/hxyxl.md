@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: hxyxl
 aliases: ARY, ARY_hxyxl, _hxyxl_
 description: 星球圈知识体系性人物，星知司核心成员之一、天文等级试题主要编写者之一，"次临界矮星"假说提出者，2023年被移出星知司核心层。

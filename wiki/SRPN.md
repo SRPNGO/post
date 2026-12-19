@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球阁
 description: 星球阁（SRPN）是星球圈最早制作星球视频的网络社交组织，2019年11月3日成立，经转型运动转向学科科普领域，是星球圈的核心组织之一。2026年12月《星球阁条例》废止，组织改由主群群主与管理员处依新条例管理。
 ---

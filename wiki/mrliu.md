@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Mr.Liu
 description: 星球阁LESH事件四位核心成员之一与直接发起者，2023年1月退阁后发布批判视频引发舆论风暴，主张"大佬不理小佬"等公平性质疑，事件平息后回归星球阁。
 ---

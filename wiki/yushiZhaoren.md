@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 宇式招人
 description: 星联阁系组织在2023—2024年间形成的一种以群链接宣群、成批转移成员扩充群人数的招新方式，因明沃得名，星宇阁被视为发源地，2026年仍在星联阁系组织中沿用。
 aliases: 宇式拉人

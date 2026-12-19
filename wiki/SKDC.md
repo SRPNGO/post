@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星联阁
 description: 星球圈联合组织，2023年7月6日由极光（金楠）发起，由星辰阁、星火阁、恒星阁三大阁合并而成，2023—2026年间为星球圈最具影响力的组织之一，最终以成员淡出、组织沉寂为结局。
 ---

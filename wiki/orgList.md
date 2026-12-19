@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球圈组织名单
 description: 基于《星球阁存档计划》资料检索整理的星球圈组织汇总名单，涵盖知识体系性组织与各大社群组织，非完全名单，时间跨度2019—2026年。
 ---

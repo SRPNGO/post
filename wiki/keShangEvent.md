@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 科学商所长事件
 description: 2023年4—10月抖音博主"科学商所长"发布低质星球动画并冒用星球阁阁主身份、盗用logo引发的侵权与舆论冲突事件，是星球阁首次遭遇的侵权事件，也是中子星事件的直接导火索。
 ---

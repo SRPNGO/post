@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 参宿六
 description: 星球阁主群成员（群名片Saiph-2参宿六），2026年参与主群关于星球圈历史与现状的讨论。
 ---

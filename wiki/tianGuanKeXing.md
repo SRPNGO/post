@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天关客星
 description: 星球阁成员，与Acubens-A、XF等成员互动密切，2026年8月2日三人在西安线下见面。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 晓云
 description: 新星球动画圈燃剪创作者，2025年8月以后（燃剪转型时期）加入星球阁，因拉入大量星球动画圈高质量作者而成为星球阁开放引进政策取得回报的标志性人物。
 ---

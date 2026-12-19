@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Hliva（CNSA）
 description: 星球阁普通成员，原名CNSA，曾经的"画质顶流"，2022年12月因账号绑定问题注销原账号并更名Hliva，其"演戏"回归事件被视为新智彗星事件的直接导火索。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: Jceair（AXTLK）
 description: 星球阁早期成员Jceair（又名AXTLK、StasisTea）的人物档案，记录其早期成员身份、部分群聊互动与2023年后的淡出情况。
 ---

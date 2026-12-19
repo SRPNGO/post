@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 试卷生成器
 description: 星球阁用于随机生成入阁考试试卷的工具，由Nsakrty开发，2020年4月4日第一版投入使用，历经iPhone快捷指令版、安卓移植版与JavaScript新一代，是星球阁审核制度的重要组成部分。
 ---

@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 丁哥
 description: 星球阁分组织史书阁（SRPH）负责人，又名比邻星b-2；2023年审核员考核试题的主要出题人，《阁史》《新星球家族传》作者之一。
 aliases: 比邻星b-2

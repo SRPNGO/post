@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 91Sun
 description: 91Sun，河北石家庄人，天文爱好者，2026年8月入阁的星球阁成员，2024年7月起发布线条表情风格的星球视频，创作受Maugfy《黑洞危机》与青菜影响。
 ---

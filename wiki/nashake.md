@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 那啥课
 description: "那啥课"（那啥克、那萨克）是Nsakrty的谐音别称之一，星球阁社群内部对Nsakrty的非正式称呼。
 ---

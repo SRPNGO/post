@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 天宿三
 description: 天宿阁（TSPN）阁主，2025年7月私自建立昴星附属与独立主群，引发“天宿独立事件”与星昴对峙，后天宿阁被改造为星光阁基地。
 ---

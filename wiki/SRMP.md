@@ -1,6 +1,4 @@
 ---
-customExtraContent: | # 这个竖线|必须加，保留后续HTML格式
-  <p class="center"><a href="./wiki_intro">返回wiki主页</a></p>
 title: 星球理科
 description: 星球阁的数学物理分组织（SRMP），2022年12月9日成立，现领导人为阿参BR，附属于星球阁，以数学物理考核与条例管理为特色，近年趋于冷场。
 ---
