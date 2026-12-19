@@ -694,6 +694,102 @@
           background: rgba(0, 0, 0, 0.35);
           z-index: 55;
         }
+
+        /* ===== 手机端首屏压缩：避免汉堡按钮压标题、欢迎方块占满屏 ===== */
+        .wiki-header {
+          padding: 56px 12px 0;
+        }
+        .wiki-header h1 {
+          font-size: 1.42rem;
+          line-height: 1.35;
+          margin-bottom: 6px;
+        }
+        .wiki-header .sub {
+          font-size: 0.8rem;
+          line-height: 1.7;
+          margin-bottom: 6px;
+        }
+        .wiki-header .crumbs {
+          font-size: 0.76rem;
+          padding-bottom: 8px;
+        }
+        .wiki-hero {
+          padding: 12px 10px 14px;
+        }
+        .wiki-search input[type="text"] {
+          padding: 8px 10px;
+          font-size: 0.9rem;
+        }
+        .wiki-search button {
+          padding: 0 14px;
+          font-size: 0.9rem;
+        }
+        .wiki-hero-tips {
+          margin-top: 8px;
+          gap: 6px;
+          font-size: 0.78rem;
+        }
+        .wiki-hero-tips .chip {
+          padding: 2px 7px;
+          font-size: 0.76rem;
+        }
+        /* 类型筛选改为单行横向滑动，不再折成两行 */
+        .wiki-kind-bar {
+          margin-top: 8px;
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          overflow-x: auto;
+          padding-bottom: 2px;
+          scrollbar-width: none;
+        }
+        .wiki-kind-bar::-webkit-scrollbar {
+          display: none;
+        }
+        .wiki-kind-bar .kind-chip {
+          flex: 0 0 auto;
+          padding: 4px 11px;
+          font-size: 0.82rem;
+        }
+        .wiki-main {
+          gap: 14px;
+          padding: 14px 10px 36px;
+        }
+        /* 欢迎卡只剩统计行；标题与视图切换在手机端属于重复控件，直接隐藏 */
+        .wiki-intro-card {
+          padding: 10px 12px;
+          margin-bottom: 14px;
+        }
+        .wiki-intro-card h2 {
+          display: none;
+        }
+        .wiki-intro-card .stat-row {
+          gap: 8px;
+          margin-top: 0;
+          font-size: 0.8rem;
+        }
+        .view-toggle {
+          display: none;
+        }
+        .entry-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .entry-card {
+          padding: 9px 10px;
+        }
+        .wiki-category {
+          margin-bottom: 18px;
+        }
+        .wiki-category h2 {
+          font-size: 1.12rem;
+          margin-bottom: 8px;
+        }
+        .subgroup-title {
+          margin: 14px 0 8px;
+        }
+        .wiki-search-header .qline {
+          font-size: 0.88rem;
+        }
       }
     </style>
   </head>
@@ -788,12 +884,8 @@
         <section class="wiki-intro-card" id="introCard">
           <button class="view-toggle" id="viewToggle" type="button" title="切换为紧凑列表视图">▤ 紧凑列表</button>
           <h2>星球阁非官方文档汇总站！</h2>
-          <p>
-            这里是星球阁 Wiki 与文章区的统一入口。想只看文章或外站导航，点上方「文章」「外站」即可，不必先翻 Wiki。
-          </p>
-            <p>你可以直接在页面顶部的搜索框按名称、别名、作者或正文关键词检索，结果会同时列出条目、原文与外链；也可以向下逐个分类浏览。</p>
           <div class="stat-row" id="statRow">
-            <!-- 动态：条目总数 / 分类数 / 最近更新说明 -->
+            <!-- 动态：条目总数 / 分类数 / 署名作者等 -->
           </div>
         </section>
 
@@ -971,30 +1063,45 @@
           }
           const declared =
             (index.counts && index.counts.total) || (index.entries || []).length;
-          $("#sideTotalCount").textContent = declared;
+          const srapDeclared = (index.counts && index.counts.srap) || 0;
+          $("#sideTotalCount").textContent = Math.max(
+            0,
+            declared - srapDeclared,
+          );
         }
 
         function renderStats(index) {
-          const catCount = Object.keys(index.categories || {}).length;
-          const loaded = (index.entries || []).length;
-          const total = (index.counts && index.counts.total) || loaded;
-          const authorCount = new Set(
-            (index.entries || [])
-              .map((e) => (e.author || "").trim())
-              .filter(Boolean),
-          ).size;
-          const withAliases = (index.entries || []).filter(
-            (e) => e.aliases && e.aliases.length,
-          ).length;
           const c = (index && index.counts) || {};
+          // 分类数不含折叠在"更多"里的 SRAP 目录
+          const catCount = Object.keys(index.categories || {}).filter(
+            (id) => id !== "srap",
+          ).length;
+          const total = (index.counts && index.counts.total) || 0;
+          const srapTotal = c.srap || 0;
+          // 主统计只算 Wiki / 文章 / 外站，SRAP 单独一条，避免"289"突然变成"323"
+          const contentTotal = Math.max(0, total - srapTotal);
+          const contentLoaded = (index.entries || []).filter(
+            (e) => e.kind !== "srap",
+          ).length;
+          // 仅统计带 author 字段的条目（Wiki 条目由 AI 整理，不单独署名）
+          const authorKeys = new Set();
+          (index.entries || []).forEach((e) => {
+            const a = (e.author || "").trim();
+            if (a) authorKeys.add(normalize(a));
+          });
+          const authorCount = authorKeys.size;
+          // 全部加载完成后只显示总数，加载过程中才显示进度
+          const loadedHtml =
+            contentLoaded >= contentTotal
+              ? `📚 <b>${contentTotal}</b> 个条目`
+              : `📚 <b>${contentLoaded}</b> / ${contentTotal} 个条目已加载`;
           $("#statRow").innerHTML = `
-            <span>📚 <b>${loaded}</b> / ${total} 个条目已加载</span>
+            <span>${loadedHtml}</span>
             <span>🗂 <b>${catCount}</b> 个分类</span>
-            <span>🏷 <b>${withAliases}</b> 个条目含别名</span>
             ${c.article ? `<span>📄 <b>${c.article}</b> 篇原文</span>` : ""}
             ${c.link ? `<span>🌐 <b>${c.link}</b> 条外站</span>` : ""}
             ${c.srap ? `<span>📦 <b>${c.srap}</b> 个 SRAP 文件</span>` : ""}
-            ${authorCount ? `<span>✍️ <b>${authorCount}</b> 位作者</span>` : ""}
+            ${authorCount ? `<span title="仅统计带 author 字段的条目；Wiki 条目由 AI 整理，不单独署名">✍️ <b>${authorCount}</b> 位署名作者</span>` : ""}
           `;
         }
 
@@ -1027,11 +1134,19 @@
             tips.push(p);
           });
           const box = $("#heroTips");
+          // 索引尚未加载出条目时先隐藏整行，避免只留一个空的"热门："
+          if (!tips.length) {
+            box.style.display = "none";
+            return;
+          }
+          box.style.display = "";
           // 保留"热门："span（第一个子元素）
           const label = box.querySelector("span");
           box.innerHTML = "";
           if (label) box.appendChild(label);
-          tips.slice(0, 8).forEach((t) => {
+          // 手机端只放 4 个，避免热门行占掉半屏
+          const limit = window.matchMedia("(max-width: 820px)").matches ? 4 : 8;
+          tips.slice(0, limit).forEach((t) => {
             const chip = document.createElement("span");
             chip.className = "chip";
             chip.textContent = t;
@@ -1637,6 +1752,18 @@
           const btn = $("#wikiSearchBtn");
           if (!form || !input || !btn) return; // 防御式：元素缺失不阻塞后续流程
 
+          // 手机端收窄占位文案，避免被输入框截断
+          const narrowMq = window.matchMedia("(max-width: 820px)");
+          const syncPlaceholder = () => {
+            input.placeholder = narrowMq.matches
+              ? "搜索条目、原文、作者…"
+              : "搜索条目、文章正文、作者、别名或关键词…";
+          };
+          syncPlaceholder();
+          if (narrowMq.addEventListener) {
+            narrowMq.addEventListener("change", syncPlaceholder);
+          }
+
           form.addEventListener("submit", (e) => {
             e.preventDefault();
             doSearch(input.value);
@@ -1928,6 +2055,13 @@
             loadedCats[cid] = true;
             patchCategory(cid);
             renderStats(state.index);
+            // 热门行初次渲染时因无条目而隐藏：等分片全部到齐后再一次性生成
+            const hero = $("#heroTips");
+            const total = (state.index.counts && state.index.counts.total) || 0;
+            if (hero && hero.style.display === "none" &&
+                state.index.entries.length >= total) {
+              renderHeroTips(state.index);
+            }
             applySearchView();
           } catch (err) {
             console.warn("[index] 分片加载失败", cid, err);
