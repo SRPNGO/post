@@ -314,10 +314,6 @@
           "display": "桃十四"
         },
         {
-          "slug": "biLinXingB2",
-          "display": "比邻星b-2"
-        },
-        {
           "slug": "Rice",
           "display": "Rice"
         },
@@ -557,7 +553,7 @@
         },
         {
           "slug": "STPN",
-          "display": "弦星阁"
+          "display": "毕星阁"
         },
         {
           "slug": "SRPNTestPaperGenerator",
