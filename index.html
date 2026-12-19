@@ -338,11 +338,19 @@
         color: var(--textColor);
         font-weight: 600;
       }
-      .wiki-intro-card { position: relative; }
+      .wiki-intro-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .wiki-intro-card .stat-row {
+        flex: 1;
+        order: 1;
+        margin-top: 0;
+      }
       .view-toggle {
-        position: absolute;
-        top: 12px;
-        right: 12px;
+        flex: 0 0 auto;
+        order: 2;
         padding: 4px 10px;
         font-size: 0.8rem;
         border: 1px solid var(--wiki-border);
@@ -754,21 +762,20 @@
           gap: 14px;
           padding: 14px 10px 36px;
         }
-        /* 欢迎卡只剩统计行；标题与视图切换在手机端属于重复控件，直接隐藏 */
+        /* 欢迎卡在手机端只剩统计行；视图切换改为卡内右侧小按钮，不再隐藏 */
         .wiki-intro-card {
-          padding: 10px 12px;
-          margin-bottom: 14px;
-        }
-        .wiki-intro-card h2 {
-          display: none;
+          padding: 8px 10px;
+          margin-bottom: 12px;
+          gap: 8px;
         }
         .wiki-intro-card .stat-row {
-          gap: 8px;
+          gap: 6px;
           margin-top: 0;
-          font-size: 0.8rem;
+          font-size: 0.78rem;
         }
         .view-toggle {
-          display: none;
+          padding: 3px 8px;
+          font-size: 0.74rem;
         }
         .entry-grid {
           grid-template-columns: 1fr;
@@ -883,7 +890,6 @@
         <!-- 欢迎介绍 -->
         <section class="wiki-intro-card" id="introCard">
           <button class="view-toggle" id="viewToggle" type="button" title="切换为紧凑列表视图">▤ 紧凑列表</button>
-          <h2>星球阁非官方文档汇总站！</h2>
           <div class="stat-row" id="statRow">
             <!-- 动态：条目总数 / 分类数 / 署名作者等 -->
           </div>
@@ -1063,7 +1069,9 @@
           }
           const declared =
             (index.counts && index.counts.total) || (index.entries || []).length;
-          const srapDeclared = (index.counts && index.counts.srap) || 0;
+          const srapDeclared =
+            ((index.counts && index.counts.srap) || 0) +
+            ((index.counts && index.counts.srap_chapter) || 0);
           $("#sideTotalCount").textContent = Math.max(
             0,
             declared - srapDeclared,
@@ -1077,8 +1085,8 @@
             (id) => id !== "srap",
           ).length;
           const total = (index.counts && index.counts.total) || 0;
-          const srapTotal = c.srap || 0;
-          // 主统计只算 Wiki / 文章 / 外站，SRAP 单独一条，避免"289"突然变成"323"
+          const srapTotal = (c.srap || 0) + (c.srap_chapter || 0);
+          // 主统计只算 Wiki / 文章 / 外站，SRAP 文件与章节单独一条
           const contentTotal = Math.max(0, total - srapTotal);
           const contentLoaded = (index.entries || []).filter(
             (e) => e.kind !== "srap",
@@ -1321,8 +1329,10 @@
         };
 
         function renderSrapSection(entries) {
+          // 章节条目只参与全站搜索；首页目录区仍只列文件，避免 50 多条把折叠区撑长
+          const files = entries.filter((e) => e.kind !== "srap-chapter");
           const byLevel = {};
-          entries.forEach((e) => {
+          files.forEach((e) => {
             const lv = e.level || "档";
             (byLevel[lv] = byLevel[lv] || []).push(e);
           });
@@ -1339,7 +1349,7 @@
               <details class="srap-fold">
                 <summary>
                   <span class="fold-title">SRAP 目录</span>
-                  <span class="count-pill">${entries.length} 个文件</span>
+                  <span class="count-pill">${files.length} 个文件</span>
                   <span class="fold-hint">默认折叠 · 点击展开文件与章节</span>
                 </summary>
                 <p class="fold-desc">《星球阁存档计划》的文件级目录：只公开文件名、层级、日期、字数与已审核章节，不含正文。<a href="/srap/">打开独立目录页 →</a></p>
@@ -1416,7 +1426,9 @@
               ? '<span class="srp-entry-badge">外链</span>'
               : e.kind === "srap"
                 ? '<span class="srp-entry-badge">目录</span>'
-                : "";
+                : e.kind === "srap-chapter"
+                  ? '<span class="srp-entry-badge">章节</span>'
+                  : "";
           const extAttr =
             e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
           return `<li><a href="${escapeHtml(e.url)}"${extAttr}>${title}</a>${kindBadge}${bsBadge}${aliasesHtml}</li>`;
@@ -1453,6 +1465,13 @@
             if (e.sensitive) bits.push("需授权查阅");
             metaBits.push(bits.join(" · "));
           }
+          if (e.kind === "srap-chapter") {
+            const bits = [];
+            if (e.level) bits.push("[" + e.level + "]");
+            if (e.parent) bits.push("所属：" + e.parent);
+            if (e.date) bits.push(e.date);
+            metaBits.push(bits.join(" · "));
+          }
           const metaHtml = metaBits.length
             ? `<div class="entry-meta">${escapeHtml(metaBits.join(" · "))}</div>`
             : "";
@@ -1465,7 +1484,9 @@
               ? '<span class="srp-entry-badge">外链</span>'
               : e.kind === "srap"
                 ? '<span class="srp-entry-badge">目录</span>'
-                : "";
+                : e.kind === "srap-chapter"
+                  ? '<span class="srp-entry-badge">章节</span>'
+                  : "";
           const extAttr =
             e.kind === "link" ? ' target="_blank" rel="noopener"' : "";
           return `
@@ -1894,18 +1915,25 @@
               } catch (_) {}
               updateViewToggle();
               if (state.index) renderCategories(state.index);
+              if (state.currentKw) runAndRenderSearchQuery();
             });
+            // 横竖屏切换时同步按钮文案（露出完整版 / 手机短版）
+            const narrowMq = window.matchMedia("(max-width: 820px)");
+            if (narrowMq.addEventListener) {
+              narrowMq.addEventListener("change", updateViewToggle);
+            }
           }
         }
 
         function updateViewToggle() {
           const toggleBtn = $("#viewToggle");
           if (!toggleBtn) return;
+          const narrow = window.matchMedia("(max-width: 820px)").matches;
           if (state.viewMode === "list") {
-            toggleBtn.textContent = "▦ 卡片视图";
+            toggleBtn.textContent = narrow ? "▦ 卡片" : "▦ 卡片视图";
             toggleBtn.title = "切换为卡片视图";
           } else {
-            toggleBtn.textContent = "▤ 紧凑列表";
+            toggleBtn.textContent = narrow ? "▤ 列表" : "▤ 紧凑列表";
             toggleBtn.title = "切换为紧凑列表视图";
           }
         }
@@ -2124,7 +2152,14 @@
           state.index = data;
           // 快照（file:// 直开）没有 counts 字段，按实际条目补一份，保证类型筛选计数正确
           if (!data.counts || !data.counts.total) {
-            const c = { wiki: 0, article: 0, link: 0, srap: 0, total: 0 };
+            const c = {
+              wiki: 0,
+              article: 0,
+              link: 0,
+              srap: 0,
+              srap_chapter: 0,
+              total: 0,
+            };
             (data.entries || []).forEach((e) => {
               const k =
                 e.kind === "article"
@@ -2133,7 +2168,9 @@
                     ? "link"
                     : e.kind === "srap"
                       ? "srap"
-                      : "wiki";
+                      : e.kind === "srap-chapter"
+                        ? "srap_chapter"
+                        : "wiki";
               c[k]++;
               c.total++;
             });

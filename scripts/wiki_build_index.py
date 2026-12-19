@@ -487,6 +487,30 @@ def scan_srap():
             'title_only': bool(item.get('title_only')),
             'sensitive': bool(item.get('sensitive')),
         })
+        # 公开章节单独成条：搜索可直达章节，链接锚到目录页对应行
+        for ci, ch in enumerate(item.get('chapters') or []):
+            entries.append({
+                'slug': 'srap_%s_c%d' % (fid, ci + 1),
+                'title': title + ' · ' + ch,
+                'display': title + ' · ' + ch,
+                'category': 'srap',
+                'author': '',
+                'summary': '《' + title + '》的公开章节',
+                'text': '',
+                'aliases': [],
+                'search_aliases': [],
+                'mtime': 0,
+                'url': '/srap/#%s-c%d' % (fid, ci + 1),
+                'kind': 'srap-chapter',
+                'level': item.get('level', ''),
+                'date': item.get('date', ''),
+                'srap_type': '章节',
+                'chapters': 0,
+                'chapters_hidden': 0,
+                'title_only': True,
+                'sensitive': False,
+                'parent': title,
+            })
     cat = {'id': 'srap', 'name': 'SRAP 目录', 'order': 300, 'kind': 'srap',
            'collapsed': True}
     return entries, cat
@@ -601,6 +625,7 @@ def build_index():
             'article': sum(1 for e in entries if e.get('kind') == 'article'),
             'link': sum(1 for e in entries if e.get('kind') == 'link'),
             'srap': sum(1 for e in entries if e.get('kind') == 'srap'),
+            'srap_chapter': sum(1 for e in entries if e.get('kind') == 'srap-chapter'),
             'total': len(entries),
         },
         'entries': [],
@@ -614,7 +639,8 @@ def main():
         print(json.dumps(data, ensure_ascii=False, indent=2))
         print(f'\n[INFO] 共 {data["counts"]["total"]} 条'
               f'（wiki {data["counts"]["wiki"]} / 文章 {data["counts"]["article"]}'
-              f' / 外站 {data["counts"]["link"]} / SRAP {data["counts"]["srap"]}），'
+              f' / 外站 {data["counts"]["link"]} / SRAP {data["counts"]["srap"]}'
+              f'（含章节 {data["counts"]["srap_chapter"]}）），'
               f'{len(data["categories"])} 个分类，{len(shards)} 个分片')
         return
 
@@ -666,6 +692,7 @@ def main():
     print(f'[OK] 已生成: {OUT_JSON}')
     print(f'     条目：wiki {data["counts"]["wiki"]} + 文章 {data["counts"]["article"]}'
           f' + 外站 {data["counts"]["link"]} + SRAP {data["counts"]["srap"]}'
+          f'（另含 {data["counts"]["srap_chapter"]} 个公开章节）'
           f' = {data["counts"]["total"]}，分类 {len(data["categories"])} 个')
     print(f'     元数据 {meta_size}B / 分片 {len(shards)} 个共 {shard_sizes}B / 本地快照 {len(snap_js.encode("utf-8"))}B')
 

@@ -224,6 +224,10 @@
         font-size: 0.86rem;
         line-height: 1.9;
       }
+      .sf-sections li.srap-target {
+        background: #fff1a8;
+        border-radius: 3px;
+      }
       .sf-note {
         margin: 6px 0 0;
         color: var(--srap-muted);
@@ -488,8 +492,14 @@
               chapters.length +
               "）</summary><ol>" +
               chapters
-                .map(function (c) {
-                  return "<li>" + highlight(c, kw) + "</li>";
+                .map(function (c, i) {
+                  return (
+                    '<li id="' +
+                    escapeHtml(f.id + "-c" + (i + 1)) +
+                    '">' +
+                    highlight(c, kw) +
+                    "</li>"
+                  );
                 })
                 .join("") +
               "</ol>" +
@@ -552,8 +562,10 @@
           if (!id) return;
           var el = document.getElementById(id);
           if (!el) return;
-          var det = el.querySelector("details");
+          var det = (el.closest && el.closest("details")) || el.querySelector("details");
           if (det) det.open = true;
+          // 章节锚点：给目标行加高亮，避免只滚动却看不出落在哪一条
+          if (el.tagName === "LI") el.classList.add("srap-target");
           setTimeout(function () {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 60);
