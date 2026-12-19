@@ -1031,6 +1031,7 @@
           activeCatFilter: "all", // all | cat_xxx
           // 统一范围：浏览与搜索共用一套「全部 / Wiki / 文章 / 外站 / SRAP」
           activeKind: "all",
+          authorFilter: "", // 点作者 chip 时按作者名限定结果
           viewMode: "card", // card | list（紧凑标题列表，仿 wiki_intro.md）
           // 内部资料：仅在内部视图下加载隐藏内容的全文索引
           backstage: { requested: false, loaded: false, entries: 0, blocks: 0 },
@@ -1175,7 +1176,7 @@
           const authorKeys = new Set();
           (index.entries || []).forEach((e) => {
             const a = (e.author || "").trim();
-            if (a) authorKeys.add(normalize(a));
+            if (a) authorKeys.add(authorKey(a));
           });
           const authorCount = authorKeys.size;
           // 全部加载完成后只显示总数，加载过程中才显示进度
@@ -1312,8 +1313,9 @@
 
         function setActiveKind(kind) {
           state.activeKind = kind || "all";
-          // 换范围后原来的分类筛选可能不属于新范围，直接回到「全部」
+          // 换范围后原来的分类筛选与作者筛选都不再适用
           state.activeCatFilter = "all";
+          state.authorFilter = "";
           if (!state.index) return;
           renderKindBar(state.index);
           renderCategories(state.index);
@@ -1636,7 +1638,8 @@
           const summary = highlight(summaryText, kw);
           // 文章显示作者；外链条目显示站点与分区；SRAP 显示层级与索引条数
           const metaBits = [];
-          if (e.kind === "article" && e.author) metaBits.push("作者：" + e.author);
+          if (e.kind === "article" && e.author)
+            metaBits.push("作者：" + authorDisplayName(e.author));
           if (e.kind === "link") {
             if (e.site) metaBits.push(e.site);
             if (e.section) metaBits.push(e.section);
@@ -1780,10 +1783,20 @@
           return total;
         }
 
-        function doSearch(kwRaw) {
+        function doSearch(kwRaw, authorRaw) {
           const kw = (kwRaw || "").trim();
           state.currentKw = kw;
           state.activeCatFilter = "all";
+          // 点作者 chip 时限定为该作者的条目；普通搜索则清掉作者筛选
+          state.authorFilter = authorRaw ? authorKey(authorRaw) : "";
+          if (authorRaw) {
+            state.activeKind = "article";
+            if (state.index) {
+              renderKindBar(state.index);
+              renderCategories(state.index);
+            }
+            ensureKindLoaded("article");
+          }
           $("#searchKw").textContent = kw;
           ensureKindLoaded(state.activeKind);
           applySearchView();
@@ -1797,6 +1810,7 @@
           const resultBox = $("#searchResultContainer");
 
           if (!kw) {
+            state.authorFilter = "";
             header.classList.remove("active");
             resultBox.style.display = "none";
             catContainer.style.display = "";
@@ -1869,7 +1883,25 @@
           }
         }
 
-        // 作者候选：关键词命中作者名时给一排可点选的人名，点一下直接按作者检索
+        // 作者名归一：忽略大小写与组织后缀（如「两只可爱的小昴宿·PSPN」）
+        function authorBaseRaw(name) {
+          return String(name || "").split("·")[0].trim();
+        }
+
+        function authorKey(name) {
+          return normalize(authorBaseRaw(name));
+        }
+
+        // 展示名：首字母大写，保留组织后缀，并把「·」两侧统一成空格
+        function authorDisplayName(name) {
+          const s = String(name || "")
+            .trim()
+            .replace(/\s*·\s*/g, " · ")
+            .replace(/\s+/g, " ");
+          return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+        }
+
+        // 作者候选：同一作者的不同写法（大小写、带不带组织后缀）合并成一个条目
         function renderAuthorSuggest(kw) {
           const box = $("#authorSuggest");
           if (!box) return;
@@ -1880,16 +1912,37 @@
             box.innerHTML = "";
             return;
           }
-          const tally = {};
+          // 先按作者归组，计数用整组条目数（点进去能搜到的数量）
+          const groups = {};
           (index.entries || []).forEach((e) => {
             const a = (e.author || "").trim();
             if (!a) return;
-            if (!normalize(a).includes(kwNorm)) return;
-            tally[a] = (tally[a] || 0) + 1;
+            const key = authorKey(a);
+            if (!groups[key]) groups[key] = { names: [], count: 0 };
+            groups[key].names.push(a);
+            groups[key].count++;
           });
-          const items = Object.keys(tally)
-            .map((a) => [a, tally[a]])
-            .sort((x, y) => y[1] - x[1] || String(x[0]).localeCompare(String(y[0]), "zh"))
+          const items = Object.keys(groups)
+            .filter((key) =>
+              groups[key].names.some((n) => normalize(n).includes(kwNorm)),
+            )
+            .map((key) => {
+              const g = groups[key];
+              // 优先保留带组织后缀的写法；没有后缀时优先首字母大写的写法
+              const suffixed = g.names
+                .filter((n) => n.includes("·"))
+                .sort((a, b) => b.length - a.length);
+              const picked =
+                suffixed[0] ||
+                g.names.find((n) => /[A-Z]/.test(n.charAt(0))) ||
+                g.names[0];
+              return [authorDisplayName(picked), g.count, authorBaseRaw(picked)];
+            })
+            .sort(
+              (x, y) =>
+                y[1] - x[1] ||
+                String(x[0]).localeCompare(String(y[0]), "zh"),
+            )
             .slice(0, 8);
           if (!items.length) {
             box.style.display = "none";
@@ -1901,8 +1954,8 @@
             "<span>相关作者：</span>" +
             items
               .map(
-                ([a, n]) =>
-                  `<span class="as-chip" data-author="${escapeHtml(a)}">${escapeHtml(a)}<span class="n">${n}</span></span>`,
+                ([a, n, q]) =>
+                  `<span class="as-chip" data-author="${escapeHtml(q)}">${escapeHtml(a)}<span class="n">${n}</span></span>`,
               )
               .join("");
           if (!box._wiki_bound) {
@@ -1914,7 +1967,7 @@
               const a = el.getAttribute("data-author") || "";
               const input = $("#wikiSearchInput");
               if (input) input.value = a;
-              doSearch(a);
+              doSearch(a, a);
             });
           }
         }
@@ -1926,6 +1979,11 @@
           const kwNorm = normalize(kw);
           let list = (index.entries || [])
             .filter(inActiveKind)
+            .filter(
+              (e) =>
+                !state.authorFilter ||
+                authorKey(e.author || "") === state.authorFilter,
+            )
             .map((e) => ({ e, s: score(e, kwNorm) }))
             .filter((x) => x.s > 0);
 
