@@ -85,6 +85,24 @@ EXTERNAL_SITES = [
             ]),
         ],
     },
+    {
+        'name': '成员与友站',
+        'home': 'https://srpn.top/',
+        'sections': [
+            ('友情链接', [
+                ('Earth-2的网站', 'Earth-2 的个人网站。', 'https://e2.rth1.xyz'),
+                ('Maugfy的网站', 'Maugfy 的个人网站。', 'https://maugfy.srpn.top'),
+                ('斗宿五的网站', '斗宿五的个人网站。', 'https://tau-sgr.mysxl.cn/'),
+                ('新智彗星的网站', '新智彗星的个人网站。', 'https://huixing.rth1.xyz/'),
+                ('DeltaForceE014的网站', 'DeltaForceE014 的个人网站。', 'https://srpne014.github.io/'),
+                ('老坛衫菜的网站', '老坛衫菜的个人网站。', 'https://ar24.rth1.xyz'),
+                ('小红石里的网站', '小红石里的个人网站。', 'https://lrs.rth1.xyz'),
+                ('Mangod_Zhang的网站', 'Mangod_Zhang 的个人网站。', 'https://mgd-personal.rth1.xyz/'),
+                ('星联阁官网', '星联阁（SKDC）官方网站。', 'https://skdc.rth1.xyz/'),
+                ('开阳（北斗六）的网站', '星天雪星社负责人开阳的个人网站。', 'https://mizar666.github.io/skfd-communicate.io/index.html'),
+            ]),
+        ],
+    },
 ]
 # docs/ 下不作为文章收录的文件（首页、模板等）
 DOC_EXCLUDE = {'index', 'wiki_intro', 'README'} 
