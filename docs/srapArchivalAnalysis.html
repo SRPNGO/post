@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRAP 档案学分析 · 星球阁存档计划</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f1ea;color:#1d1f1c;font:15px/1.78 "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1460px;margin:0 auto}
+.rail{position:sticky;top:0;height:100vh;padding:32px 20px;border-right:1px solid #ded6c6;display:flex;flex-direction:column;gap:16px}
+.brand{border:1px solid #a33a2b;color:#a33a2b;padding:9px 11px;font-family:"IBM Plex Mono",Consolas,monospace;font-size:10px;letter-spacing:.18em;line-height:1.5;width:116px}
+.brand b{display:block;font-size:17px;letter-spacing:.06em}
+.rail-title{font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;line-height:1.5}
+.rail nav{display:flex;flex-direction:column;gap:1px;margin-top:4px}
+.rail nav a{display:grid;grid-template-columns:26px 1fr;gap:6px;padding:5px 4px;color:#6d685e;text-decoration:none;font-size:12px;border-left:2px solid transparent;transition:.15s}
+.rail nav a b{font-family:Consolas,monospace;color:#a33a2b;font-weight:400;font-size:10.5px;padding-top:2px}
+.rail nav a:hover,.rail nav a.on{color:#1d1f1c;border-left-color:#a33a2b;background:#eee9df}
+.rail-foot{margin-top:auto;font-size:11px;color:#8a8478;line-height:1.8;border-top:1px solid #ded6c6;padding-top:14px}
+main{padding:0 54px 90px;min-width:0}
+.hero{padding:66px 0 40px;border-bottom:1px solid #ded6c6}
+.eyebrow{font-family:Consolas,monospace;font-size:10.5px;letter-spacing:.22em;color:#a33a2b;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:55px;line-height:1.16;margin:16px 0 18px;font-weight:600;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#a33a2b}
+.lede{font-size:16.5px;line-height:1.9;max-width:790px;color:#3b3a34}
+.lede strong{color:#1d1f1c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px}
+.chip{border:1px solid #d8d0c0;background:#faf8f3;padding:5px 11px;font-size:12px;color:#5d584e}
+.chip b{font-family:Consolas,monospace;color:#a33a2b;margin-right:4px}
+.hero-note{font-size:12px;color:#8a8478;max-width:820px;line-height:1.8}
+section{padding-top:18px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin:52px 0 4px;padding-top:18px;border-top:1px solid #1d1f1c}
+.sec-no{font-family:Consolas,monospace;font-size:12px;letter-spacing:.2em;color:#a33a2b}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;margin:0;font-weight:600}
+.sec-sub{color:#6d685e;font-size:14.5px;max-width:840px;margin:6px 0 22px}
+h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:34px 0 10px;padding-left:10px;border-left:3px solid #a33a2b;font-weight:600}
+h4{font-size:14px;margin:0 0 8px;letter-spacing:.03em}
+p{margin:0 0 13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#faf8f3;border:1px solid #ded6c6;padding:18px 18px 14px}
+.card .lab{font-family:Consolas,monospace;font-size:10px;letter-spacing:.16em;color:#a33a2b;display:block;margin-bottom:6px}
+.card h4{font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;margin-bottom:6px}
+.card p{font-size:13px;color:#555147;margin:0}
+.verdict{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.vcard{border-top:3px solid #1d1f1c;background:#faf8f3;padding:14px 14px 12px}
+.vcard .k{font-family:Consolas,monospace;font-size:10px;letter-spacing:.14em;color:#8a8478;display:block}
+.vcard .v{font-family:"Noto Serif SC","Songti SC",serif;font-size:25px;line-height:1.25;margin:6px 0 4px}
+.vcard .s{font-size:12px;color:#6d685e;line-height:1.7}
+.vcard.red{border-top-color:#a33a2b}.vcard.green{border-top-color:#2f5d50}.vcard.gold{border-top-color:#b08a4a}
+.rating{display:inline-block;font-family:Consolas,monospace;font-size:12px;padding:1px 7px;border:1px solid;letter-spacing:.05em;white-space:nowrap}
+.r-a{color:#2f5d50;border-color:#2f5d50;background:rgba(47,93,80,.07)}
+.r-b{color:#8a6a2f;border-color:#b08a4a;background:rgba(176,138,74,.1)}
+.r-c{color:#a33a2b;border-color:#a33a2b;background:rgba(163,58,43,.07)}
+.r-d{color:#7c1f14;border-color:#7c1f14;background:rgba(124,31,20,.12)}
+.callout{border-left:3px solid #b08a4a;background:#faf8f3;padding:14px 18px;margin:18px 0;font-size:13.5px;color:#3b3a34}
+.callout.red{border-left-color:#a33a2b}.callout.green{border-left-color:#2f5d50}
+.callout b{color:#1d1f1c}
+.quote-card{background:#22241f;color:#f4f1ea;padding:24px 26px;margin:18px 0}
+.quote-card p{font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;line-height:1.8;margin:0 0 10px}
+.quote-card span{font-family:Consolas,monospace;font-size:10px;letter-spacing:.18em;color:#b08a4a}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.06em;color:#6d685e;border-bottom:1.5px solid #1d1f1c;padding:9px 8px;white-space:nowrap}
+td{border-bottom:1px solid #e4ddcf;padding:9px 8px;vertical-align:top}
+tbody tr:hover{background:#efe9de}
+.num{text-align:right;font-family:Consolas,monospace;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;margin:14px 0;background:#faf8f3;border:1px solid #ded6c6}
+.tbl-wrap table{padding:0}
+.tbl-wrap thead th{background:#efe9de;border-bottom:1px solid #ded6c6}
+.tbl-wrap td:first-child,.tbl-wrap th:first-child{padding-left:12px}
+.tc{font-family:Consolas,monospace;font-size:11px;border:1px solid;padding:1px 6px;white-space:nowrap}
+.t0{color:#a33a2b;border-color:#a33a2b}.t1{color:#2f5d50;border-color:#2f5d50}.t2{color:#8a6a2f;border-color:#b08a4a}.t3{color:#4f6b5f;border-color:#6f8a7d}.t4{color:#6d685e;border-color:#9a9385}
+.tx{color:#8a8478;border-color:#c9c1b2}
+.timeline{margin:20px 0 8px;padding-left:26px;border-left:1px solid #cfc6b4}
+.tl{position:relative;margin-bottom:18px}
+.tl:before{content:"";position:absolute;left:-31px;top:7px;width:9px;height:9px;border-radius:50%;background:#f4f1ea;border:2px solid #a33a2b}
+.tl .d{font-family:Consolas,monospace;font-size:11px;color:#a33a2b;letter-spacing:.05em}
+.tl .t{font-size:13.5px;font-weight:600;margin:1px 0 2px}
+.tl .n{font-size:12.5px;color:#6d685e}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:#faf8f3;border:1px solid #ded6c6;padding:14px}
+.kpi b{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:25px;line-height:1.2;color:#a33a2b}
+.kpi span{font-size:11.5px;color:#6d685e;display:block;margin-top:4px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 160px;gap:10px;align-items:center;margin:7px 0}
+.bar-label{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:10px;background:#e8e1d3;position:relative}
+.bar-fill{height:100%}
+.bar-value{font-family:Consolas,monospace;font-size:11.5px;text-align:right;color:#3b3a34;white-space:nowrap}
+.stack{display:flex;height:12px}
+.seg{height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#6d685e;margin:8px 0}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:5px}
+ul.tight{margin:6px 0 14px;padding-left:20px}
+ul.tight li{margin-bottom:6px;font-size:13.5px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid #e4ddcf;font-size:13.5px}
+ol.steps li:before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:11px;font-family:Consolas,monospace;font-size:11px;color:#a33a2b}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px;align-items:center}
+.filters button{font:12px/1 "Noto Sans SC",sans-serif;padding:6px 11px;border:1px solid #cfc6b4;background:#faf8f3;color:#5d584e;cursor:pointer}
+.filters button.on{background:#1d1f1c;color:#f4f1ea;border-color:#1d1f1c}
+.filters input{flex:1;min-width:160px;padding:6px 10px;border:1px solid #cfc6b4;background:#faf8f3;font-size:12px;color:#1d1f1c}
+.foot{margin-top:64px;padding-top:16px;border-top:1px solid #ded6c6;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#8a8478}
+.pull{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;line-height:1.75;border-left:4px solid #a33a2b;padding:6px 0 6px 20px;margin:26px 0;color:#22241f}
+.muted{color:#8a8478}
+.small{font-size:11.5px}
+.dim{color:#6d685e;font-size:12.5px}
+@media(max-width:1000px){.shell{display:block}.rail{display:none}main{padding:0 22px 60px}h1{font-size:38px}.grid2,.grid3,.verdict,.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:110px 1fr 145px}}
+@media(max-width:640px){.grid2,.grid3,.verdict,.kpis{grid-template-columns:1fr}h1{font-size:32px}main{padding:0 16px 50px}}
+@media print{.rail{display:none}.shell{display:block}main{padding:0}.tbl-wrap{overflow:visible}}
+</style>
+<meta name="description" content="以档案学视角分析《星球阁存档计划》的全宗边界、保管史、生命周期与编纂性质。">
+</head>
+<body>
+<div class="shell"><aside class="rail">
+  <div class="brand"><b>SRAP</b>ARCHIVAL<br>ASSESSMENT</div>
+  <div class="rail-title">星球阁存档计划<br>档案学分析</div>
+  <nav>
+    <a href="#summary"><b>00</b>结论</a>
+    <a href="#fonds"><b>01</b>全宗与边界</a>
+    <a href="#custody"><b>02</b>保管史与生命周期</a>
+    <a href="#description"><b>03</b>整理与著录</a>
+    <a href="#appraisal"><b>04</b>鉴定与选材</a>
+    <a href="#authenticity"><b>05</b>真实性与完整性</a>
+    <a href="#value"><b>06</b>证据与情报价值</a>
+    <a href="#silence"><b>07</b>档案沉默</a>
+    <a href="#ethics"><b>08</b>伦理、访问与可持续</a>
+    <a href="#actions"><b>09</b>整改清单</a>
+    <a href="#appendix"><b>10</b>附录：来源计量</a>
+  </nav>
+  <div class="rail-foot">
+    对象：SRAP 星球阁存档计划<br>
+    实体：34 个带前缀对象 / 2.82 MB<br>
+    计量：1,153,598 字符（29 份文字）<br>
+    生成：2026-11-08<br>
+    方法：档案学框架 + 来源计量
+  </div>
+</aside><main>
+<header class="hero">
+  <div class="eyebrow">Archival Assessment · 档案学评估</div>
+  <h1>一份被<em>持续编纂</em>的<br>社群档案</h1>
+  <p class="lede">SRAP 通常被当作“星球圈的资料库”使用。本报告换一种提问方式：它作为一份档案，<strong>来源是否可追、边界是否清楚、原始顺序是否保存、真实性是否可验证、沉默发生在哪里</strong>。字数与占比仍然计算，但它们只作为证据，不再充当结论。</p>
+  <div class="chips">
+    <span class="chip"><b>34</b>个带前缀对象</span>
+    <span class="chip"><b>2.82 MB</b>纯文本</span>
+    <span class="chip"><b>1,153,598</b>字符（29 份文字）</span>
+    <span class="chip"><b>2024-04 → 2026-11</b>持续编纂</span>
+    <span class="chip"><b>1</b>名核心编纂者</span>
+  </div>
+  <p class="hero-note">统计对象为文件名以 [主] [核] [专] [常] [档] 开头的文字资料；[码] 工程记录、AI 摘要与 CSV 结构化数据不作内容证据，但在本报告中作为“档案如何被生产”的证据使用。所有话语比例以可归属字符数为分母。</p>
+</header><section id="summary">
+  <div class="sec-head"><div class="sec-no">00</div><h2>结论：这是一份什么档案</h2></div>
+  <p class="sec-sub">从档案学看，SRAP 不是单一性质的对象，而是三种身份叠加：个人全宗、社群档案、研究数据集。三者各自成立，却互相牵制。</p>
+
+  <div class="grid3">
+    <div class="card"><span class="lab">IDENTITY 01</span><h4>个人全宗</h4><p>收集、命名、注释、分层、授权均由 Nsakrty 完成。6 名持有者（含编纂者）以“26.04 / 26.10 / Newest”区分版本，接近手稿传统，而非机构档案的访问控制。</p></div>
+    <div class="card"><span class="lab">IDENTITY 02</span><h4>社群档案</h4><p>内容主体是星球阁成员的集体活动与记忆；但社群本身不参与鉴定、著录与授权，属于“关于社群、由个人保管”的档案。</p></div>
+    <div class="card"><span class="lab">IDENTITY 03</span><h4>研究数据集</h4><p>为 AI 分析而生。P1–P5 分级导出相当于面向模型的“发行版”，使同一份材料同时是 source（史料）与 corpus（语料）。</p></div>
+  </div>
+
+  <div class="verdict">
+    <div class="vcard green"><span class="k">STRENGTH</span><div class="v">可用性 <span class="rating r-a">A-</span></div><div class="s">纯文本、UTF-8、层级命名、可按前缀批量导出；1,153,598 字可直接检索或输入模型。</div></div>
+    <div class="vcard red"><span class="k">WEAKNESS</span><div class="v">可验证性 <span class="rating r-d">D+</span></div><div class="s">无哈希、无签名、无原始导出留存；内容级无版本控制；9 个文件在同一小时内被重写。</div></div>
+    <div class="vcard gold"><span class="k">STRUCTURE</span><div class="v">单一编纂</div><div class="s">23/24 个核心文件经手；[专] 中 Nsakrty 占 35.2%，[常] 仅 7.3%；4/4 个二元对话含他。</div></div>
+    <div class="vcard"><span class="k">VERDICT</span><div class="v">总评 <span class="rating r-b">B-</span></div><div class="s">作为研究语料优秀，作为证据档案仍需补链条。价值与风险来自同一事实：它一直在被重新编辑。</div></div>
+  </div>
+
+  <div class="pull">档案学的问题不是“谁说得最多”，而是<b>后来的人能不能不依赖编纂者的记忆，独立复核这份记录</b>。</div>
+
+  <div class="callout red"><b>本报告的核心判断：</b>SRAP 的单视角问题，表层是 Nsakrty 的话语份额（21.7%），深层是<b>“来源只在全宗级成立、条目级 provenance 缺失”</b>，以及<b>“分类重构覆盖了原始顺序，却没有版本记录”</b>。前者影响解释，后者影响证据资格。</div>
+</section><section id="fonds">
+  <div class="sec-head"><div class="sec-no">01</div><h2>全宗与边界</h2></div>
+  <p class="sec-sub">SRAP 没有 accession number，也没有移交清单。它不是一个机构向档案馆移交形成的全宗，而是一个人围绕一个社群持续采集、改写、再分类形成的集合。</p>
+
+  <p>按档案学的定义，这更接近<b>“私人保管的社群全宗”</b>（privately held community fonds）：全宗的主体（creator）是 Nsakrty，全宗的主题（subject）是星球阁及其外部圈层，全宗的边界（boundary）由编纂者判断“什么有价值”来决定，而不是由职能分工或文件计划决定。</p>
+
+  <h3>1.1 物理边界：34 个对象，三类证据</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>类别</th><th class="num">数量</th><th class="num">字符</th><th>在报告中的角色</th></tr></thead>
+    <tbody>
+      <tr><td>文字资料（[主][核][专][常][档]）</td><td class="num">29</td><td class="num">1,153,598</td><td>内容计量与档案分析的主体</td></tr>
+      <tr><td>结构化数据（粉丝统计 CSV）</td><td class="num">1</td><td class="num">12,558</td><td>仅列清单；不作话语归属</td></tr>
+      <tr><td>AI 摘要（群聊总结版）</td><td class="num">1</td><td class="num">12,277</td><td>不作为原文；作为“AI 参与生产”的证据</td></tr>
+      <tr><td>工程记录（[码] 三件）</td><td class="num">3</td><td class="num">—</td><td>作为保管史与技术元数据证据</td></tr>
+      <tr><td><b>合计</b></td><td class="num"><b>34</b></td><td class="num">—</td><td>磁盘占用约 2.82 MB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="dim">“34 个对象”与“29 份文字资料”不是同一口径：前者是档案实体，后者是内容计量对象。混淆两者，会高估或低估档案的规模。</p>
+
+  <h3>1.2 逻辑边界：MCSDA 五层</h3>
+  <p>档案用 <b>[主] [核] [专] [常] [档]</b> 五层组织，[码] 作为 [档] 的子集。这一分类不是按来源或原始顺序，而是按“对叙事的距离”排列：越靠前，越接近官方定义；越靠后，越接近外部对照与工程痕迹。</p>
+  <div class="grid3">
+    <div class="card"><span class="lab">MAIN</span><h4>[主] 入口</h4><p>官方叙事与权威定义：成立时间、规模、职务、制度。全宗的事实底座。</p></div>
+    <div class="card"><span class="lab">CORE</span><h4>[核] 事实层</h4><p>把制度落到事件、人物、视频与数据上。混合了文字、CSV 与 AI 摘要。</p></div>
+    <div class="card"><span class="lab">SPECIAL</span><h4>[专] 解释层</h4><p>唯一提供“解释”而非只是材料的层：叙事交锋、口述史、粉丝焦虑、学术氛围。</p></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><span class="lab">DAILY</span><h4>[常] 原始层</h4><p>日常聊天原始记录。最接近未经选择的多人自然分布，也是唯一能对照“专题是否失真”的基线。</p></div>
+    <div class="card"><span class="lab">ARCHIVE</span><h4>[档] 外部层</h4><p>阁外材料与工程痕迹。物理上在档案内部，叙事上被隔离在核心之外。</p></div>
+  </div>
+
+  <h3>1.3 来源原则：全宗级成立，条目级空白</h3>
+  <p>来源原则（provenance）要求档案尊重其形成者与形成过程。SRAP 在<b>全宗级</b>做得清楚：文件名与目录已经标明层级、主题与体裁。但在<b>条目级</b>，一条消息的原始群、导出工具、导出时间、是否经过删减，通常不随条目保存。</p>
+  <p>计量能告诉我们“这句话是谁说的”（可归属率 89.3%），却不能告诉我们“这句话是在哪个平台、哪次导出、经过几次转手后到达这里的”。<b>发言人（speaker）不等于来源（provenance）</b>：前者回答“谁在说话”，后者回答“记录从哪里来”。</p>
+  <div class="callout"><b>一个具体缺口：</b>《Acubens-A 的粉丝焦虑》文件的可归属率只有 31.3%，其中大量内容是无署名的长段转发。我们既不知道转发者是谁，也不知道原始出处；这部分内容在计量上被归入“不可归属”，在档案学上则是“来源中断”。</div>
+
+  <h3>1.4 与机构档案的差异</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>维度</th><th>机构档案</th><th>SRAP</th></tr></thead>
+    <tbody>
+      <tr><td>形成方式</td><td>业务活动自然形成，按文件计划归档</td><td>个人持续采集、筛选、改写</td></tr>
+      <tr><td>边界</td><td>由职能与文件计划界定</td><td>由“什么有价值”的判断界定</td></tr>
+      <tr><td>原始顺序</td><td>必须保留（respect des fonds / original order）</td><td>2026-07-28 按主题重构，原始顺序被覆盖</td></tr>
+      <tr><td>鉴定</td><td>委员会、鉴定表、销毁登记</td><td>个人判断，只有叙史，没有鉴定日志</td></tr>
+      <tr><td>著录</td><td>ISAD(G) 等多级著录标准</td><td>自定义前缀 + 文件名</td></tr>
+      <tr><td>保管</td><td>机构库房、多重备份、交接记录</td><td>单一持有者 + 6 份授权副本</td></tr>
+      <tr><td>处置</td><td>移交、销毁、移出均有记录</td><td>只有重分类与移出，无独立登记</td></tr>
+    </tbody>
+  </table></div>
+</section><section id="custody">
+  <div class="sec-head"><div class="sec-no">02</div><h2>保管史与生命周期</h2></div>
+  <p class="sec-sub">SRAP 的历史不是“创建—保管—利用—处置”的线性生命周期，而是“采集—重构—再利用”的循环。每一次模型升级都触发一次档案扩张，每一次扩张又触发一次分类重构。</p>
+
+  <h3>2.1 编纂史：从 AI 测试副产品到 SRAP</h3>
+  <div class="timeline">
+    <div class="tl"><div class="d">2024-04-03</div><div class="t">第一份文件：官网文本汇编</div><div class="n">把官网所有文字整理为《星球阁相关文字资料》，当时规模约 3.2 万字。</div></div>
+    <div class="tl"><div class="d">2025-07-08</div><div class="t">项目起点：长上下文测试</div><div class="n">官网文本 + 首份日常聊天 + 粉丝 CSV 同时输入豆包，“资料间配合”的效果促成立项。</div></div>
+    <div class="tl"><div class="d">2025-07-09</div><div class="t">“星球阁相关资料”文件夹建立</div><div class="n">档案从单文件变为集合，采集开始常态化。</div></div>
+    <div class="tl"><div class="d">2025-11-08</div><div class="t">《相关事件聊天记录合集》建立</div><div class="n">事件与人物画像的语料基础；AI 开始进入决策辅助。</div></div>
+    <div class="tl"><div class="d">2026-01-10</div><div class="t">《群聊聊天记录（总结版）》建立</div><div class="n">首次引入 AI 摘要作为独立文件，也首次让“摘要”与“原文”共处一个档案。</div></div>
+    <div class="tl"><div class="d">2026-02-14</div><div class="t">DeepSeek V4 预览版（1M 上下文）</div><div class="n">分析任务全面迁移；档案的规模上限被模型上下文重新定义。</div></div>
+    <div class="tl"><div class="d">2026-07-11</div><div class="t">更名“星球阁存档计划”（SRAP）</div><div class="n">从“资料文件夹”正式变为“计划”，获得项目身份。</div></div>
+    <div class="tl"><div class="d">2026-07-28</div><div class="t">引入 [主][核][专][常] 分类</div><div class="n">结构性重构：按叙事距离重排全部材料，原始顺序自此不可见。</div></div>
+    <div class="tl"><div class="d">2026-08-14</div><div class="t">新增 [档]，10-31 新增 [码]</div><div class="n">外部材料与工程痕迹被纳入，但被放在边缘层。</div></div>
+    <div class="tl"><div class="d">2026-10-24</div><div class="t">移出《星球阁历史β》</div><div class="n">理由：资料重复干扰上下文；移出后不在档案内，也无独立移出清单。</div></div>
+    <div class="tl"><div class="d">2026-10-31</div><div class="t">P 式分级完成</div><div class="n">P1–P5 面向不同分析场景，档案开始拥有“发行版”。</div></div>
+    <div class="tl"><div class="d">2026-11-07</div><div class="t">下划线约定</div><div class="n">文件名前加 _ 表示不参与直接导出；档案出现“暂存区”。</div></div>
+  </div>
+  <p class="dim">以上节点来自 [主] 文件内的自述史。它是本报告能重建保管史的唯一连续叙事，本身也是被编纂过的史料。</p>
+
+  <h3>2.2 保管链：六个持有者，没有移交记录</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>持有者</th><th>版本标识</th><th>取得方式</th><th>档案学含义</th></tr></thead>
+    <tbody>
+      <tr><td>Nsakrty</td><td>Newest</td><td>编纂者本人</td><td>唯一持续保管人</td></tr>
+      <tr><td>水益</td><td>26.10</td><td>2025-11-09 起共享</td><td>授权副本，非移交</td></tr>
+      <tr><td>Earth-2</td><td>26.10</td><td>2026-02-24 起共享</td><td>授权副本</td></tr>
+      <tr><td>Acubens-A</td><td>26.04</td><td>2026-04-19 起共享</td><td>授权副本，版本较旧</td></tr>
+      <tr><td>极光</td><td>26.10</td><td>2026-07-21/25 分阶段授权</td><td>授权副本</td></tr>
+      <tr><td>银杏</td><td>26.10</td><td>2026-08-08 起共享</td><td>授权副本</td></tr>
+    </tbody>
+  </table></div>
+  <p>这套安排在档案学上更接近<b>“手抄本传统”</b>：以日期标记版本，以信任关系控制流通，而不是以唯一版本号、变更说明与访问日志控制。它有效，但不可审计。</p>
+
+  <h3>2.3 时间戳能证明什么：批量整理，而非内容年代</h3>
+  <p>34 个对象的最后写入时间跨 2026-04-25 至 2026-11-08。其中 <b>10 个集中在 2026-10-17 21:25–22:25</b>，<b>4 个同在 2026-08-24 22:26</b>。若把这些时间当作内容形成时间，会得出错误结论——它们记录的是批量整理动作，而不是事件发生时间。</p>
+  <p>与此形成对照的是：档案所引用的两个网站有完整版本史——官网 <b>267 次提交</b>（2023-06-24 → 2026-09-05），文档站 <b>140 次提交</b>（2025-07-17 → 2026-08-27）。<b>对外的代码有版本控制，对内的档案没有。</b></p>
+  <div class="callout red"><b>后果：</b>现在无法回答“某条记录何时首次进入档案”，只能回答“当前版本何时被写入”。这使档案无法支持需要“首次出现时间”的研究问题（例如某叙事何时被引入、某成员何时被写入）。</div>
+
+  <h3>2.4 生命周期失效，文件连续体更适用</h3>
+  <p>生命周期模型假设档案是稳定的、阶段可分的。SRAP 不是：采集、组织、利用、再组织同时发生，而且由同一人完成。用<b>文件连续体</b>（records continuum）看更准确——档案在每一次被调用、被摘要、被导出时都会改变形态。</p>
+  <p>因此，本报告把 SRAP 称为<b>“活的档案”</b>（living archive）。这不是修辞，而是它的运行方式：它没有一个“完成”的版本，只有一个“当前”的版本。</p>
+</section><section id="description">
+  <div class="sec-head"><div class="sec-no">03</div><h2>整理与著录</h2></div>
+  <p class="sec-sub">SRAP 有一套真实运转的整理方案（MCSDA）和一套面向使用的发行方案（P1–P5），但缺少标准意义上的著录元数据。</p>
+
+  <h3>3.1 MCSDA：按“叙事距离”分层</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>层级</th><th class="num">物理对象</th><th class="num">文字字符</th><th class="num">占全文</th><th>功能</th><th>证据级</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tc t0">主</span> 主</td><td class="num">1</td><td class="num">149,153</td><td class="num">12.9%</td><td>官方定义、制度与世界观</td><td><span class="rating r-a">A-</span></td></tr>
+      <tr><td><span class="tc t1">核</span> 核</td><td class="num">5</td><td class="num">253,303</td><td class="num">22.0%</td><td>事件、人物、视频、数据（含 AI 摘要与 CSV）</td><td><span class="rating r-b">B+</span></td></tr>
+      <tr><td><span class="tc t2">专</span> 专</td><td class="num">12</td><td class="num">351,293</td><td class="num">30.5%</td><td>解释、叙事交锋、口述史</td><td><span class="rating r-b">B</span></td></tr>
+      <tr><td><span class="tc t3">常</span> 常</td><td class="num">8</td><td class="num">283,400</td><td class="num">24.6%</td><td>未经选择的日常原始记录</td><td><span class="rating r-a">A-</span></td></tr>
+      <tr><td><span class="tc t4">档</span> 档</td><td class="num">8</td><td class="num">116,449</td><td class="num">10.1%</td><td>外部对照与工程痕迹</td><td><span class="rating r-c">C+</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="dim">“物理对象”含 CSV、AI 摘要与 [码]；文字字符与占比只统计 29 份文字资料，二者不可直接相除。</p>
+
+  <h3>3.2 文件名就是最小著录</h3>
+  <p>SRAP 的元数据几乎全部压在文件名里：<b>[层级] 主题（+时间/人物）+ .txt</b>。优点明显——无需数据库即可排序、筛选、按前缀批量导出；缺点同样明显——<b>改名即改档案</b>，且无法承载来源、权利、版本与删减信息。</p>
+  <div class="grid2">
+    <div class="card"><span class="lab">HAS</span><h4>已有的字段</h4><p>层级（主/核/专/常/档）、主题、部分日期（文件名内的年月日）、部分人物、体裁线索（对话/合集/切片）。</p></div>
+    <div class="card"><span class="lab">MISSING</span><h4>缺失的字段</h4><p>参考代码、原始群/平台、导出工具、导出时间、删减比例、AI 参与方式、权利状态、版本号、校验值、保管人。</p></div>
+  </div>
+  <p>同一人物还存在 Acu / Acubens-A / AcuBens-A 等多种写法，必须依赖外部归一表才能统计。这说明命名规则是“给人看”的，不是“给系统校验”的。</p>
+
+  <h3>3.3 与 ISAD(G) 的对照</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>ISAD(G) 区域</th><th>关键要素</th><th>SRAP 现状</th><th>缺口</th></tr></thead>
+    <tbody>
+      <tr><td>身份区</td><td>参考代码、标题、日期、层级、范围与载体</td><td>标题与层级有；日期与范围部分</td><td>无参考代码；日期只存在于部分文件名</td></tr>
+      <tr><td>背景区</td><td>形成者、行政史、档案史、来源</td><td>形成者明确；档案史有自述</td><td>无规范的形成者记录；来源到文件不到条目</td></tr>
+      <tr><td>内容与结构区</td><td>范围与内容、鉴定销毁、新增、整理</td><td>内容与整理清楚</td><td>无鉴定与销毁记录；无新增计划</td></tr>
+      <tr><td>利用条件区</td><td>法律地位、访问条件、版权、语言、检索工具</td><td>语言明确；访问有口头规则</td><td>无成文分级；版权状态不清；检索工具是 [主] 的目录</td></tr>
+      <tr><td>关联材料区</td><td>原件位置、复制品、相关档案</td><td>—</td><td>原件（平台记录）不在档案内，也未标注位置</td></tr>
+      <tr><td>附注区</td><td>编纂者说明、使用限制</td><td>[主] 前言承担了部分功能</td><td>说明与具体文件未绑定</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout red"><b>层级不等于证据等级。</b>[核] 的 5 个对象里，3 个是文字内容，1 个是 CSV 数据，1 个是 AI 摘要；最像“原始记录”的日常聊天反而整体位于 [常]。把“核”误读为“可信”，是使用这份档案时最常见的错误。</div>
+
+  <h3>3.4 P1–P5：面向模型的“发行版”</h3>
+  <p>P1–P5 本质上是同一批材料的多种发行版（DIP）：P1 是词典，P2 是轻量检索，P3 是默认网页层，P5 是全量片段。问题不在分级，而在<b>底层缺少保存包（AIP）所需的元数据</b>——来源、固定性、上下文与表示信息。因此任何发行版都无法自证与原始记录一致。</p>
+  <div class="quote-card"><p>“P1–P5 解决的是‘怎么用’，没有解决‘凭什么信’。</p><span>整理与著录的区别</span></div>
+</section><section id="appraisal">
+  <div class="sec-head"><div class="sec-no">04</div><h2>鉴定与选材</h2></div>
+  <p class="sec-sub">鉴定（appraisal）决定“什么进入档案、什么被排除、排除后如何记录”。SRAP 有明确的选材直觉，也有罕见的自我限制声明，但缺少把判断固定下来的鉴定日志。</p>
+
+  <div class="quote-card"><p>“这是星球阁中最危险但是价值也最大的资料之一……应当正常分析使用而不是以此为剑。”<br>“不应当为面子问题而删去相关材料本身而影响真实性，除非涉及明显的个人隐私或牵扯法律问题。”</p><span>[主] 前言 · 编纂者自述</span></div>
+  <p>这是一段写在档案内部的<b>鉴定声明</b>：它同时给出了保留原则（真实性优先）与例外（隐私/法律），并明确反对“为面子删材料”。在个人编纂的档案里，这种自我约束并不常见。它的问题不在立场，而在<b>可执行性</b>：没有判定标准，也没有记录谁在何时以何理由行使了例外。</p>
+
+  <h3>4.1 显性标准与隐性标准</h3>
+  <div class="grid2">
+    <div class="card"><span class="lab">EXPLICIT</span><h4>写在文本里的三条</h4><p>① 服务于星球阁官方叙事，非官方叙事移到杂项作外部参考；② 文章可能带主观立场，但原始资料（不含口述史）内容通常准确；③ 整合圈内外一切有价值的文字，力求相对客观。</p></div>
+    <div class="card"><span class="lab">IMPLICIT</span><h4>实际起作用的标准</h4><p>可被 AI 读取（⚠️ 标记、为规避平台审核而删减）、能补全事件解释、能支撑成员画像、能回应外部争议。它们没有写成条文，却决定了哪些材料被扩写。</p></div>
+  </div>
+  <div class="callout"><b>目标冲突：</b>“服务官方叙事”是立场，“力求相对客观”是方法。档案没有说明二者冲突时如何取舍——这正是鉴定记录应当回答的问题。</div>
+
+  <h3>4.2 排除、移出与降级</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>对象</th><th>处理</th><th>理由</th><th>是否有独立记录</th></tr></thead>
+    <tbody>
+      <tr><td>群聊聊天记录（总结版）</td><td>留在 [核]，计量排除</td><td>AI 摘要，非原文</td><td>仅前言说明</td></tr>
+      <tr><td>粉丝统计 CSV</td><td>留在 [核]</td><td>结构化数据，不做话语归属</td><td>清单注明</td></tr>
+      <tr><td>[码] 三件</td><td>留在 [档] 子集</td><td>工程痕迹，不参与导出</td><td>层级说明</td></tr>
+      <tr><td>《星球阁历史β》</td><td>2026-10-24 移出</td><td>资料重复，干扰上下文</td><td>叙史一句，无移出清单</td></tr>
+      <tr><td>向 DeepSeek 的提问史</td><td>2026-11-07 引入后撤销</td><td>不参与直接导出</td><td>叙史一句</td></tr>
+    </tbody>
+  </table></div>
+  <p>这里没有“销毁”（disposal），只有<b>重分类</b>与<b>移出</b>（deaccession）。两者都没有独立登记，因此档案的“负空间”——被拿掉的东西——只能靠编纂者的叙事恢复。一旦叙事中断，负空间就不可见。</p>
+
+  <h3>4.3 宏观鉴定的影子</h3>
+  <p>SRAP 的鉴定单位不是单条消息，而是<b>事件与人物</b>：LESH、中子星—科普君、E2-S9SNS-NK、BSTN 与 SYUN 的制衡。这与宏观鉴定（macro-appraisal）以职能/活动为中心的思路接近：先确定“值得记录的活动”，再收集能证明它的材料。</p>
+  <p>区别在于，宏观鉴定要求留下<b>鉴定依据</b>——为什么选这个活动、依据什么标准、谁批准。SRAP 留下了结果，没有留下依据。</p>
+  <p>此外，它是<b>持续鉴定</b>（rolling appraisal）：每次新事件发生，旧文件被扩写，旧结论被新段落覆盖。时效性因此很强，代价是“原始版本”不可见——今天读到的 2025 年事件，可能已经被 2026 年的叙述重写过。</p>
+</section><section id="authenticity">
+  <div class="sec-head"><div class="sec-no">05</div><h2>真实性与完整性</h2></div>
+  <p class="sec-sub">档案学区分四件事：真实性（authenticity，记录是否就是它声称的那份记录）、可靠性（reliability，内容是否可信）、完整性（integrity，是否被完整保存）、可用性（usability，是否能被利用）。SRAP 在首尾两端强，中间两端弱。</p>
+
+  <h3>5.1 五项评级</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>维度</th><th>评级</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>真实性 authenticity</td><td><span class="rating r-b">B</span></td><td>有来源标签、有编纂者署名、可归属率 89.3%；但原始导出未留存，AI 转录与摘要混层。</td></tr>
+      <tr><td>可靠性 reliability</td><td><span class="rating r-b">B-</span></td><td>大量逐字记录，事件与人物可交叉对照；但存在平台审核删减、未署名转发、昵称归一误差。</td></tr>
+      <tr><td>完整性 integrity</td><td><span class="rating r-c">C+</span></td><td>覆盖 2019–2026 的关键事件；但早期只有切片，无删除登记，无版本链。</td></tr>
+      <tr><td>可用性 usability</td><td><span class="rating r-a">A-</span></td><td>纯文本、UTF-8、层级命名、可按前缀导出；1,153,598 字可直接检索。</td></tr>
+      <tr><td>可验证性 verifiability</td><td><span class="rating r-d">D+</span></td><td>无哈希、无签名、无固定性信息、无独立副本校验；内容级无版本控制。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5.2 证据分级：不是所有文字都同级</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>等级</th><th>类型</th><th>代表材料</th><th>能支持什么</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b> 原始/准原始</td><td>原始 QQ 导出、官方发布文本</td><td>[常] 5 份原文、[主] 官网汇编</td><td>逐字引用、语言与互动分析</td></tr>
+      <tr><td><b>B</b> 结构化转录</td><td>时间戳/场景格式整理稿</td><td>[专] 多数对话、[核] 事件合集</td><td>事件过程、参与者与立场</td></tr>
+      <tr><td><b>B-</b> 二次转述</td><td>视频描述、外部群聊</td><td>[核] 视频文字描述、[档] 昴星阁记录</td><td>作品主题、外部对照</td></tr>
+      <tr><td><b>C</b> 口述/第一人称</td><td>回忆、自述史</td><td>XF 历史、B 站口述、外部文本</td><td>主观经验与叙事框架，不适合作事实终稿</td></tr>
+      <tr><td><b>D</b> AI 摘要</td><td>模型生成的压缩文本</td><td>《群聊聊天记录（总结版）》</td><td>检索线索；不可替代原文</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout red"><b>关键错位：</b>D 级材料被放在 [核]，A 级材料却主要在 [常]。档案的物理层级按“叙事重要性”排列，而不是按“证据强度”排列。</div>
+
+  <h3>5.3 已识别的失真来源</h3>
+  <ul class="tight">
+    <li><b>平台审核删减：</b>《总结版》前言自述“发给豆包时 99% 的概率会触发违规……我尽量删减了”。这是一次有意识的、但未逐条记录的内容删除。</li>
+    <li><b>AI 转录：</b>《Acu 小群》标注“DeepSeek 转录”，转写错误与说话人归属错误无法从成品中看出。</li>
+    <li><b>AI 摘要：</b>《总结版》是摘要而非原文，却与原文同处核心层，容易被后续使用者当作原始记录。</li>
+    <li><b>未署名转发：</b>《Acu 焦虑》可归属率仅 31.3%，大量长段转发没有说话人，来源中断。</li>
+    <li><b>身份归一：</b>昵称后缀、改名、单字母缩写（N/A/X）需人工映射，映射表不在档案内。</li>
+    <li><b>版式损失：</b>PDF 转文字丢失版式与图表；官网文本被重排为纯文本；引用块在原始导出中重复出现。</li>
+  </ul>
+
+  <h3>5.4 真实性不等于可验证性</h3>
+  <p>这份档案的诚实度不低：它主动标注 AI 参与、主动保留黑历史、主动写明“严禁外传”。但档案学意义上的真实性，不是“作者诚实”，而是<b>记录与其所声称的事实之间可被独立检验的关系</b>。SRAP 目前只能做到前者。</p>
+  <div class="quote-card"><p>“档案的真实性不能由编纂者的诚实保证，只能由可复核的链条保证。”</p><span>本报告判断</span></div>
+  <p>可复核的链条至少包括：原始导出留存、文件哈希、版本号与变更日志、转录规则、删减登记。这五样目前都没有。因此本报告把 SRAP 的真实性评为 B：不是“不可信”，而是“可信度依赖对编纂者的信任”。</p>
+
+  <h3>5.5 完整性：覆盖是选择性的</h3>
+  <div class="grid3">
+    <div class="card"><span class="lab">TIME</span><h4>时间断裂</h4><p>2020–2023 主要依靠《早期事件切片》与《切片散记》两份回溯材料；2025-07 之前只有官网文本；日常聊天在 2026 年 3 月、8 月、10 月没有对应文件。</p></div>
+    <div class="card"><span class="lab">VOICE</span><h4>声音长尾</h4><p>可识别 506 个话语主体，但前五名占 42.8%；大量普通成员只出现一次。</p></div>
+    <div class="card"><span class="lab">EVENT</span><h4>事件偏向</h4><p>以冲突、危机、被封、粉丝焦虑为主；日常合作与成功记录相对少。</p></div>
+  </div>
+  <p>完整性不是“字数够多”，而是“该有的都有、拿掉的都有记录”。SRAP 的字数增长很快（2025-04 的 3.2 万字到 2026-11 的 115 万字），但增长集中在少数事件与少数叙述者，属于<b>纵向加深、横向偏窄</b>。</p>
+</section><section id="value">
+  <div class="sec-head"><div class="sec-no">06</div><h2>证据价值与情报价值</h2></div>
+  <p class="sec-sub">一级价值（evidence）回答“过去发生了什么”；二级价值（information）回答“现在能拿它做什么”。SRAP 的二级价值明显强于一级价值。</p>
+
+  <h3>6.1 它能为哪些问题作证</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>研究/使用问题</th><th>证据强度</th><th>主要依赖</th><th>使用注意</th></tr></thead>
+    <tbody>
+      <tr><td>组织架构与制度演变</td><td><span class="rating r-a">强</span></td><td>[主] + [核]</td><td>官方叙事，需与成员记忆对照</td></tr>
+      <tr><td>具体事件的时间线</td><td><span class="rating r-b">中强</span></td><td>[核] 事件合集 + [专]</td><td>依赖整理者删减，时间戳需复核</td></tr>
+      <tr><td>成员日常互动与语言</td><td><span class="rating r-a">强</span></td><td>[常] 8 份原始记录</td><td>覆盖日期有限，不能外推全年</td></tr>
+      <tr><td>外部评价与反方叙事</td><td><span class="rating r-c">中弱</span></td><td>[档] 5 份外部材料</td><td>被隔离在边缘层，且多为二手文本</td></tr>
+      <tr><td>个人动机与私下关系</td><td><span class="rating r-c">弱</span></td><td>[专] 对话</td><td>只能看到“被记录的表达”，看不到未表达部分</td></tr>
+      <tr><td>平台外行为与线下活动</td><td><span class="rating r-d">很弱</span></td><td>—</td><td>档案只覆盖文字平台行为</td></tr>
+      <tr><td>AI 如何参与社群治理</td><td><span class="rating r-b">中</span></td><td>[主] 自述 + 散落痕迹</td><td>提问史被撤销，过程证据不足</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.2 不能证明什么</h3>
+  <p>这份档案能证明“某事被这样记录、被这样讲述”，不能直接证明“事实就是这样发生”。区别在于：记录是<b>经过选择、转录、命名与删减</b>之后的结果。尤其不能用于：</p>
+  <ul class="tight">
+    <li>对具体成员的事实性指控（缺少原始导出与完整上下文）；</li>
+    <li>统计意义上的社群全体推断（样本是选择性收录，不是随机抽样）；</li>
+    <li>法律或纪律调查中的单独证据（真实性不可独立验证）；</li>
+    <li>平台外行为、线下关系与未被文字化的记忆。</li>
+  </ul>
+
+  <h3>6.3 二级价值：作为“情报产品”的 SRAP</h3>
+  <p>对当前运营而言，SRAP 的价值很高：它能快速生成成员画像、复盘事件、预警风险、辅助决策。P1–P5 就是为这些用途设计的发行版。但要区分<b>档案原件</b>与<b>情报产品</b>：前者用于证明，后者用于判断。把 P2/P3 的输出当作“事实”，是把情报产品误当证据。</p>
+  <div class="callout green"><b>正确用法：</b>用 P1–P5 发现问题、形成假设；回到 A/B 级材料核对；必要时用平台原始记录与第三方版本交叉验证。三步之后，才谈得上“依据档案”。</div>
+
+  <h3>6.4 档案不能自证</h3>
+  <p>SRAP 的很多结论可以通过外部材料交叉验证：官网 267 次提交记录、文档站 140 次提交记录、视频发布日期、平台公开数据、其他成员保存的原始导出。这些材料不在档案内，却是验证档案的关键。<b>一份不能与外部记录对照的档案，只能作为叙事，不能作为证据。</b></p>
+</section><section id="silence">
+  <div class="sec-head"><div class="sec-no">07</div><h2>档案沉默</h2></div>
+  <p class="sec-sub">档案沉默（archival silence）不是“没有资料”，而是“某些声音在结构上没有位置”。SRAP 的沉默主要不是通过删除完成的，而是通过分类、命名与转录完成的。</p>
+
+  <div class="quote-card"><p>“沉默不是把谁删掉，而是让谁只能以‘材料’的身份出现。”</p><span>结构性判断</span></div>
+
+  <h3>7.1 沉默的四个机制</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>机制</th><th>在 SRAP 中的表现</th><th>后果</th></tr></thead>
+    <tbody>
+      <tr><td><b>选择</b></td><td>哪些日期、哪些事件被收录；2026 年多个月份没有日常记录</td><td>时间覆盖不均，缺口不可见</td></tr>
+      <tr><td><b>转录</b></td><td>谁被标名、谁成为“未署名转发”；《Acu 焦虑》可归属率 31.3%</td><td>部分发言者失去身份</td></tr>
+      <tr><td><b>命名</b></td><td>什么被命名为“事件”“专题”“交锋”</td><td>命名权即议程设置权</td></tr>
+      <tr><td><b>格式</b></td><td>只保留文字；语音、图像、视频只有描述</td><td>非文字记忆整体消失</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.2 数据上的沉默</h3>
+  <div class="kpis">
+    <div class="kpi"><b>21.7%</b><span>Nsakrty 话语份额（全体）</span></div>
+    <div class="kpi"><b>42.8%</b><span>前五名合计份额</span></div>
+    <div class="kpi"><b>15.1</b><span>等效声音数（1/HHI）</span></div>
+    <div class="kpi"><b>4/4</b><span>二元对话含 Nsakrty</span></div>
+  </div>
+  <div class="panel" style="background:#faf8f3;border:1px solid #ded6c6;padding:18px">
+    <h4 style="margin-bottom:10px">日常层与专题层的份额对照</h4>
+    <div class="bar-row">
+      <div class="bar-label" title="[常] 日常 · Nsakrty 份额">[常] 日常 · Nsakrty 份额</div>
+      <div class="bar-track"><div class="bar-fill" style="width:18.20%;background:#6f8a7d"></div></div>
+      <div class="bar-value">0.07279551541727147<span class="muted"> 7.3%</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" title="[专] 专题 · Nsakrty 份额">[专] 专题 · Nsakrty 份额</div>
+      <div class="bar-track"><div class="bar-fill" style="width:88.01%;background:#a33a2b"></div></div>
+      <div class="bar-value">0.352057789779028<span class="muted"> 35.2%</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" title="[常] 日常 · 等效声音">[常] 日常 · 等效声音</div>
+      <div class="bar-track"><div class="bar-fill" style="width:89.58%;background:#2f5d50"></div></div>
+      <div class="bar-value">22.394655975669554<span class="muted"> 22.4</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" title="[专] 专题 · 等效声音">[专] 专题 · 等效声音</div>
+      <div class="bar-track"><div class="bar-fill" style="width:23.40%;background:#b08a4a"></div></div>
+      <div class="bar-value">5.849477813744128<span class="muted"> 5.8</span></div>
+    </div>
+    <p class="dim" style="margin:10px 0 0">同一名编纂者，在日常层只占 7.3%，在专题层占 35.2%；等效声音从 22.4 压缩到 5.8。差异不是“他说得更多”，而是“什么被命名为专题”。</p>
+  </div>
+
+  <h3>7.3 谁在结构上沉默</h3>
+  <ul class="tight">
+    <li><b>普通成员：</b>506 个可识别主体中，前五名占 42.8%；大量成员只在某一天的聊天里出现一次，没有完整叙述。</li>
+    <li><b>阁外与反方：</b>5 份外部材料被放在 [档]（占全文 10.1%），物理上在档案内、叙事上在核心外；反方多以“被引用的材料”出现，而不是“被授权的作者”。</li>
+    <li><b>退出者与注销者：</b>没有同意书，也没有撤回机制；账号消失后，其在档案中的发言仍被保存。</li>
+    <li><b>被封群时期的普通发言：</b>2026-02-16 的记录聚焦“被封前后”，普通日常更多作为背景出现，事件之外的连续生活难以还原。</li>
+    <li><b>非文字记忆：</b>语音、直播、图像、视频原件不在档案内，只有文字描述；这一部分沉默无法用“补充文字”解决。</li>
+  </ul>
+
+  <h3>7.4 补救的方向</h3>
+  <p>沉默不是靠“再写一段多方观点”就能补救的。真正的补救是改变<b>谁有权决定档案的结构</b>：让被记录者参与鉴定、让反方拥有作者身份、让普通成员拥有完整叙述的机会，而不是只在“与 Nsakrty 的对话”里出现。</p>
+</section><section id="ethics">
+  <div class="sec-head"><div class="sec-no">08</div><h2>伦理、访问与可持续性</h2></div>
+  <p class="sec-sub">这份档案同时涉及三类权利：编纂者的著作权、被记录者的隐私与人格权、外部作者的著作权。当前的规则只有一句“内部资料，严禁外传”。</p>
+
+  <h3>8.1 权利结构</h3>
+  <div class="grid3">
+    <div class="card"><span class="lab">CURATOR</span><h4>编纂者</h4><p>决定选材、命名、分层、删减与授权。贡献最大，也集中了最大的控制权。</p></div>
+    <div class="card"><span class="lab">MEMBERS</span><h4>被记录者</h4><p>内容涉及成员的个人评价、争执与“黑历史”，也可能包含成绩、学校、地域等可识别信息。从聊天内容可见多名成员当时为中学生，属于需要额外保护的群体。</p></div>
+    <div class="card"><span class="lab">THIRD PARTY</span><h4>外部作者</h4><p>[档] 收录了尘蔚、KKUMA、异端、滑稽风云等阁外作者的整篇文本，权利状态与授权范围未标注。</p></div>
+  </div>
+  <p>“仅用于存档和个人分析、未经授权严禁外传”是一条有效的<b>使用边界</b>，但不是一套<b>权利管理</b>：它没有区分公开信息与敏感信息，没有区分本人发言与他人转述，也没有说明成员如何查询、更正或撤回自己的内容。</p>
+
+  <h3>8.2 建议的隐私分级</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>级别</th><th>内容</th><th>访问范围</th><th>导出策略</th></tr></thead>
+    <tbody>
+      <tr><td><b>L0 公开</b></td><td>官网文本、公开视频描述、已公开发布的外部文章</td><td>可公开</td><td>可进入 P1–P2</td></tr>
+      <tr><td><b>L1 成员</b></td><td>一般群聊、日常互动、公开昵称</td><td>成员与授权持有者</td><td>脱敏后可进入 P3</td></tr>
+      <tr><td><b>L2 敏感</b></td><td>争执、粉丝焦虑、组织内部评价、可识别个人的成绩/学校/地域</td><td>核心编纂者 + 明确同意的当事人</td><td>不进导出；引用需改写</td></tr>
+      <tr><td><b>L3 法律</b></td><td>涉及未成年人权益、隐私侵权风险、第三方版权争议</td><td>冻结，单独保管</td><td>不导出；必要时删除</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8.3 可持续性：格式很好，链条很薄</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>OAIS 环节</th><th>SRAP 现状</th><th>缺口</th></tr></thead>
+    <tbody>
+      <tr><td>提交包 SIP</td><td>手工导出、手工命名、手工分层</td><td>无标准提交格式与校验</td></tr>
+      <tr><td>存档包 AIP</td><td>本地纯文本目录</td><td>无固定性信息、无来源元数据、无版本链</td></tr>
+      <tr><td>发行包 DIP</td><td>P1–P5、按前缀导出</td><td>发行版无法溯源到具体版本</td></tr>
+      <tr><td>存储与备份</td><td>单点本地目录，约 2.82 MB</td><td>无异地副本说明，无恢复演练</td></tr>
+    </tbody>
+  </table></div>
+  <p>好消息是：<b>纯文本、UTF-8、体积小</b>，格式过时的风险很低（33 份 .txt 含工程与摘要全部可读，仅 1 份带 BOM）。坏消息是：<b>没有固定性信息</b>，任何一次覆盖都无法被发现；而档案又确实存在批量覆盖。</p>
+
+  <h3>8.4 风险矩阵</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>风险</th><th>概率</th><th>影响</th><th>等级</th><th>缓解</th></tr></thead>
+    <tbody>
+      <tr><td>单一保管人失能，档案无法交接</td><td>中</td><td>极高</td><td><span class="rating r-d">极高</span></td><td>3-2-1 备份 + 指定继任保管人 + 交接清单</td></tr>
+      <tr><td>静默修改或覆盖，旧版本不可恢复</td><td>高</td><td>高</td><td><span class="rating r-c">高</span></td><td>只读基线 + SHA-256 清单 + 变更日志</td></tr>
+      <tr><td>隐私泄露或未成年人信息扩散</td><td>中</td><td>极高</td><td><span class="rating r-c">高</span></td><td>L0–L3 分级 + 脱敏 + 访问日志</td></tr>
+      <tr><td>平台删除、封号导致原始上下文丢失</td><td>中</td><td>高</td><td><span class="rating r-b">中高</span></td><td>多平台副本 + 原始导出留存 + 截图归档</td></tr>
+      <tr><td>AI 误读或幻觉被当作档案结论</td><td>高</td><td>中</td><td><span class="rating r-b">中</span></td><td>证据级标注 + 禁止以摘要替代原文</td></tr>
+      <tr><td>格式/工具漂移，未来无法读取</td><td>低</td><td>中</td><td><span class="rating r-a">低</span></td><td>开放格式 + 迁移计划 + 定期抽检</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8.5 平台依赖</h3>
+  <p>档案的对象是平台上的行为，但档案的载体是本地文本。平台会删除、封禁、改版；文本不会。这是 SRAP 最大的保存优势，也是它最大的语境损失：<b>它保存了说了什么，却保存不了说这话时的界面、氛围与在场感。</b></p>
+</section><section id="actions">
+  <div class="sec-head"><div class="sec-no">09</div><h2>整改清单</h2></div>
+  <p class="sec-sub">目标不是“让档案变客观”——档案可以有一个明确视角——而是让它<b>可复核、可交接、可退出</b>。以下按优先级排列，均为最小可行改动。</p>
+
+  <h3>9.1 P0：先让档案“冻结得住”</h3>
+  <ol class="steps">
+    <li><b>建立只读基线。</b>对 34 个对象生成 SHA-256 清单（CSV：路径、字节、哈希、生成时间），基线目录设为只读；此后所有修改写入新版本目录。</li>
+    <li><b>补齐来源卡。</b>每个文件至少记录：原始群/平台、导出工具、导出日期、时间范围、删减比例、AI 参与方式、当前版本、保管人。</li>
+    <li><b>建立 L0–L3 隐私分级。</b>先标出涉及未成年人、成绩/学校/地域、争执与“黑历史”的段落，导出时自动脱敏或阻断。</li>
+    <li><b>3-2-1 备份。</b>3 份副本、2 种介质、1 份异地；每季度做一次恢复演练，并记录结果。</li>
+    <li><b>变更日志。</b>任何覆盖、移出、改名都写一行：时间、对象、动作、理由、操作者。它是“负空间”的唯一可靠记录。</li>
+  </ol>
+
+  <h3>9.2 P1：让档案“说得清楚”</h3>
+  <div class="grid3">
+    <div class="card"><span class="lab">PROVENANCE</span><h4>鉴定与移出登记</h4><p>为《历史β》移出、提问史撤销等历史操作补记录；此后每次排除都留痕。</p></div>
+    <div class="card"><span class="lab">VOICE</span><h4>三个非 Nsakrty 专题</h4><p>让 Acubens-A、Earth-2、水益各自完整叙述一次，而不是只在“与 Nsakrty 的对话”里出现。</p></div>
+    <div class="card"><span class="lab">BOUNDARY</span><h4>外部材料升级</h4><p>把尘蔚 wiki、昴星阁记录的关键段落以“对照材料”身份放入 [核] 或独立“反视角”层，而非只放在 [档]。</p></div>
+  </div>
+  <p style="margin-top:12px">同时补齐：README.archival（一页纸说明全宗边界、层级、授权、复算方法）；稳定 ID 与版本号（如 SRAP v2026.11）；为每个文件绑定“来源卡”，而不是把元数据继续塞进文件名。</p>
+
+  <h3>9.3 P2：让档案“用得久”</h3>
+  <ul class="tight">
+    <li><b>全文索引：</b>按人物、事件、日期、层级建立可检索索引；索引与原件分离，避免索引变更污染档案。</li>
+    <li><b>OAIS 化打包：</b>以 SIP → AIP → DIP 的模型重组导出流程，AIP 必须包含 PDI（来源、固定性、上下文、表示信息）。</li>
+    <li><b>多格式导出：</b>纯文本（保存）+ JSONL（结构化）+ PDF/A（阅读）；任一格式都不应成为唯一副本。</li>
+    <li><b>AI 使用规范：</b>标注“AI 摘要/转录/润色”，并规定 AI 输出不得替代原文进入 [主][核]。</li>
+    <li><b>年度审计：</b>每年抽检 10% 文件，核对哈希、来源卡、隐私分级与授权名单。</li>
+  </ul>
+
+  <h3>9.4 一张最小元数据表</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>字段</th><th>示例</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>file_id</td><td>SRAP-C-003</td><td>稳定引用，不随文件名变化</td></tr>
+      <tr><td>title / tier</td><td>2026-02-15 主群日常 / 常</td><td>身份与层级</td></tr>
+      <tr><td>provenance</td><td>主群 QQ 导出；成员提供；手工整理</td><td>来源与转手链</td></tr>
+      <tr><td>event_date / capture_date</td><td>2026-02-15 / 2026-02-16</td><td>区分“事件时间”与“入档时间”</td></tr>
+      <tr><td>method / ai</td><td>原始导出 / 无 AI；或 DeepSeek 转录</td><td>转录与 AI 参与</td></tr>
+      <tr><td>redaction</td><td>有：删除 3 段涉隐私内容</td><td>删减可追溯</td></tr>
+      <tr><td>rights / level</td><td>内部；L2</td><td>访问与导出控制</td></tr>
+      <tr><td>hash / version</td><td>SHA-256… / v2026.11</td><td>固定性与版本</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout green"><b>最小可行改动是四件事：</b>给每个文件一个哈希、一张来源卡、一条变更记录、一份分级授权。它们不会让档案变得“客观”，但会让它变得<b>可复核</b>。</div>
+
+  <div class="callout"><b>不要做的事：</b>不要为了比例好看而机械压低 Nsakrty 的篇幅；不要把 AI 摘要当作原文；不要用一份 txt 替代原始导出；不要在没有同意的情况下扩大授权范围。档案可以有一个明确视角，但它必须自己承认这一点，并留下让别人检验的路径。</div>
+</section><section id="appendix">
+  <div class="sec-head"><div class="sec-no">10</div><h2>附录：来源计量摘要</h2></div>
+  <p class="sec-sub">以下数据是上一版“来源与视角量化分析”的核心结果，在此作为档案学判断的证据保留。口径未变：只统计 29 份带 [] 的文字资料，以可归属字符数为分母。</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>1,153,598</b><span>全文字符 · 29 份</span></div>
+    <div class="kpi"><b>89.3%</b><span>可归属率 · 804,222 字</span></div>
+    <div class="kpi"><b>463,029</b><span>话语层字符 · 506 主体</span></div>
+    <div class="kpi"><b>21.7%</b><span>Nsakrty 话语份额</span></div>
+  </div>
+
+  <h3>10.1 分层字数与占比</h3>
+  <div class="bar-row">
+      <div class="bar-label" title="[主]">[主]</div>
+      <div class="bar-track"><div class="bar-fill" style="width:12.93%;background:#a33a2b"></div></div>
+      <div class="bar-value">149,153<span class="muted"> 12.9%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="[核]">[核]</div>
+      <div class="bar-track"><div class="bar-fill" style="width:21.96%;background:#2f5d50"></div></div>
+      <div class="bar-value">253,303<span class="muted"> 22.0%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="[专]">[专]</div>
+      <div class="bar-track"><div class="bar-fill" style="width:30.45%;background:#b08a4a"></div></div>
+      <div class="bar-value">351,293<span class="muted"> 30.5%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="[常]">[常]</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24.57%;background:#6f8a7d"></div></div>
+      <div class="bar-value">283,400<span class="muted"> 24.6%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="[档]">[档]</div>
+      <div class="bar-track"><div class="bar-fill" style="width:10.09%;background:#8a8073"></div></div>
+      <div class="bar-value">116,449<span class="muted"> 10.1%</span></div>
+    </div>
+  <p class="dim">[专] 是全文最大的一层（30.5%），但按“多人话语字数”排序，[常] 才是最大的一层（35.6%）。两个重心不重合，是理解这份档案的关键。</p>
+
+  <h3>10.2 话语层前 10 名</h3>
+  <div style="background:#faf8f3;border:1px solid #ded6c6;padding:16px 18px">
+    <div class="bar-row">
+      <div class="bar-label" title="Nsakrty">Nsakrty</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100.00%;background:#a33a2b"></div></div>
+      <div class="bar-value">100,683<span class="muted"> 21.7%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="Acubens-A">Acubens-A</div>
+      <div class="bar-track"><div class="bar-fill" style="width:38.14%;background:#2f5d50"></div></div>
+      <div class="bar-value">38,400<span class="muted"> 8.3%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="水益">水益</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24.18%;background:#2f5d50"></div></div>
+      <div class="bar-value">24,343<span class="muted"> 5.3%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="Maugfy">Maugfy</div>
+      <div class="bar-track"><div class="bar-fill" style="width:19.82%;background:#2f5d50"></div></div>
+      <div class="bar-value">19,960<span class="muted"> 4.3%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="银杏">银杏</div>
+      <div class="bar-track"><div class="bar-fill" style="width:14.76%;background:#2f5d50"></div></div>
+      <div class="bar-value">14,865<span class="muted"> 3.2%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="樱井桃华">樱井桃华</div>
+      <div class="bar-track"><div class="bar-fill" style="width:14.73%;background:#2f5d50"></div></div>
+      <div class="bar-value">14,827<span class="muted"> 3.2%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="室宿一">室宿一</div>
+      <div class="bar-track"><div class="bar-fill" style="width:13.01%;background:#2f5d50"></div></div>
+      <div class="bar-value">13,103<span class="muted"> 2.8%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="昴宿">昴宿</div>
+      <div class="bar-track"><div class="bar-fill" style="width:12.28%;background:#2f5d50"></div></div>
+      <div class="bar-value">12,364<span class="muted"> 2.7%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="鲨鱼">鲨鱼</div>
+      <div class="bar-track"><div class="bar-fill" style="width:9.60%;background:#2f5d50"></div></div>
+      <div class="bar-value">9,669<span class="muted"> 2.1%</span></div>
+    </div><div class="bar-row">
+      <div class="bar-label" title="米高杨">米高杨</div>
+      <div class="bar-track"><div class="bar-fill" style="width:9.60%;background:#2f5d50"></div></div>
+      <div class="bar-value">9,666<span class="muted"> 2.1%</span></div>
+    </div>
+  </div>
+  <p class="dim" style="margin-top:10px">Nsakrty 100,683 字（21.7%）；第二 Acubens-A 8.3%；第三 水益 5.3%。合并口径 Nsakrty 占 36.3%。</p>
+
+  <h3>10.3 文件清单</h3>
+  <p class="dim">34 个带前缀对象。可按层级筛选，或搜索文件名。最后一列为本报告给出的证据级；“不计”表示不进入内容计量。</p>
+  <div class="filters">
+    <button class="on" data-tier="all">全部</button>
+    <button data-tier="主">主</button><button data-tier="核">核</button>
+    <button data-tier="专">专</button><button data-tier="常">常</button>
+    <button data-tier="档">档</button><button data-tier="x">不计入</button>
+    <input id="q" placeholder="搜索文件名…">
+  </div>
+  <div class="tbl-wrap">
+    <table id="inv">
+      <thead><tr><th>层</th><th>文件</th><th>体裁</th><th class="num">字符</th><th class="num">KB</th><th class="num">最后写入</th><th>证据级</th></tr></thead>
+      <tbody><tr data-tier="主" data-name="星球阁相关文字资料">
+      <td><span class="tc t0">主</span></td><td>星球阁相关文字资料</td><td class="muted small">官方汇编</td>
+      <td class="num">149,153</td><td class="num">384</td><td class="num small">2026-11-08 10:28</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="核" data-name="星球阁相关事件聊天记录合集">
+      <td><span class="tc t1">核</span></td><td>星球阁相关事件聊天记录合集</td><td class="muted small">事件聊天</td>
+      <td class="num">137,686</td><td class="num">317</td><td class="num small">2026-10-17 21:28</td>
+      <td><span class="rating r-b">B+</span></td></tr><tr data-tier="核" data-name="星球圈有关文字资料">
+      <td><span class="tc t1">核</span></td><td>星球圈有关文字资料</td><td class="muted small">外部网站全文</td>
+      <td class="num">66,380</td><td class="num">176</td><td class="num small">2026-11-07 20:32</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="核" data-name="星球阁成员视频文字描述">
+      <td><span class="tc t1">核</span></td><td>星球阁成员视频文字描述</td><td class="muted small">视频描述</td>
+      <td class="num">49,237</td><td class="num">130</td><td class="num small">2026-10-24 15:28</td>
+      <td><span class="rating r-b">B-</span></td></tr><tr data-tier="x" data-name="群聊聊天记录（总结版）">
+      <td><span class="tc tx">不计</span></td><td>群聊聊天记录（总结版）<span class="muted small"> · AI 摘要，非原文；留在核心层但不参与计量</span></td><td class="muted small">AI 摘要</td>
+      <td class="num">12,277</td><td class="num">31</td><td class="num small">2026-08-24 22:26</td>
+      <td><span class="rating r-d">D</span></td></tr><tr data-tier="x" data-name="星球阁粉丝统计260731">
+      <td><span class="tc tx">不计</span></td><td>星球阁粉丝统计260731<span class="muted small"> · 结构化数据，仅列清单，不做话语归属</span></td><td class="muted small">结构化数据</td>
+      <td class="num">12,558</td><td class="num">15</td><td class="num small">2026-08-07 20:56</td>
+      <td><span class="rating r-c" style="border-color:#c9c1b2;color:#8a8478;background:transparent">数据</span></td></tr><tr data-tier="专" data-name="2020-2022年星球圈早期事件切片">
+      <td><span class="tc t2">专</span></td><td>2020-2022年星球圈早期事件切片</td><td class="muted small">事件聊天</td>
+      <td class="num">40,526</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B+</span></td></tr><tr data-tier="专" data-name="2026年2月28日nsakrty和水益的对话">
+      <td><span class="tc t2">专</span></td><td>2026年2月28日Nsakrty和水益的对话</td><td class="muted small">专题对话</td>
+      <td class="num">15,207</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="2026年4月11日主群关于前后星球圈问题的讨论和各路星球圈口述史">
+      <td><span class="tc t2">专</span></td><td>2026年4月11日主群关于前后星球圈问题的讨论和各路星球圈口述史</td><td class="muted small">专题对话</td>
+      <td class="num">17,374</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="2026年4月19日nsakrty和acubens-a的对话">
+      <td><span class="tc t2">专</span></td><td>2026年4月19日Nsakrty和Acubens-A的对话</td><td class="muted small">专题对话</td>
+      <td class="num">4,625</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="2026年9月12日nsakrty和水益、银杏的对话">
+      <td><span class="tc t2">专</span></td><td>2026年9月12日Nsakrty和水益、银杏的对话</td><td class="muted small">专题对话</td>
+      <td class="num">6,905</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="acu小群关于earth-2的讨论记录合集">
+      <td><span class="tc t2">专</span></td><td>Acu小群关于Earth-2的讨论记录合集</td><td class="muted small">专题对话</td>
+      <td class="num">26,921</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="b站星球圈知识体系推翻星知司的历程的聊天记录口述">
+      <td><span class="tc t2">专</span></td><td>B站星球圈知识体系推翻星知司的历程的聊天记录口述</td><td class="muted small">口述史</td>
+      <td class="num">15,391</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C</span></td></tr><tr data-tier="专" data-name="xf历史">
+      <td><span class="tc t2">专</span></td><td>XF历史</td><td class="muted small">第一人称</td>
+      <td class="num">9,070</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C</span></td></tr><tr data-tier="专" data-name="关于acubens-a的粉丝焦虑和星球阁整体组织认同困局的多方对话文本">
+      <td><span class="tc t2">专</span></td><td>关于Acubens-A的粉丝焦虑和星球阁整体组织认同困局的多方对话文本</td><td class="muted small">专题对话</td>
+      <td class="num">51,178</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="关于星球圈各方面尤其是天文圈学术氛围方面的谈话研究">
+      <td><span class="tc t2">专</span></td><td>关于星球圈各方面尤其是天文圈学术氛围方面的谈话研究</td><td class="muted small">专题对话</td>
+      <td class="num">45,398</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="星球圈两条主要叙事的交流与激烈交锋">
+      <td><span class="tc t2">专</span></td><td>星球圈两条主要叙事的交流与激烈交锋</td><td class="muted small">专题对话</td>
+      <td class="num">80,895</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B</span></td></tr><tr data-tier="专" data-name="星球阁聊天记录切片散记和资料合集">
+      <td><span class="tc t2">专</span></td><td>星球阁聊天记录切片散记和资料合集</td><td class="muted small">事件聊天</td>
+      <td class="num">37,803</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B+</span></td></tr><tr data-tier="常" data-name="2025年7月8日主群日常聊天记录原文">
+      <td><span class="tc t3">常</span></td><td>2025年7月8日主群日常聊天记录原文</td><td class="muted small">日常聊天</td>
+      <td class="num">62,986</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年2月15日主群日常聊天节选">
+      <td><span class="tc t3">常</span></td><td>2026年2月15日主群日常聊天节选</td><td class="muted small">日常聊天</td>
+      <td class="num">43,655</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年2月16日主群被封前后聊天">
+      <td><span class="tc t3">常</span></td><td>2026年2月16日主群被封前后聊天</td><td class="muted small">日常聊天</td>
+      <td class="num">35,704</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年5月31日-6月5日周日到周五群聊内聊天">
+      <td><span class="tc t3">常</span></td><td>2026年5月31日-6月5日周日到周五群聊内聊天</td><td class="muted small">日常聊天</td>
+      <td class="num">12,394</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年7月16日主群聊天节选">
+      <td><span class="tc t3">常</span></td><td>2026年7月16日主群聊天节选</td><td class="muted small">日常聊天</td>
+      <td class="num">19,432</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年7月27日晚间至次日早晨主群聊天">
+      <td><span class="tc t3">常</span></td><td>2026年7月27日晚间至次日早晨主群聊天</td><td class="muted small">日常聊天</td>
+      <td class="num">36,690</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="2026年7月27日星球地理联赛群比赛聊天记录">
+      <td><span class="tc t3">常</span></td><td>2026年7月27日星球地理联赛群比赛聊天记录</td><td class="muted small">日常聊天</td>
+      <td class="num">21,872</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="常" data-name="acubens-a的小群7月下旬日常聊天记录节选">
+      <td><span class="tc t3">常</span></td><td>Acubens-A的小群7月下旬日常聊天记录节选</td><td class="muted small">日常聊天</td>
+      <td class="num">50,667</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-a">A-</span></td></tr><tr data-tier="x" data-name="星球阁官网git提交记录">
+      <td><span class="tc tx">不计</span></td><td>星球阁官网git提交记录<span class="muted small"> · 工程记录：官网 267 次提交</span></td><td class="muted small">工程记录</td>
+      <td class="num">—</td><td class="num">103</td><td class="num small">2026-09-05 15:17</td>
+      <td><span class="rating r-c" style="border-color:#c9c1b2;color:#8a8478;background:transparent">工程</span></td></tr><tr data-tier="x" data-name="星球阁非官方文档站git提交记录">
+      <td><span class="tc tx">不计</span></td><td>星球阁非官方文档站git提交记录<span class="muted small"> · 工程记录：文档站 140 次提交</span></td><td class="muted small">工程记录</td>
+      <td class="num">—</td><td class="num">66</td><td class="num small">2026-09-05 15:37</td>
+      <td><span class="rating r-c" style="border-color:#c9c1b2;color:#8a8478;background:transparent">工程</span></td></tr><tr data-tier="x" data-name="srap字数统计">
+      <td><span class="tc tx">不计</span></td><td>SRAP字数统计<span class="muted small"> · 工程记录：字数统计与口径数据</span></td><td class="muted small">工程记录</td>
+      <td class="num">—</td><td class="num">3</td><td class="num small">2026-11-07 23:09</td>
+      <td><span class="rating r-c" style="border-color:#c9c1b2;color:#8a8478;background:transparent">工程</span></td></tr><tr data-tier="档" data-name="尘蔚立场的中文天文协会wiki">
+      <td><span class="tc t4">档</span></td><td>尘蔚立场的中文天文协会wiki</td><td class="muted small">外部文本</td>
+      <td class="num">19,727</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C+</span></td></tr><tr data-tier="档" data-name="抖音风圈编年史-第二版">
+      <td><span class="tc t4">档</span></td><td>抖音风圈编年史-第二版</td><td class="muted small">外部文本</td>
+      <td class="num">5,951</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C+</span></td></tr><tr data-tier="档" data-name="昴星阁qq总部2026年8月25日-26日暑期日常聊天记录">
+      <td><span class="tc t4">档</span></td><td>昴星阁QQ总部2026年8月25日-26日暑期日常聊天记录</td><td class="muted small">外部群聊</td>
+      <td class="num">70,763</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-b">B-</span></td></tr><tr data-tier="档" data-name="浅谈maugfy近期地理抽象科普视频中的知识错误(pdf转文字)">
+      <td><span class="tc t4">档</span></td><td>浅谈Maugfy近期地理抽象科普视频中的知识错误(PDF转文字)</td><td class="muted small">外部文本</td>
+      <td class="num">5,610</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C+</span></td></tr><tr data-tier="档" data-name="狗头圈相关资料">
+      <td><span class="tc t4">档</span></td><td>狗头圈相关资料</td><td class="muted small">外部文本</td>
+      <td class="num">14,398</td><td class="num">0</td><td class="num small">—</td>
+      <td><span class="rating r-c">C+</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <h3>10.4 方法与限制</h3>
+  <ul class="tight">
+    <li><b>归属方法：</b>时间戳块、场景缩写、原始 QQ 导出、姓名行、日期分隔五种版式分别解析；昵称做归一化。目录与文件名中的层级作为分层依据。</li>
+    <li><b>误差边界：</b>原始导出存在姓名与消息粘连、引用块重复、昵称变体；归属采用保守启发式，长尾小人物的字数可能被低估，前 20 名排序稳定。</li>
+    <li><b>未纳入：</b>[码] 工程记录、AI 摘要、CSV 结构化数据不作内容证据；它们作为“档案如何被生产”的证据在本报告正文使用。</li>
+    <li><b>档案学判断：</b>评级（A/B/C/D）为本报告基于可观察证据的评估，不是行业认证；引用外部标准（ISAD(G)、OAIS、宏观鉴定）用于对照，不代表 SRAP 已采用这些标准。</li>
+  </ul>
+</section>
+
+<div class="foot">
+  <span>SRAP · 档案学分析 · 2026-11-08</span>
+  <span>复算脚本：script/_toolkit/_srap_attrib.py · 报告生成：_build_archive_report.py</span>
+</div>
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('.rail nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-15% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+let cur='all'; const q=document.getElementById('q');
+function apply(){
+  const v=(q.value||'').toLowerCase();
+  document.querySelectorAll('#inv tbody tr').forEach(tr=>{
+    const ok=(cur==='all'||tr.dataset.tier===cur)&&(!v||tr.dataset.name.includes(v));
+    tr.style.display=ok?'':'none';
+  });
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); cur=b.dataset.tier; apply();
+}));
+if(q) q.addEventListener('input',apply);
+</script>
+
+</body>
+</html>

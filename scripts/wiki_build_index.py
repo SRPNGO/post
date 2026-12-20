@@ -49,8 +49,13 @@ DOC_GROUPS = {
     'transformAnalyzing': '其他',
     'transformation': '其他',
     'conflictRes': '其他',
+    'srapArchivalAnalysis': 'SRAP研究',
+    'srapInformationAnalysis': 'SRAP研究',
+    'srapSourceAnalysis': 'SRAP研究',
+    'srapWordCountHistory': 'SRAP研究',
+    'srpnForceGraph': 'SRAP研究',
 }
-DOC_GROUP_ORDER = ['星球圈相关', '技术与规范', '城市介绍', '其他']
+DOC_GROUP_ORDER = ['星球圈相关', '技术与规范', 'SRAP研究', '城市介绍', '其他']
 
 # 外站导航：站点 → 分区 → 链接。不抓取正文，只挂标题、简介与外链，合并成一个分类。
 # 二级结构（site + section）用于提高导航颗粒度：新增站点往 EXTERNAL_SITES 追加一项即可。

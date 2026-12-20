@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SRAP 字数增长（D 级口径 · 校准版 2026-11-07）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/luxon@3.5.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+    body { font-family: system-ui, sans-serif; padding: 24px; max-width: 1040px; margin: 0 auto; background: #fafafa; }
+    h2 { font-weight: 400; margin-bottom: 2px; font-size: 22px; color: #111; }
+    .sub { color: #555; font-size: 14px; margin-top: 0; margin-bottom: 14px; }
+    .warn { background:#fff4e5; border-left:3px solid #e65100; padding:8px 12px; font-size:13px; color:#5a3200; margin:0 0 16px; line-height:1.7; }
+    .chart-box { position: relative; background: #fff; border-radius: 8px; padding: 20px 20px 8px 20px; border: 1px solid #e8e8e8; height: 460px; width: 100%; box-sizing: border-box; }
+    .legend-note { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-top: 8px; }
+    .legend-note span.highlight { color: #d32f2f; }
+    h3 { font-weight: 400; font-size: 16px; color: #333; margin: 28px 0 8px; }
+    ul.corr { font-size: 13px; color: #444; line-height: 1.85; margin: 8px 0 0; padding-left: 18px; }
+    ul.corr b { color: #d32f2f; font-weight: 500; }
+    ul.corr .ok { color: #2e7d32; }
+    ul.corr .pp { color: #6a1b9a; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; color: #444; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    th { color: #888; font-weight: 500; white-space: nowrap; }
+    td.num { white-space: nowrap; }
+    .tl { font-size: 13px; color: #444; line-height: 1.85; }
+    .tl b { color: #111; font-weight: 500; }
+    .note { font-size: 12px; color: #888; line-height: 1.7; margin-top: 24px; }
+    .kpi { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #666; margin: 0 0 10px; }
+    .kpi span { white-space: nowrap; }
+    .kpi b { font-weight: 600; }
+    .kpi .m b { color: #d32f2f; }
+    .kpi .q b { color: #e65100; }
+    .kpi .c b { color: #6a1b9a; }
+    .kpi .now { color: #111; }
+    .kpi .now b { color: #d32f2f; }
+</style>
+<meta name="description" content="SRAP 有效字数增长曲线（D 级口径校准版），数据截至 2026 年 11 月 7 日。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<h2>📈 SRAP 资料库有效字数增长（D 级口径 · 校准版）</h2>
+<p class="sub">数据源 SRAP261107 · 校准日期 2026-11-07 · 按真实日期比例</p>
+
+<div class="warn">
+<b>口径声明：本图所有点数一律为 D 级</b>——即 [主][核][专][常] 四层有效字符之和（去空白、不含 [档] 杂项）。
+凡本人原话所述“字数”，均按 <b>D 级</b> 采信；上一版图中把 9/27 的「110 万字」当作 D 级会与 10/11 官方 93.12w 冲突，故该点标记为存疑、不参与曲线。
+</div>
+
+<div class="kpi">
+    <span class="q">☆ 7/16 <b>40w</b></span>
+    <span class="q">☆ 7/20 <b>45w</b></span>
+    <span class="q">☆ 7/29 <b>70w</b></span>
+    <span class="m">★ 8/7 <b>75.17w</b></span>
+    <span class="m">★ 8/19 <b>78.48w</b></span>
+    <span class="m">★ 10/11 <b>93.12w</b></span>
+    <span class="c">▲ 10/17 <b>99.86w</b></span>
+    <span class="c">▲ 10/24 <b>105.66w</b></span>
+    <span class="now">★ 10/31 <b>106.07w</b></span>
+</div>
+
+<div class="chart-box">
+    <canvas id="chart"></canvas>
+</div>
+<div class="legend-note">
+    <span>★ 实测 · ☆ 原话(D级) · ▲ 还原 · ○ 推测插值 · 灰点线=旧版（默认隐藏）· 密集段仅标关键点，其余悬停可见</span>
+    <span class="highlight">数据截止：2026-10-31 · 106.07w · 26 文件</span>
+</div>
+
+<h3>本次校准要点</h3>
+<ul class="corr">
+    <li><b>补入 3 个脚本实测点</b>（此前图里没有，只存在于提问史里的 📉 输出）：<b>3/7 = 29.31w</b>、<b>5/2 = 32.86w</b>、<b>7/11 = 37.94w</b>（379,424 有效字符）。</li>
+    <li><b>修正逆序</b>：旧图 3/29 = 28.7w 低于 3/7 的 29.31w → 改为 <b>29.6w</b>；旧图 4/25 = 32.6w 几乎等于 5/2 且高于 4/19 的 30w → 改为 <b>31.5w</b>。</li>
+    <li><b>按原话下修中旬段</b>：7/20 原话「四十五万字」→ 旧估 50.4w 高估 5.4w，改为 <b>45w</b>；连带 7/18–7/27 段整体下移。</li>
+    <li><b>修正 7/29–8/7 逆序</b>：7/29 原话 70w，而旧图 8/2 = 65.3w、8/5 = 70.4w 均低于 70 → 改为 <b>8/2 = 70.6w、8/5 = 73.0w</b>，才能接到 8/7 官方 75.17w。</li>
+    <li><b>新增原话锚点</b>：4/19 30w、5/16 34w、6/21 37w、7/16 40w、7/20 45w、7/25 53w（由「一个月增长十五万字」反推）、7/28 61w、7/29 70w、8/21 80w。</li>
+    <li class="pp"><b>存疑点</b>：9/27 原话「现在 110 万字」与 10/11 官方 93.12w 相差 16.9w，无法在 D 级口径下同时成立；本图暂不计入，留待复核。</li>
+</ul>
+
+<h3>节点明细</h3>
+<table>
+    <thead><tr><th>日期</th><th>本图 D 级(万)</th><th>旧图(万)</th><th>类型</th><th>依据</th></tr></thead>
+    <tbody id="tbody"></tbody>
+</table>
+
+<h3>校准后时间线</h3>
+<div class="tl">
+    <b>2024-04-03</b> 《星球阁相关文字资料》创建（起点）<br>
+    <b>2025-04-20</b> 实测：纯官网 32,053 字（单文件，非全局）<br>
+    <b>2025-07-08</b> 《7/8聊天记录》创建；粉丝统计 csv 化<br>
+    <b>2025-07-09</b> 「星球阁相关资料」文件夹建立（立项）<br>
+    <b>2025-11-08</b> 《事件聊天记录合集》建立<br>
+    <b>2026-01-10</b> 《群聊总结版》建立<br>
+    <b>2026-02-10/14</b> 接入 DeepSeek（V3.2 → V4 预览版 1M 上下文）<br>
+    <b>2026-03-07 23:19</b> 📉 脚本输出 <b>29.31w</b>（首个体量实测）<br>
+    <b>2026-04-11/19</b> 收录讨论与对话；4/19 私聊原话「三十万字的资料」<br>
+    <b>2026-04-25</b> 《聊天记录切片散记》创建<br>
+    <b>2026-05-02 00:09</b> 📉 脚本输出 <b>32.86w</b><br>
+    <b>2026-05-16</b> 原话「34万字完整版」（豆包仅读前 46%）<br>
+    <b>2026-06-05</b> 收录 5/31–6/5 开学周聊天<br>
+    <b>2026-06-21</b> 原话「三十七万字」<br>
+    <b>2026-07-05</b> 《成员视频文字描述》创建<br>
+    <b>2026-07-11 01:06</b> 📉 脚本输出 <b>37.94w</b>（379,424 字符）；同日更名 SRAP<br>
+    <b>2026-07-16</b> 群内「39万字汇总」→「资料总字数破40万」；杂项文件夹建立（不计 D 级）<br>
+    <b>2026-07-18</b> 《粉丝焦虑多方对话》创建<br>
+    <b>2026-07-20 15:47</b> 原话「现在是四十五万字了」<br>
+    <b>2026-07-24/25</b> 《星球圈两条叙事》辩论；原话「这一个月增长了十五万字」<br>
+    <b>2026-07-27/28</b> 收录联赛群 + 主群聊天；文件夹重构（引入 [主][核][专][常]）；7/28 原话「超过60万字」<br>
+    <b>2026-07-29</b> SYUN 活动记录嵌入事件合集；原话「7/10–7/29 从35万到70万，几乎翻倍」<br>
+    <b>2026-07-31</b> 粉丝统计更新至 260731<br>
+    <b>2026-08-02</b> 收录 XF 历史<br>
+    <b>2026-08-07</b> 官方统计：751,732 有效字符 ≈ <b>75.17w</b>（23 文件）<br>
+    <b>2026-08-08/14</b> 授权银杏；新增 [档] 分类（不计 D 级）<br>
+    <b>2026-08-19</b> 实测：784,810 有效字符 ≈ <b>78.48w</b>（23 文件）<br>
+    <b>2026-08-21</b> 原话「这八十万字的文本」<br>
+    <b>2026-08-24</b> 事件合集 / 核文件批次扩写<br>
+    <b>2026-09-05</b> 收录 [码] git 提交记录（[档]，不计字数）<br>
+    <b>2026-09-12</b> 收录 9/12 与水益、银杏的对话（≈0.69w）<br>
+    <b>2026-09-19</b> 宣布暂停更新 SRAP 一个月（实际约两周）<br>
+    <b>2026-09-27</b> 原话「现在 110 万字」——与 D 级官方值冲突，存疑<br>
+    <b>2026-10-01</b> 新增《Acu 小群关于 Earth-2 的讨论记录合集》（≈2.69w，佐证）<br>
+    <b>2026-10-11</b> 官方统计：931,161 有效字符 ≈ <b>93.12w</b>（24 文件，SRAP261017A）<br>
+    <b>2026-10-17</b> 收录《2020–2022 星球圈早期事件切片》（≈4.05w）；还原 <b>99.86w</b><br>
+    <b>2026-10-24</b> 《星球阁历史β》移出存档；还原 <b>105.66w</b>；P 式分级上线<br>
+    <b>2026-10-31</b> 新增 [码] 子集；P 式分级优化完成；实测 <b>106.07w</b>（26 文件）<br>
+    <b>2026-11-01</b> 原话「前面的一百万字」（取整，对应 106.07w）<br>
+    <b>2026-11-07</b> 本次校准：补入 3/7、5/2、7/11 三个脚本实测点，修正 5 处逆序
+</div>
+
+<p class="note">
+口径：D 级 = [主][核][专][常] 四层有效字符之和（去除空白，官方 count_words 口径），[档] 杂项不参与。<br>
+实测点：3/7 29.31w、5/2 32.86w、7/11 37.94w（379,424）来自提问史中内嵌的 📉 脚本输出；8/7 751,732、8/19 784,810、10/11 931,161 为官方统计；10/31 1,060,739（主 148,420 + 核 277,626 + 专 351,293 + 常 283,400，26 文件）为逐文件求和。<br>
+还原点：10/17 = 931,161 + Acu 小群 26,921 + 早期事件切片 40,526；10/24 = 全层级 1,297,909 − [档] 241,348。<br>
+原话点一律按 D 级采信，作为 ±1–2w 的软约束；推测点按各文件创建/收录日期回推，并强制满足“单调不减”。<br>
+已剔除：9/27「110 万字」——若为 D 级则与 10/11 官方 93.12w 矛盾，暂作存疑，待原始快照复核。
+</p>
+
+<script>
+const hasChart = (typeof Chart !== 'undefined');
+if (hasChart && typeof ChartDataLabels !== 'undefined') Chart.register(ChartDataLabels);
+
+/* ========== D 级口径数据（主+核+专+常，单位：万字，全部为 D 级） ========== */
+// ★ 实测（脚本输出 / 官方统计 / 逐文件求和）
+const ACC = [
+    { x: '2025-04-20', y: 3.20,  lo: 3.20,  hi: 3.20,  t: 'meas', note: '纯官网 32,053 字（单文件，非全局）' },
+    { x: '2026-03-07', y: 29.31, lo: 29.31, hi: 29.31, t: 'meas', note: '📉 脚本输出 29.31 万字（会话0041 23:19）' },
+    { x: '2026-05-02', y: 32.86, lo: 32.86, hi: 32.86, t: 'meas', note: '📉 脚本输出 32.86 万字（会话0056 00:09）' },
+    { x: '2026-07-11', y: 37.94, lo: 37.94, hi: 37.94, t: 'meas', note: '📉 37.94 万字 / 379,424 字符（会话0078 01:06）' },
+    { x: '2026-08-07', y: 75.17, lo: 75.17, hi: 75.17, t: 'meas', note: '官方统计 751,732 有效字符 / 23 文件' },
+    { x: '2026-08-19', y: 78.48, lo: 78.48, hi: 78.48, t: 'meas', note: '784,810 有效字符 / 23 文件（快照求和）' },
+    { x: '2026-10-11', y: 93.12, lo: 93.12, hi: 93.12, t: 'meas', note: '官方统计 931,161 / 24 文件（SRAP261017A）' },
+    { x: '2026-10-31', y: 106.07, lo: 106.07, hi: 106.07, t: 'meas', note: '1,060,739 有效字符 / 26 文件（本次实测）' }
+];
+// ☆ 本人原话（一律按 D 级采信）
+const QUOTE = [
+    { x: '2026-04-19', y: 30.0,  lo: 29.5, hi: 30.5, t: 'quote', note: '私聊原话「三十万字的资料」（5/16 转述）' },
+    { x: '2026-05-16', y: 34.0,  lo: 33.0, hi: 35.0, t: 'quote', note: '原话「34万字完整版资料」；同期豆包仅读前46%' },
+    { x: '2026-06-21', y: 37.0,  lo: 36.5, hi: 37.5, t: 'quote', note: '原话「三十七万字」' },
+    { x: '2026-07-16', y: 40.0,  lo: 39.0, hi: 41.0, t: 'quote', note: '群内「39万字汇总」→「资料总字数破40万」' },
+    { x: '2026-07-20', y: 45.0,  lo: 44.0, hi: 46.0, t: 'quote', note: '原话「现在是四十五万字了」' },
+    { x: '2026-07-25', y: 53.0,  lo: 51.0, hi: 55.0, t: 'quote', note: '原话「这一个月增长了十五万字」反推' },
+    { x: '2026-07-28', y: 61.0,  lo: 60.0, hi: 62.0, t: 'quote', note: '原话「超过60万字」' },
+    { x: '2026-07-29', y: 70.0,  lo: 68.0, hi: 72.0, t: 'quote', note: '原话「7/10–7/29 从35万到70万，几乎翻倍」' },
+    { x: '2026-08-21', y: 80.0,  lo: 79.5, hi: 80.5, t: 'quote', note: '原话「这八十万字的文本」' },
+    { x: '2026-11-01', y: 106.0, lo: 100.0, hi: 106.07, t: 'quote', note: '原话「前面的一百万字」（取整）' }
+];
+// ▲ 口径还原（官方统计 ± 增量）
+const CALC = [
+    { x: '2026-10-17', y: 99.86,  lo: 99.86,  hi: 99.86,  t: 'calc', note: '931,161 + Acu小群 26,921 + 早期事件切片 40,526' },
+    { x: '2026-10-24', y: 105.66, lo: 105.66, hi: 105.66, t: 'calc', note: '全层级 1,297,909 − [档] 241,348' }
+];
+// ○ 推测插值（已按实测/原话单调约束修正）
+const INF = [
+    { x: '2024-04-03', y: 1.5,  lo: 0.5,  hi: 3.0,  note: '起点，当日规模未知（≤3.2w）' },
+    { x: '2025-07-08', y: 10.8, lo: 9.8,  hi: 11.8, note: '官网≈3.5 + 7/8聊天 6.3 + csv≈1' },
+    { x: '2025-11-08', y: 17.6, lo: 16.0, hi: 19.0, note: '+事件合集≈6.8' },
+    { x: '2026-01-10', y: 18.1, lo: 16.5, hi: 19.5, note: '+总结版≈0.5' },
+    { x: '2026-02-15', y: 22.5, lo: 21.0, hi: 24.0, note: '+2/15聊天 4.4' },
+    { x: '2026-02-16', y: 26.1, lo: 24.5, hi: 27.5, note: '+2/16聊天 3.6' },
+    { x: '2026-02-28', y: 27.7, lo: 26.0, hi: 29.0, note: '+2/28对话 1.5' },
+    { x: '2026-03-29', y: 29.6, lo: 29.3, hi: 30.3, note: '修正：原 28.7，低于 3/7 实测 29.31' },
+    { x: '2026-04-25', y: 31.5, lo: 30.5, hi: 32.5, note: '修正：原 32.6；4/19 原话 30w + 切片散记≈1.5' },
+    { x: '2026-06-05', y: 34.5, lo: 34.0, hi: 35.5, note: '修正：原 33.8，低于 5/16 原话 34w' },
+    { x: '2026-07-05', y: 37.5, lo: 36.8, hi: 38.2, note: '+视频文字描述≈1.4' },
+    { x: '2026-07-18', y: 41.9, lo: 40.5, hi: 43.5, note: '+7/16聊天≈1.9' },
+    { x: '2026-07-24', y: 51.0, lo: 49.0, hi: 53.0, note: '+学术氛围/昴星阁/两条叙事批次' },
+    { x: '2026-07-27', y: 58.5, lo: 56.5, hi: 60.5, note: '+联赛群 2.2 + 主群晚 3.7' },
+    { x: '2026-08-02', y: 70.6, lo: 69.0, hi: 72.0, note: '修正：原 65.3 与 7/29 的 70w 逆序' },
+    { x: '2026-08-05', y: 73.0, lo: 71.5, hi: 74.5, note: '修正：原 70.4；接 8/7 官方 75.17' },
+    { x: '2026-08-24', y: 81.0, lo: 79.5, hi: 82.5, note: '8/24 批次修订 + 事件合集/核文件扩写' },
+    { x: '2026-09-12', y: 84.0, lo: 82.0, hi: 86.0, note: '+9/12 对话 0.7' },
+    { x: '2026-10-01', y: 88.5, lo: 86.5, hi: 90.5, note: '+Acu小群 2.7（佐证，后并入 [专]）' },
+    { x: '2026-10-05', y: 91.0, lo: 89.0, hi: 93.0, note: '事件合集 / 主文件 / 核文件扩写' }
+];
+// 旧版图表数据（原图，存疑）
+const ORIG = [
+    { x: '2024-04-03', y: 3.2 }, { x: '2025-07-08', y: 4.5 }, { x: '2025-07-09', y: 5.0 },
+    { x: '2025-09-13', y: 6.2 }, { x: '2025-11-08', y: 8.0 }, { x: '2026-01-10', y: 10.0 },
+    { x: '2026-02-10', y: 11.0 }, { x: '2026-02-14', y: 12.0 }, { x: '2026-02-28', y: 13.5 },
+    { x: '2026-04-11', y: 16.0 }, { x: '2026-04-19', y: 18.0 }, { x: '2026-05-31', y: 22.0 },
+    { x: '2026-06-20', y: 24.0 }, { x: '2026-07-05', y: 26.0 }, { x: '2026-07-11', y: 31.0 },
+    { x: '2026-07-16', y: 40.0 }, { x: '2026-07-20', y: 44.0 }, { x: '2026-07-28', y: 50.0 },
+    { x: '2026-08-02', y: 56.0 }, { x: '2026-08-08', y: 62.0 }, { x: '2026-08-14', y: 78.5 },
+    { x: '2026-08-19', y: 82.0 }
+];
+
+const ALL = [...ACC, ...QUOTE, ...CALC, ...INF]
+    .map(p => ({ x: p.x, y: p.y, note: p.note }))
+    .sort((a, b) => new Date(a.x) - new Date(b.x));
+const bandPts = [...ACC, ...QUOTE, ...CALC, ...INF].sort((a, b) => new Date(a.x) - new Date(b.x));
+const upper = bandPts.map(p => ({ x: p.x, y: p.hi }));
+const lower = bandPts.map(p => ({ x: p.x, y: p.lo }));
+
+const tooltipEl = document.createElement('div');
+tooltipEl.style.cssText = 'position:absolute;pointer-events:none;background:rgba(20,20,20,.93);color:#eee;padding:8px 11px;border-radius:6px;font-size:12px;line-height:1.75;max-width:460px;z-index:50;opacity:0;transition:opacity .15s;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:normal;';
+document.querySelector('.chart-box').appendChild(tooltipEl);
+
+const DS_ORDER = [4, 5, 6, 7, 2, 3];
+
+if (hasChart) new Chart(document.getElementById('chart').getContext('2d'), {
+    type: 'line',
+    data: {
+        datasets: [
+            { data: upper, borderWidth: 0, pointRadius: 0, fill: false, borderColor: 'transparent', datalabels: { display: false } },
+            { label: '推测区间（±）', data: lower, borderWidth: 0, pointRadius: 0, fill: '-1', backgroundColor: 'rgba(69,117,200,0.09)', borderColor: 'transparent', pointBackgroundColor: 'rgba(69,117,200,0.35)', pointBorderColor: 'rgba(69,117,200,0.35)', datalabels: { display: false } },
+            { label: '推测/拼接曲线', data: ALL, borderColor: '#5a7ab8', borderWidth: 2, borderDash: [6, 4], pointRadius: 0, fill: false, tension: 0.2, datalabels: { display: false } },
+            { label: '旧版数据（存疑）', data: ORIG, borderColor: '#c9c9c9', borderWidth: 1.5, borderDash: [2, 3], pointRadius: 2.5, pointBackgroundColor: 'rgba(201,201,201,0.25)', pointBorderColor: '#c9c9c9', fill: false, hidden: true, datalabels: { display: false } },
+            { label: '★ 脚本/官方实测', data: ACC.map(a => ({ x: a.x, y: a.y, note: a.note })), showLine: false, pointStyle: 'star', pointRadius: 7.5, pointBackgroundColor: '#d32f2f', pointBorderColor: '#fff', pointBorderWidth: 1.5,
+              datalabels: { display: true, color: '#d32f2f', font: { size: 10.5, weight: '700' }, textStrokeColor: '#fff', textStrokeWidth: 4, clamp: true,
+                            anchor: 'center',
+                            align: c => ['top','top','bottom','left','left','right','left','right'][c.dataIndex] || 'top',
+                            offset: c => [10,10,12,16,18,18,16,18][c.dataIndex] || 12,
+                            formatter: v => v.y + 'w' } },
+            { label: '☆ 本人原话（D级）', data: QUOTE.map(a => ({ x: a.x, y: a.y, note: a.note })), showLine: false, pointStyle: 'star', pointRadius: 6.5, pointBackgroundColor: '#e65100', pointBorderColor: '#fff', pointBorderWidth: 1.5,
+              datalabels: { display: c => [4, 7].includes(c.dataIndex), color: '#e65100', font: { size: 10.5, weight: '700' }, textStrokeColor: '#fff', textStrokeWidth: 4, clamp: true,
+                            anchor: 'center', align: 'left', offset: 16,
+                            formatter: v => v.y + 'w' } },
+            { label: '▲ 口径还原', data: CALC.map(a => ({ x: a.x, y: a.y, note: a.note })), showLine: false, pointStyle: 'triangle', pointRadius: 6.5, pointBackgroundColor: '#6a1b9a', pointBorderColor: '#fff', pointBorderWidth: 1.5,
+              datalabels: { display: c => c.dataIndex === 0, color: '#6a1b9a', font: { size: 10.5, weight: '700' }, textStrokeColor: '#fff', textStrokeWidth: 4, clamp: true,
+                            anchor: 'center', align: 'left', offset: 16,
+                            formatter: v => v.y + 'w' } },
+            { label: '○ 推测插值', data: INF.map(i => ({ x: i.x, y: i.y, note: i.note })), showLine: false, pointStyle: 'circle', pointRadius: 4, pointBackgroundColor: '#fff', pointBorderColor: '#5a7ab8', pointBorderWidth: 1.8,
+              datalabels: { display: false } }
+        ]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'nearest', intersect: false },
+        layout: { padding: { top: 26, right: 52, bottom: 10 } },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, boxWidth: 8, font: { size: 11.5 }, padding: 14, filter: (item) => item.datasetIndex !== 0 }
+            },
+            tooltip: {
+                mode: 'nearest', intersect: false,
+                external: (context) => {
+                    const { chart, tooltip } = context;
+                    if (!tooltip.dataPoints || !tooltip.dataPoints.length) { tooltipEl.style.opacity = '0'; return; }
+                    const anchor = tooltip.dataPoints[0];
+                    const aDs = chart.data.datasets[anchor.datasetIndex];
+                    const raw = (aDs && aDs.data[anchor.index]) || {};
+                    const dateStr = raw.x || '';
+                    if (!dateStr) { tooltipEl.style.opacity = '0'; return; }
+                    let html = `<div style="font-weight:700;color:#fff;margin-bottom:5px;">📅 ${dateStr}</div>`;
+                    let count = 0;
+                    DS_ORDER.forEach(di => {
+                        const ds = chart.data.datasets[di];
+                        if (!ds || ds.hidden) return;
+                        ds.data.forEach(p => {
+                            if (!p || p.x !== dateStr) return;
+                            count++;
+                            html += `<div style="display:flex;gap:6px;align-items:baseline;">` +
+                                `<span style="flex:0 0 auto;color:#ccc;white-space:nowrap;">${ds.label}</span>` +
+                                `<span style="flex:0 0 auto;font-weight:700;color:#fff;white-space:nowrap;">${p.y}w</span>` +
+                                (p.note ? `<span style="color:#b9c4d0;">｜ ${p.note}</span>` : '') +
+                                `</div>`;
+                        });
+                    });
+                    if (!count) { tooltipEl.style.opacity = '0'; return; }
+                    tooltipEl.innerHTML = html;
+                    const canvasRect = chart.canvas.getBoundingClientRect();
+                    const boxRect = chart.canvas.parentNode.getBoundingClientRect();
+                    const ox = canvasRect.left - boxRect.left;
+                    const oy = canvasRect.top - boxRect.top;
+                    let left = ox + tooltip.caretX + 14;
+                    let top = oy + tooltip.caretY + 14;
+                    const tw = tooltipEl.offsetWidth, th = tooltipEl.offsetHeight;
+                    if (left + tw > boxRect.width - 4) left = ox + tooltip.caretX - tw - 14;
+                    if (top + th > boxRect.height - 4) top = oy + tooltip.caretY - th - 14;
+                    tooltipEl.style.left = left + 'px';
+                    tooltipEl.style.top = top + 'px';
+                    tooltipEl.style.opacity = '1';
+                }
+            }
+        },
+        scales: {
+            x: {
+                type: 'time', min: '2024-01-01', max: '2026-12-15',
+                time: { unit: 'month', displayFormats: { month: 'yyyy-MM' }, tooltipFormat: 'yyyy-MM-dd' },
+                ticks: { font: { size: 10 }, color: '#444', maxRotation: 30, autoSkip: true, maxTicksLimit: 18 },
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true, suggestedMax: 115,
+                ticks: { font: { size: 10 }, color: '#444', stepSize: 10, callback: v => v + 'w' },
+                grid: { color: '#e8e8ec', drawTicks: false }
+            }
+        }
+    }
+})
+else {
+    document.querySelector('.chart-box').innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#999;font-size:13px;line-height:1.9;text-align:center;">⚠️ 图表库 Chart.js（CDN）未能加载，请联网后刷新页面。<br>下方「节点明细」与「时间线」不受影响。</div>';
+}
+
+const origMap = {};
+ORIG.forEach(o => { origMap[o.x] = o.y; });
+const origOnly = ['2024-04-03','2025-07-08','2025-07-09','2025-09-13','2025-11-08','2026-01-10','2026-02-10','2026-02-14','2026-02-28','2026-04-11','2026-04-19','2026-05-31','2026-06-20','2026-07-05','2026-07-11','2026-07-16','2026-07-20','2026-07-28','2026-08-02','2026-08-08','2026-08-14','2026-08-19'];
+const rows = [];
+ACC.forEach(a => rows.push({ d: a.x, v: a.y, o: (origMap[a.x] ?? '—'), t: a.t, note: a.note }));
+QUOTE.forEach(a => rows.push({ d: a.x, v: a.y, o: (origMap[a.x] ?? '—'), t: a.t, note: a.note }));
+CALC.forEach(a => rows.push({ d: a.x, v: a.y, o: (origMap[a.x] ?? '—'), t: a.t, note: a.note }));
+INF.forEach(i => rows.push({ d: i.x, v: i.y, o: (origMap[i.x] ?? '—'), t: 'inf', note: i.note }));
+origOnly.forEach(d => {
+    const has = rows.some(r => r.d === d);
+    if (!has) rows.push({ d: d, v: '—', o: origMap[d], t: 'none', note: '旧图节点，无出处' });
+});
+rows.sort((a, b) => new Date(a.d) - new Date(b.d));
+
+const typeTxt = { meas: '★实测', quote: '☆原话', calc: '▲还原', inf: '○推测', none: '✕无据' };
+const tbody = document.getElementById('tbody');
+rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.d}</td><td class="num"><b>${r.v}</b></td><td class="num" style="color:#aaa">${r.o}</td>` +
+        `<td>${typeTxt[r.t]}</td><td style="color:#888">${r.note}</td>`;
+    tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

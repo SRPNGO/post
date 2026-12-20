@@ -1,0 +1,6760 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>星球阁 · 力导向知识图谱</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #0a0e14;
+        font-family: "Microsoft YaHei", "苹方", "PingFang SC", sans-serif;
+      }
+      .node {
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .node text {
+        font-size: 10px;
+        fill: #e6edf3;
+        pointer-events: none;
+        text-shadow: 0 0 4px #0a0e14;
+        font-weight: 400;
+      }
+      .link {
+        stroke: #30363d;
+        stroke-opacity: 0.5;
+        cursor: pointer;
+        transition:
+          stroke-opacity 0.2s,
+          stroke-width 0.2s;
+      }
+      .link:hover {
+        stroke: #58a6ff !important;
+        stroke-opacity: 1 !important;
+      }
+      .tooltip {
+        position: absolute;
+        padding: 8px 12px;
+        background: rgba(13, 17, 23, 0.92);
+        color: #e6edf3;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        font-size: 12px;
+        pointer-events: none;
+        opacity: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        max-width: 220px;
+        line-height: 1.4;
+      }
+      .legend {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(13, 17, 23, 0.8);
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid #30363d;
+        color: #8b949e;
+        font-size: 11px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 90vw;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+    </style>
+  <meta name="description" content="以力导向图呈现星球阁人物、组织与事件关系的交互式知识图谱。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+  <body>
+    <div class="tooltip" id="tooltip"></div>
+    <div class="legend" id="legend"></div>
+    <script>
+      // ==================== 把修好的 JSON 粘贴到这里 ====================
+      const data = {
+  "nodes": [
+    {
+      "id": "srpn",
+      "label": "星球阁",
+      "type": "组织",
+      "weight": 10,
+      "layer": 1
+    },
+    {
+      "id": "nsakrty",
+      "label": "Nsakrty",
+      "type": "人物",
+      "weight": 10,
+      "layer": 1
+    },
+    {
+      "id": "shuiyi",
+      "label": "水益",
+      "type": "人物",
+      "weight": 9,
+      "layer": 1
+    },
+    {
+      "id": "maugfy",
+      "label": "Maugfy",
+      "type": "人物",
+      "weight": 8,
+      "layer": 1
+    },
+    {
+      "id": "acubens_a",
+      "label": "AcuBens-A",
+      "type": "人物",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "earth2",
+      "label": "Earth-2",
+      "type": "人物",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "tianbai",
+      "label": "Sw天白",
+      "type": "人物",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "jiguang",
+      "label": "极光",
+      "type": "人物",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "qingcai",
+      "label": "青菜",
+      "type": "人物",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "srpn_main_group",
+      "label": "星球阁主群",
+      "type": "部门",
+      "weight": 8,
+      "layer": 1
+    },
+    {
+      "id": "srpn_website",
+      "label": "SRPN官网",
+      "type": "文档",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "xingqiujiazu",
+      "label": "星球家族",
+      "type": "组织",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "xingqiujuan",
+      "label": "星球圈",
+      "type": "概念",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "zhuanxing_yundong",
+      "label": "转型运动",
+      "type": "事件",
+      "weight": 8,
+      "layer": 1
+    },
+    {
+      "id": "yin_xing",
+      "label": "银杏",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "shisuyi",
+      "label": "室宿一",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "shayu",
+      "label": "鲨鱼",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "cnsa_hliva",
+      "label": "CNSA(Hliva)",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "xinzhihuixing",
+      "label": "新智彗星",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "xingling",
+      "label": "星零",
+      "type": "人物",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "xinzhi_event",
+      "label": "新智彗星事件",
+      "type": "事件",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "lesh_event",
+      "label": "LESH事件",
+      "type": "事件",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "zhongzixing_event",
+      "label": "中子星事件",
+      "type": "事件",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "kepujun_event",
+      "label": "科普君事件",
+      "type": "事件",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "sansi_event",
+      "label": "四三〇封号事件",
+      "type": "事件",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "ba_yishi_event",
+      "label": "8·10事件",
+      "type": "事件",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "fengqun_2026",
+      "label": "主群被封事件(2026.02)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "goutoujun_event",
+      "label": "狗头君花粉事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "xuelei_event",
+      "label": "血泪事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "syun",
+      "label": "SYUN",
+      "type": "组织",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "bstn",
+      "label": "BSTN",
+      "type": "组织",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "guangqige",
+      "label": "光启阁",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "junwuge",
+      "label": "军武阁",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "xingliange",
+      "label": "星联阁",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "chouxiangkepu",
+      "label": "抽象科普",
+      "type": "概念",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "xuekeranjian",
+      "label": "学科燃剪",
+      "type": "概念",
+      "weight": 7,
+      "layer": 2
+    },
+    {
+      "id": "hengxing_shengming",
+      "label": "恒星生命历程视频",
+      "type": "概念",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "srpn_tiaoli",
+      "label": "星球阁条例",
+      "type": "文档",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "shijuan_zhidu",
+      "label": "试卷审核制度",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "erqun_zhidu",
+      "label": "二群制度",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "gezhu_jiaojie",
+      "label": "阁主交接(2025.09)",
+      "type": "事件",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "guanliyuan_chouqian",
+      "label": "管理员抽签",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "ai_fenxi_xiangmu",
+      "label": "星球阁存档计划（SRAP）",
+      "type": "项目",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "xingqiudonghuaquan",
+      "label": "快手星球动画圈",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "douyin_platform",
+      "label": "抖音平台",
+      "type": "地点",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "bilibili_platform",
+      "label": "B站平台",
+      "type": "地点",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "kuaishou_platform",
+      "label": "快手平台",
+      "type": "地点",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "fensi_tongji",
+      "label": "粉丝统计系统",
+      "type": "项目",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "kezhang_event",
+      "label": "科学商所长事件",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "dogepro_event",
+      "label": "Dogepro事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "huazhi_shengji",
+      "label": "星球圈画质升级运动",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "zhongzixing",
+      "label": "中子星",
+      "type": "人物",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "kepujun",
+      "label": "科普君",
+      "type": "人物",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "kexueshang",
+      "label": "科学商所长",
+      "type": "人物",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "goutoujun",
+      "label": "狗头君花粉",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "earth1",
+      "label": "Earth-1",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "shilang",
+      "label": "石浪",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "haidao",
+      "label": "海稻",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "mr_liu",
+      "label": "Mr.Liu",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "baijiu",
+      "label": "佰玖",
+      "type": "人物",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "yutu",
+      "label": "鱼土",
+      "type": "人物",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "zhang",
+      "label": "Zhang",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xf",
+      "label": "XF(依托XF)",
+      "type": "人物",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "haishaner",
+      "label": "海山二",
+      "type": "人物",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "lan09aa",
+      "label": "Lan09Aa",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "migai",
+      "label": "米盖",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "tiancangwu",
+      "label": "天仓五",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "saiph2",
+      "label": "Saiph-2参宿六",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "r136a3",
+      "label": "一只R136a3",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "dunpaizuo_uy",
+      "label": "盾牌座UY",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "beihesan",
+      "label": "北河三",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "shengsusi",
+      "label": "参宿四",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "baisheng",
+      "label": "白笙",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "gainimide",
+      "label": "盖尼米德srpn",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yituoshayu",
+      "label": "依托鲨鱼",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xiaobeijun",
+      "label": "小北菌",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "laoze486",
+      "label": "老泽486",
+      "type": "人物",
+      "weight": 2,
+      "layer": 3
+    },
+    {
+      "id": "beishate",
+      "label": "北沙特",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "gushenxing",
+      "label": "谷神星",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "qn",
+      "label": "qn(蜻延)",
+      "type": "人物",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "zuijiagezi",
+      "label": "最佳鸽子",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "earth5",
+      "label": "Earth-5",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "wbk",
+      "label": "WBK",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "hongzhenhua",
+      "label": "红针花",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "mingwo",
+      "label": "明沃",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "lanmei",
+      "label": "蓝莓",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xuelei",
+      "label": "血泪",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "jiu_alpha",
+      "label": "9'alpha",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "shiyi",
+      "label": "失忆",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "lengfeng",
+      "label": "冷风",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "taoshisi",
+      "label": "桃十四",
+      "type": "人物",
+      "weight": 2,
+      "layer": 3
+    },
+    {
+      "id": "guanfang_zhanghao",
+      "label": "星球阁官方账号",
+      "type": "部门",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingchenge",
+      "label": "星辰阁(SRDC)",
+      "type": "组织",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xingqiuguancha",
+      "label": "星球观测(SRON)",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingqiubiancheng",
+      "label": "星球编程(SRPG)",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingqiuhuaxue",
+      "label": "星球化学(SRCY)",
+      "type": "组织",
+      "weight": 2,
+      "layer": 3
+    },
+    {
+      "id": "xingqiudili",
+      "label": "星球地理(SRPG)",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "s9sns_event",
+      "label": "S9SNS事件",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "shuiwuheyue",
+      "label": "水武合约",
+      "type": "文档",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xingshuige",
+      "label": "星水阁(SWPN)",
+      "type": "组织",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xinghuoge",
+      "label": "星火阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingyuge",
+      "label": "星宇阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "tongmenghui",
+      "label": "同盟会",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "feiguanfang_wendang",
+      "label": "星球阁非官方文档汇总站",
+      "type": "项目",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "shijuan_shengchengqi",
+      "label": "试卷生成器",
+      "type": "项目",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "chengyuan_jianceqi",
+      "label": "成员检测器",
+      "type": "项目",
+      "weight": 2,
+      "layer": 3
+    },
+    {
+      "id": "golden_age_2022",
+      "label": "2022黄金时代",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "huaiyi_event",
+      "label": "怀壹事件",
+      "type": "事件",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "shiwuge_lianjun",
+      "label": "十五阁联军",
+      "type": "组织",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "tianbangge",
+      "label": "天棓阁",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "srpn_logo",
+      "label": "星球阁Logo",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "huihua_shouze",
+      "label": "星球圈绘画守则",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "qinglang_xingdong",
+      "label": "清朗行动",
+      "type": "事件",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "neiwai_fenceng",
+      "label": "内外分层结构",
+      "type": "概念",
+      "weight": 4,
+      "layer": 4
+    },
+    {
+      "id": "fulan_weiji",
+      "label": "腐化危机",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "heidong_weiji",
+      "label": "黑洞危机",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xingqiugezhili",
+      "label": "星球阁之力",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "yituoshayu_geng",
+      "label": "「依托鲨鱼」梗",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "furry_painting",
+      "label": "福瑞绘画",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "manim_desmos",
+      "label": "Manim/Desmos工具",
+      "type": "概念",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "mc_city",
+      "label": "MC建城项目",
+      "type": "项目",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "zhongkao_chafen",
+      "label": "中考查分焦虑",
+      "type": "事件",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "changjun_school",
+      "label": "长郡中学",
+      "type": "地点",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "diyigaojizhongxue",
+      "label": "第一高级中学",
+      "type": "地点",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "guanggao_zhuanxing",
+      "label": "3D星球视频转型尝试",
+      "type": "事件",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "shuihu",
+      "label": "水货",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "jceair",
+      "label": "AXTLK(Jceair)",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "tiantijun",
+      "label": "天体君",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "tuxingmech",
+      "label": "土星MECH",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "shouqiangxing",
+      "label": "手枪星",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "jiuxue",
+      "label": "玖雪",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "jingguang_caixing",
+      "label": "极光和彩星",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "chuanshuo_naishuaiwang",
+      "label": "传奇耐摔王",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "zheshijiang",
+      "label": "散热片〇〇大王赭石酱",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "hades",
+      "label": "冥王星Hades",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "hongzao",
+      "label": "红枣",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "qingye",
+      "label": "清野",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "srpn_2nd_group",
+      "label": "星球阁二群",
+      "type": "部门",
+      "weight": 4,
+      "layer": 4
+    },
+    {
+      "id": "gaoceng_fenlie",
+      "label": "2025年高层分裂",
+      "type": "事件",
+      "weight": 6,
+      "layer": 4
+    },
+    {
+      "id": "dierci_kepujun",
+      "label": "第二次科普君事件",
+      "type": "事件",
+      "weight": 5,
+      "layer": 4
+    },
+    {
+      "id": "sdfs",
+      "label": "SDFS",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "shixiaokeng",
+      "label": "史小坑",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "ruiguang",
+      "label": "瑞光",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "nanhesana",
+      "label": "南河三A",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "beiluoshimen",
+      "label": "北落师门",
+      "type": "人物",
+      "weight": 1,
+      "layer": 4
+    },
+    {
+      "id": "terra10",
+      "label": "Terra-10",
+      "type": "人物",
+      "weight": 1,
+      "layer": 4
+    },
+    {
+      "id": "hecatebolus",
+      "label": "Hecatebolus",
+      "type": "人物",
+      "weight": 1,
+      "layer": 4
+    },
+    {
+      "id": "huoyangxi",
+      "label": "火洋系(火南)",
+      "type": "人物",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "mg",
+      "label": "MG",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xinsuer",
+      "label": "心宿二",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "shenxuyi",
+      "label": "参宿一",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "baizhima",
+      "label": "白芝麻",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "diqiujun",
+      "label": "地球君",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "atpx",
+      "label": "Atpx",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "aifeng",
+      "label": "艾风",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xunlei_xqdhhua",
+      "label": "迅雷星球动画",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "fengkuang_deyuzhou",
+      "label": "疯狂的宇宙",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yaoguang",
+      "label": "摇光",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "dingge",
+      "label": "丁哥",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "muqiu",
+      "label": "暮秋",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "ayu",
+      "label": "阿鱼",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "acan",
+      "label": "阿参(阿参BR)",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "huaiyi",
+      "label": "怀壹",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "dahaiwang",
+      "label": "大海王星球",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "changming",
+      "label": "长命十岁",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "daq",
+      "label": "大Q(屑行星)",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "jiangxindili",
+      "label": "匠心地理",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "klinger",
+      "label": "Klinger",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "biyuehu",
+      "label": "碧月狐",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "dogepro",
+      "label": "Dogepro",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "dogepro_dajia",
+      "label": "Dogepro首席打假员",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "dayan_cangying",
+      "label": "大眼苍蝇",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "yueqiu_chan_naiji",
+      "label": "月球产奶记",
+      "type": "概念",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "huazhi_qishi",
+      "label": "画质歧视",
+      "type": "概念",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "goutouquan",
+      "label": "狗头圈",
+      "type": "概念",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "bolanqiuquan",
+      "label": "波兰球圈",
+      "type": "概念",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "kongchengji",
+      "label": "空城计(迁移计划)",
+      "type": "概念",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "jiapanbian",
+      "label": "假叛变战术",
+      "type": "概念",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "dichuang_weiji",
+      "label": "低创危机",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "fensi_jueding_huayuquan",
+      "label": "粉丝决定话语权",
+      "type": "概念",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "sucai_tongzhihua",
+      "label": "视频同质化",
+      "type": "概念",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingqiudonghua_ruqin",
+      "label": "星球动画入侵抖音",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "bolanqiuxing_SRPB",
+      "label": "波兰星球(SRPB)",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xingqiulike_SRMP",
+      "label": "星球理科(SRMP)",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "shishuge_SRPH",
+      "label": "史书阁(SRPH)",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "ziweige",
+      "label": "自卫阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "xingguangge_SLPN",
+      "label": "星光阁(SLPN)",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "dongxingchen",
+      "label": "东星辰联邦",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xixingchen",
+      "label": "西星辰联邦",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "yuhuojun",
+      "label": "宇火军",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "fankangjun",
+      "label": "反抗军",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xinggongge",
+      "label": "星共阁",
+      "type": "组织",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "hongzhenhua_event",
+      "label": "红针花事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "lianwu_war",
+      "label": "联武战争",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "xinglian_neizhan",
+      "label": "星联阁内战(星联事件)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "xingchenge_fenlie",
+      "label": "星辰阁分裂事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "ziweige_daji",
+      "label": "自卫阁打击事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xin_xingqiujiazu",
+      "label": "新星球家族建立",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "sanqun_beifeng_2024",
+      "label": "第三次主群封群(2024.05)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "yierer_event",
+      "label": "1·22批斗E2事件",
+      "type": "事件",
+      "weight": 6,
+      "layer": 3
+    },
+    {
+      "id": "diyici_kepujun",
+      "label": "第一次科普君事件",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "kepujun_fenghao",
+      "label": "科普君封号(2024)",
+      "type": "事件",
+      "weight": 4,
+      "layer": 4
+    },
+    {
+      "id": "banyuebao",
+      "label": "半月报(SRPN非官方)",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "srpn_weiji_video",
+      "label": "SRPN危机视频",
+      "type": "文档",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "juemi_ziliaoku",
+      "label": "绝密资料库",
+      "type": "文档",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "earth2_website",
+      "label": "Earth-2个人网站",
+      "type": "文档",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "maugfy_website",
+      "label": "Maugfy个人网站",
+      "type": "文档",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "shui_xunhuan_video",
+      "label": "《水循环》视频",
+      "type": "文档",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "haian_dimao_video",
+      "label": "《海岸地貌》视频",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "baoli_zhixie_video",
+      "label": "《暴力制氧》视频",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "sanjiao_hengbian_video",
+      "label": "《三角恒等变换》视频",
+      "type": "文档",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "jiangxindili_event",
+      "label": "匠心地理争议",
+      "type": "事件",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "gaocengqun_jiesan",
+      "label": "高层群解散(2025.09)",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "diqiu_jun_guangqi",
+      "label": "地球君(光启阁)",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "snapchat",
+      "label": "星球圈低俗化",
+      "type": "概念",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xingqiudili_bei",
+      "label": "星球地理杯",
+      "type": "事件",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "wenyanwen_bianzhuan",
+      "label": "文言文史书编撰",
+      "type": "项目",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "ezhao_daguimo_hunluan",
+      "label": "2024星球圈大规模混乱",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "shiwuge_war",
+      "label": "十五阁战争",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "rho_cassiopeiae",
+      "label": "Rho Cassiopeiae",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "huonan",
+      "label": "火南",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "gewang_youxijun",
+      "label": "鸽王游戏君",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xiaohuihui",
+      "label": "小灰灰",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "xiaowei",
+      "label": "小微",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "kaiyang_beidouliu",
+      "label": "开阳·北斗六",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yituo_xiaoyun",
+      "label": "XY—依托晓云·SRPN",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "tangchao_historyball",
+      "label": "唐朝History_Ball",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "nsakrty_disband_return",
+      "label": "Nsakrty解散又回归(2020.05)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "acsrpn_initiative",
+      "label": "ACSRPN进军学术天文(2023.01)",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "bzhan_conflict_2022",
+      "label": "B站天文圈冲突(2022.12)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "first_million_video_striked",
+      "label": "首个百万赞视频被举报下架",
+      "type": "事件",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "xingling_account_deleted",
+      "label": "星零注销12.7万粉账号(2020)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "juemi_leak_conflict",
+      "label": "绝密资料外传风波(2026.02.24)",
+      "type": "事件",
+      "weight": 5,
+      "layer": 3
+    },
+    {
+      "id": "spaceengine_tool",
+      "label": "SpaceEngine(宇宙模拟软件)",
+      "type": "概念",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "chaoxi_zhengyi",
+      "label": "抄袭争议",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "shenheyuan_role",
+      "label": "审核员",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "gaocengqun",
+      "label": "星球阁高层群",
+      "type": "部门",
+      "weight": 6,
+      "layer": 2
+    },
+    {
+      "id": "xingzhisi",
+      "label": "星知司(229集团)",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "gj229",
+      "label": "格利泽229(GJ229)",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "hxyxl",
+      "label": "_hxyxl_(术语发明者)",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yingjing_taohua",
+      "label": "樱井桃华",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "maosu",
+      "label": "昴宿(两只可爱的小昴宿)",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yanhuoer",
+      "label": "焰火二(原昴宿二)",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "tangchuming",
+      "label": "躺出名(结标淡希)",
+      "type": "人物",
+      "weight": 4,
+      "layer": 3
+    },
+    {
+      "id": "suchenai",
+      "label": "苏尘埃",
+      "type": "人物",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "yajwangyuansi",
+      "label": "雅王院司",
+      "type": "组织",
+      "weight": 3,
+      "layer": 3
+    },
+    {
+      "id": "hai_he",
+      "label": "氦He-DarkBlade",
+      "type": "人物",
+      "weight": 2,
+      "layer": 4
+    },
+    {
+      "id": "flowey",
+      "label": "flowey(弗洛威)",
+      "type": "人物",
+      "weight": 3,
+      "layer": 4
+    },
+    {
+      "id": "srpn_wiki",
+      "label": "星球阁wiki",
+      "type": "项目",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "昴星阁",
+      "label": "昴星阁",
+      "type": "组织",
+      "weight": 7,
+      "layer": 1
+    },
+    {
+      "id": "星冰阁",
+      "label": "星冰阁",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星耀阁",
+      "label": "星耀阁",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星金阁",
+      "label": "星金阁",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁官网",
+      "label": "星联阁官网",
+      "type": "文档",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁准则条例",
+      "label": "星联阁准则条例",
+      "type": "文档",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星联阁最高层议会",
+      "label": "星联阁最高层议会",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星联阁货币制度",
+      "label": "星联阁货币制度",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁军事事务司星元府",
+      "label": "星联阁军事事务司星元府",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星联阁议会",
+      "label": "星联阁议会",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁五大加盟组织",
+      "label": "星联阁五大加盟组织",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星联阁中央主群",
+      "label": "星联阁中央主群",
+      "type": "部门",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁高层",
+      "label": "星联阁高层",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星联阁系组织谱系",
+      "label": "星联阁系组织谱系",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星联阁数据库网站",
+      "label": "星联阁数据库网站",
+      "type": "文档",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "格利泽星团",
+      "label": "格利泽星团",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "前沿社",
+      "label": "前沿社",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "正弦社",
+      "label": "正弦社",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星尘阁",
+      "label": "星尘阁",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "波江阁",
+      "label": "波江阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "矮星阁",
+      "label": "矮星阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星体阁",
+      "label": "星体阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星砚阁",
+      "label": "星砚阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "青星阁",
+      "label": "青星阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星神阁",
+      "label": "星神阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星漩阁",
+      "label": "星漩阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "奇宇阁",
+      "label": "奇宇阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "联动计划组织",
+      "label": "联动计划组织",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星安共和联盟",
+      "label": "星安共和联盟",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "五行联盟",
+      "label": "五行联盟",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "G7集团",
+      "label": "G7集团",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "阁联",
+      "label": "阁联",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "ACSRPN",
+      "label": "ACSRPN",
+      "type": "组织",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "卫星阁",
+      "label": "卫星阁",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "昴宿五基地",
+      "label": "昴宿五基地",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "昴宿六基地",
+      "label": "昴宿六基地",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "参宿三基地",
+      "label": "参宿三基地",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "昴宿二基地",
+      "label": "昴宿二基地",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "V2TY",
+      "label": "V2TY",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "最高战斗指挥小组",
+      "label": "最高战斗指挥小组",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "前治社",
+      "label": "前治社",
+      "type": "组织",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "SRCC",
+      "label": "SRCC",
+      "type": "组织",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "91Sun",
+      "label": "91Sun",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "轩辕十四",
+      "label": "轩辕十四",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "473w人",
+      "label": "473w人",
+      "type": "人物",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "爱喝硫酸的Venus-2",
+      "label": "爱喝硫酸的Venus-2",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "R136A1",
+      "label": "R136A1",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "依托B型恒星",
+      "label": "依托B型恒星",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "幻境界",
+      "label": "幻境界",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "洛雨稠",
+      "label": "洛雨稠",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "鸟神星",
+      "label": "鸟神星",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星尘一",
+      "label": "星尘一",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "魔方",
+      "label": "魔方",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "石榴",
+      "label": "石榴",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "甜瓜",
+      "label": "甜瓜",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "右旗四",
+      "label": "右旗四",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "饼干",
+      "label": "饼干",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "歪嘴斜眼",
+      "label": "歪嘴斜眼",
+      "type": "人物",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "快手反星球圈事件",
+      "label": "快手反星球圈事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球圈大革命",
+      "label": "星球圈大革命",
+      "type": "事件",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "昴宿二叛阁事件",
+      "label": "昴宿二叛阁事件",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "昴宿二宣言",
+      "label": "昴宿二宣言",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "天宿叛阁事件",
+      "label": "天宿叛阁事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "721星系团事件",
+      "label": "721星系团事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "行星阁事件",
+      "label": "行星阁事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "三阁联合对共行动",
+      "label": "三阁联合对共行动",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "814大批斗",
+      "label": "814大批斗",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "昴星阁群封禁事件",
+      "label": "昴星阁群封禁事件",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "昴星阁新成员涌入事件",
+      "label": "昴星阁新成员涌入事件",
+      "type": "事件",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "尘蔚事件",
+      "label": "尘蔚事件",
+      "type": "事件",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "2026星球圈新作者涌入现象",
+      "label": "2026星球圈新作者涌入现象",
+      "type": "事件",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "SRPN危机(迷因)",
+      "label": "SRPN危机(迷因)",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "小孩大战",
+      "label": "小孩大战",
+      "type": "事件",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "我有生命",
+      "label": "我有生命",
+      "type": "概念",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "画质爆炸",
+      "label": "画质爆炸",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的群聊氛围",
+      "label": "星球阁的群聊氛围",
+      "type": "概念",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "历史贡献者名单",
+      "label": "历史贡献者名单",
+      "type": "文档",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "天文等级体系",
+      "label": "天文等级体系",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星球燃剪",
+      "label": "星球燃剪",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星球阁主群日常话题",
+      "label": "星球阁主群日常话题",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "新星球动画圈",
+      "label": "新星球动画圈",
+      "type": "概念",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "传统星球圈",
+      "label": "传统星球圈",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球圈相关概念辨析",
+      "label": "星球圈相关概念辨析",
+      "type": "文档",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "SRAP的方法论与编纂原则",
+      "label": "SRAP的方法论与编纂原则",
+      "type": "文档",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的退群与回归现象",
+      "label": "星球阁的退群与回归现象",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星球币",
+      "label": "星球币",
+      "type": "概念",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "星球动画",
+      "label": "星球动画",
+      "type": "概念",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "星球阁六巨头",
+      "label": "星球阁六巨头",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "《凸透镜》",
+      "label": "《凸透镜》",
+      "type": "文档",
+      "weight": 3,
+      "layer": 2
+    },
+    {
+      "id": "《小曲一响，理科登场》",
+      "label": "《小曲一响，理科登场》",
+      "type": "文档",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "《地理——我国气候》",
+      "label": "《地理——我国气候》",
+      "type": "文档",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁创作版图",
+      "label": "星球阁创作版图",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的组织认同困局",
+      "label": "星球阁的组织认同困局",
+      "type": "概念",
+      "weight": 6,
+      "layer": 1
+    },
+    {
+      "id": "星球圈双线叙事",
+      "label": "星球圈双线叙事",
+      "type": "概念",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "星球阁的叙事分层",
+      "label": "星球阁的叙事分层",
+      "type": "概念",
+      "weight": 5,
+      "layer": 1
+    },
+    {
+      "id": "星球圈学术体系演变",
+      "label": "星球圈学术体系演变",
+      "type": "概念",
+      "weight": 5,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的新人融入困境",
+      "label": "星球阁的新人融入困境",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁与星球圈的关系",
+      "label": "星球阁与星球圈的关系",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的治理模式变迁",
+      "label": "星球阁的治理模式变迁",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "星球阁的危机公关短板",
+      "label": "星球阁的危机公关短板",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "成员年龄结构演变",
+      "label": "成员年龄结构演变",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "平台间发展路径差异",
+      "label": "平台间发展路径差异",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    },
+    {
+      "id": "转型运动的制约因素",
+      "label": "转型运动的制约因素",
+      "type": "概念",
+      "weight": 4,
+      "layer": 2
+    }
+  ],
+  "links": [
+    {
+      "source": "nsakrty",
+      "target": "srpn",
+      "relation": "负责",
+      "detail": "创始人、前阁主、网站站长",
+      "strength": 5
+    },
+    {
+      "source": "shuiyi",
+      "target": "srpn",
+      "relation": "负责",
+      "detail": "现任阁主(2025.09起)",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "shuiyi",
+      "relation": "协作",
+      "detail": "阁主交接、资料共享与共同决策",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "xingqiujiazu",
+      "relation": "同属-部门",
+      "detail": "2019.04加入，后任族长",
+      "strength": 4
+    },
+    {
+      "source": "xingling",
+      "target": "xingqiujiazu",
+      "relation": "负责",
+      "detail": "星球家族创始人",
+      "strength": 4
+    },
+    {
+      "source": "xingqiujiazu",
+      "target": "srpn",
+      "relation": "时序-前后",
+      "detail": "星球家族(2019.03)是星球阁(2019.10)的前身",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_main_group",
+      "relation": "负责",
+      "detail": "曾长期担任群主与管理",
+      "strength": 4
+    },
+    {
+      "source": "shuiyi",
+      "target": "srpn_main_group",
+      "relation": "负责",
+      "detail": "主群被封后创建临时群并任群主",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_website",
+      "relation": "负责",
+      "detail": "官网建立者与站长",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_tiaoli",
+      "relation": "负责",
+      "detail": "条例的主要制定者",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "fensi_tongji",
+      "relation": "负责",
+      "detail": "创建并维护粉丝统计系统",
+      "strength": 4
+    },
+    {
+      "source": "shuiyi",
+      "target": "fensi_tongji",
+      "relation": "负责",
+      "detail": "2025.06起接手维护",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "ai_fenxi_xiangmu",
+      "relation": "负责",
+      "detail": "自2022年起用AI分析组织",
+      "strength": 5
+    },
+    {
+      "source": "srpn_wiki",
+      "target": "ai_fenxi_xiangmu",
+      "relation": "附属",
+      "detail": "星球阁wiki是SRAP的对外公开的成果",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "shijuan_shengchengqi",
+      "relation": "负责",
+      "detail": "开发试卷生成器(2020.04)",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "chengyuan_jianceqi",
+      "relation": "负责",
+      "detail": "开发成员检测器(2022.05)",
+      "strength": 2
+    },
+    {
+      "source": "nsakrty",
+      "target": "feiguanfang_wendang",
+      "relation": "负责",
+      "detail": "建立非官方文档汇总站",
+      "strength": 4
+    },
+    {
+      "source": "srpn_wiki",
+      "target": "feiguanfang_wendang",
+      "relation": "附属",
+      "detail": "星球阁wiki是非官方文档汇总站的子项目",
+      "strength": 4
+    },
+    {
+      "source": "shuiyi",
+      "target": "feiguanfang_wendang",
+      "relation": "协作",
+      "detail": "文档站编辑",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "cnsa_hliva",
+      "relation": "协作",
+      "detail": "新智彗星事件中合谋演戏",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "xinzhihuixing",
+      "relation": "冲突",
+      "detail": "新智彗星事件对立，后和解",
+      "strength": 4
+    },
+    {
+      "source": "cnsa_hliva",
+      "target": "xinzhihuixing",
+      "relation": "冲突",
+      "detail": "LESH事件导火索双方",
+      "strength": 5
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "xinzhi_event",
+      "relation": "因果",
+      "detail": "新智彗星解散主群引发危机",
+      "strength": 5
+    },
+    {
+      "source": "cnsa_hliva",
+      "target": "xinzhi_event",
+      "relation": "因果",
+      "detail": "注销账号演戏触发审核矛盾",
+      "strength": 4
+    },
+    {
+      "source": "xinzhi_event",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "新智彗星事件连锁引爆LESH事件",
+      "strength": 5
+    },
+    {
+      "source": "earth1",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "LESH事件核心参与者",
+      "strength": 4
+    },
+    {
+      "source": "shilang",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "LESH事件核心参与者",
+      "strength": 4
+    },
+    {
+      "source": "haidao",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "LESH事件核心参与者",
+      "strength": 4
+    },
+    {
+      "source": "mr_liu",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "LESH事件核心参与者",
+      "strength": 4
+    },
+    {
+      "source": "haidao",
+      "target": "tongmenghui",
+      "relation": "负责",
+      "detail": "建立反星球阁同盟会",
+      "strength": 3
+    },
+    {
+      "source": "earth1",
+      "target": "tongmenghui",
+      "relation": "同属-部门",
+      "detail": "同盟会成员",
+      "strength": 3
+    },
+    {
+      "source": "shilang",
+      "target": "tongmenghui",
+      "relation": "同属-部门",
+      "detail": "同盟会成员",
+      "strength": 3
+    },
+    {
+      "source": "mr_liu",
+      "target": "tongmenghui",
+      "relation": "同属-部门",
+      "detail": "同盟会成员",
+      "strength": 3
+    },
+    {
+      "source": "shilang",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "LESH事件前后频繁交流",
+      "strength": 2
+    },
+    {
+      "source": "xinzhi_event",
+      "target": "srpn_main_group",
+      "relation": "影响",
+      "detail": "导致主群解散，成员流失",
+      "strength": 5
+    },
+    {
+      "source": "lesh_event",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "导致星球阁影响力下滑、名声下降",
+      "strength": 5
+    },
+    {
+      "source": "zhongzixing",
+      "target": "zhongzixing_event",
+      "relation": "因果",
+      "detail": "被踢后建立光启阁引发冲突",
+      "strength": 5
+    },
+    {
+      "source": "kepujun",
+      "target": "kepujun_event",
+      "relation": "因果",
+      "detail": "科普君事件核心人物",
+      "strength": 5
+    },
+    {
+      "source": "kexueshang",
+      "target": "kezhang_event",
+      "relation": "因果",
+      "detail": "冒充阁主引发侵权事件",
+      "strength": 4
+    },
+    {
+      "source": "kexueshang",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "Nsakrty与科学商所长进行交涉",
+      "strength": 3
+    },
+    {
+      "source": "zhongzixing",
+      "target": "kepujun",
+      "relation": "协作",
+      "detail": "中子星与科普君联合对抗星球阁",
+      "strength": 4
+    },
+    {
+      "source": "zhongzixing",
+      "target": "guangqige",
+      "relation": "负责",
+      "detail": "光启阁创始人",
+      "strength": 4
+    },
+    {
+      "source": "kepujun",
+      "target": "junwuge",
+      "relation": "负责",
+      "detail": "军武阁领导者",
+      "strength": 4
+    },
+    {
+      "source": "zhongzixing_event",
+      "target": "kepujun_event",
+      "relation": "时序-前后",
+      "detail": "中子星事件后科普君介入，矛盾扩大",
+      "strength": 4
+    },
+    {
+      "source": "zhongzixing_event",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "严重削弱星球阁圈内地位",
+      "strength": 5
+    },
+    {
+      "source": "kepujun_event",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "星球阁主要矛盾转向军武阁",
+      "strength": 5
+    },
+    {
+      "source": "shuiyi",
+      "target": "kepujun",
+      "relation": "冲突",
+      "detail": "水益假叛变军武阁，后瓦解其主群",
+      "strength": 5
+    },
+    {
+      "source": "shuiyi",
+      "target": "xingshuige",
+      "relation": "负责",
+      "detail": "创建星水阁对抗军武阁",
+      "strength": 4
+    },
+    {
+      "source": "shuiyi",
+      "target": "shuiwuheyue",
+      "relation": "影响",
+      "detail": "被迫签订后又逐步废除",
+      "strength": 3
+    },
+    {
+      "source": "kepujun",
+      "target": "shuiwuheyue",
+      "relation": "负责",
+      "detail": "主导签订不平等水武合约",
+      "strength": 3
+    },
+    {
+      "source": "sansi_event",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "星球圈多成员封号，星球阁主群被封",
+      "strength": 5
+    },
+    {
+      "source": "sansi_event",
+      "target": "xingliange",
+      "relation": "影响",
+      "detail": "星联阁主群解散，大部分组织沉寂",
+      "strength": 4
+    },
+    {
+      "source": "jiguang",
+      "target": "xingliange",
+      "relation": "负责",
+      "detail": "星联阁创建者与核心",
+      "strength": 4
+    },
+    {
+      "source": "yutu",
+      "target": "xingliange",
+      "relation": "负责",
+      "detail": "星联阁代理阁主",
+      "strength": 3
+    },
+    {
+      "source": "baijiu",
+      "target": "xingchenge",
+      "relation": "负责",
+      "detail": "星辰阁创建者与领导人",
+      "strength": 3
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "xingqiuguancha",
+      "relation": "负责",
+      "detail": "带走附属组织SRON",
+      "strength": 3
+    },
+    {
+      "source": "kepujun_event",
+      "target": "sansi_event",
+      "relation": "时序-前后",
+      "detail": "科普君事件连锁反应导致四三〇封号",
+      "strength": 3
+    },
+    {
+      "source": "goutoujun",
+      "target": "goutoujun_event",
+      "relation": "因果",
+      "detail": "因严重违规被永久踢出",
+      "strength": 4
+    },
+    {
+      "source": "goutoujun_event",
+      "target": "nsakrty",
+      "relation": "影响",
+      "detail": "Nsakrty成为被喷主战场",
+      "strength": 3
+    },
+    {
+      "source": "xuelei",
+      "target": "xuelei_event",
+      "relation": "因果",
+      "detail": "与Maugfy等人矛盾激化引发",
+      "strength": 4
+    },
+    {
+      "source": "xuelei",
+      "target": "maugfy",
+      "relation": "冲突",
+      "detail": "血泪事件核心矛盾方",
+      "strength": 4
+    },
+    {
+      "source": "xuelei",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "管理制度分歧导致对立",
+      "strength": 3
+    },
+    {
+      "source": "acubens_a",
+      "target": "chouxiangkepu",
+      "relation": "负责",
+      "detail": "抽象科普开创人",
+      "strength": 5
+    },
+    {
+      "source": "acubens_a",
+      "target": "xuekeranjian",
+      "relation": "负责",
+      "detail": "学科燃剪先驱之一",
+      "strength": 4
+    },
+    {
+      "source": "tianbai",
+      "target": "chouxiangkepu",
+      "relation": "负责",
+      "detail": "抽象鬼畜视频开创者，转型运动发起人",
+      "strength": 4
+    },
+    {
+      "source": "maugfy",
+      "target": "chouxiangkepu",
+      "relation": "负责",
+      "detail": "《水循环》视频大爆，推动转型运动",
+      "strength": 4
+    },
+    {
+      "source": "earth2",
+      "target": "chouxiangkepu",
+      "relation": "负责",
+      "detail": "融合鬼畜与科普，《暴力制氧》作者",
+      "strength": 3
+    },
+    {
+      "source": "earth2",
+      "target": "hengxing_shengming",
+      "relation": "负责",
+      "detail": "恒星生命历程视频开创者",
+      "strength": 5
+    },
+    {
+      "source": "hengxing_shengming",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "大幅提升星球阁知名度与影响力",
+      "strength": 5
+    },
+    {
+      "source": "chouxiangkepu",
+      "target": "zhuanxing_yundong",
+      "relation": "包含",
+      "detail": "转型运动第一阶段核心内容",
+      "strength": 5
+    },
+    {
+      "source": "xuekeranjian",
+      "target": "zhuanxing_yundong",
+      "relation": "包含",
+      "detail": "转型运动第二阶段核心内容",
+      "strength": 5
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "彻底改变星球阁创作方向与生态",
+      "strength": 5
+    },
+    {
+      "source": "acubens_a",
+      "target": "zhuanxing_yundong",
+      "relation": "负责",
+      "detail": "转型运动核心驱动力之一",
+      "strength": 4
+    },
+    {
+      "source": "tianbai",
+      "target": "zhuanxing_yundong",
+      "relation": "负责",
+      "detail": "转型运动发起者",
+      "strength": 4
+    },
+    {
+      "source": "maugfy",
+      "target": "zhuanxing_yundong",
+      "relation": "负责",
+      "detail": "转型运动流量引爆者",
+      "strength": 4
+    },
+    {
+      "source": "qingcai",
+      "target": "huazhi_shengji",
+      "relation": "负责",
+      "detail": "引发星球圈画质大提升运动",
+      "strength": 4
+    },
+    {
+      "source": "huazhi_shengji",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "带动星球阁整体画技提升",
+      "strength": 3
+    },
+    {
+      "source": "qingcai",
+      "target": "srpn",
+      "relation": "协作",
+      "detail": "曾任副阁主，周边商品与画质贡献",
+      "strength": 4
+    },
+    {
+      "source": "acubens_a",
+      "target": "syun",
+      "relation": "负责",
+      "detail": "SYUN创建者",
+      "strength": 5
+    },
+    {
+      "source": "tianbai",
+      "target": "syun",
+      "relation": "同属-部门",
+      "detail": "SYUN核心成员",
+      "strength": 4
+    },
+    {
+      "source": "shisuyi",
+      "target": "syun",
+      "relation": "同属-部门",
+      "detail": "SYUN核心成员",
+      "strength": 3
+    },
+    {
+      "source": "xf",
+      "target": "syun",
+      "relation": "同属-部门",
+      "detail": "SYUN核心成员",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "bstn",
+      "relation": "负责",
+      "detail": "BSTN创建者",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "bstn",
+      "relation": "协作",
+      "detail": "BSTN核心支持者",
+      "strength": 4
+    },
+    {
+      "source": "syun",
+      "target": "bstn",
+      "relation": "冲突",
+      "detail": "对峙双方，高层分裂",
+      "strength": 5
+    },
+    {
+      "source": "syun",
+      "target": "acubens_a",
+      "relation": "同属-部门",
+      "detail": "SYUN领导者",
+      "strength": 4
+    },
+    {
+      "source": "syun",
+      "target": "earth2",
+      "relation": "冲突",
+      "detail": "SYUN批判导致Earth-2被边缘化",
+      "strength": 4
+    },
+    {
+      "source": "bstn",
+      "target": "earth2",
+      "relation": "协作",
+      "detail": "BSTN力挺Earth-2",
+      "strength": 3
+    },
+    {
+      "source": "syun",
+      "target": "gaoceng_fenlie",
+      "relation": "因果",
+      "detail": "SYUN与BSTN对峙导致高层分裂",
+      "strength": 5
+    },
+    {
+      "source": "bstn",
+      "target": "gaoceng_fenlie",
+      "relation": "因果",
+      "detail": "对峙导致组织决策近乎瘫痪",
+      "strength": 5
+    },
+    {
+      "source": "gaoceng_fenlie",
+      "target": "ba_yishi_event",
+      "relation": "包含",
+      "detail": "8·10事件是高层分裂的高潮",
+      "strength": 5
+    },
+    {
+      "source": "ba_yishi_event",
+      "target": "gezhu_jiaojie",
+      "relation": "时序-前后",
+      "detail": "8·10事件后水益就任阁主",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "gezhu_jiaojie",
+      "relation": "负责",
+      "detail": "主动让位给水益",
+      "strength": 5
+    },
+    {
+      "source": "shuiyi",
+      "target": "gezhu_jiaojie",
+      "relation": "负责",
+      "detail": "正式接任阁主",
+      "strength": 5
+    },
+    {
+      "source": "acubens_a",
+      "target": "tianbai",
+      "relation": "协作",
+      "detail": "SYUN内紧密协作",
+      "strength": 4
+    },
+    {
+      "source": "acubens_a",
+      "target": "earth2",
+      "relation": "冲突",
+      "detail": "围绕原创/抄袭问题矛盾",
+      "strength": 4
+    },
+    {
+      "source": "tianbai",
+      "target": "earth2",
+      "relation": "冲突",
+      "detail": "创作立场分歧与决裂",
+      "strength": 4
+    },
+    {
+      "source": "acubens_a",
+      "target": "shuiyi",
+      "relation": "冲突",
+      "detail": "2025年高层分裂核心矛盾双方",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "tianbai",
+      "relation": "冲突",
+      "detail": "2025.10 Nsakrty与天白决裂",
+      "strength": 4
+    },
+    {
+      "source": "s9sns_event",
+      "target": "jiu_alpha",
+      "relation": "影响",
+      "detail": "S9SNS事件涉及人物",
+      "strength": 4
+    },
+    {
+      "source": "s9sns_event",
+      "target": "shiyi",
+      "relation": "影响",
+      "detail": "S9SNS事件涉及人物",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "jiu_alpha",
+      "relation": "交流",
+      "detail": "S9SNS事件后复盘交流",
+      "strength": 3
+    },
+    {
+      "source": "fengqun_2026",
+      "target": "srpn_main_group",
+      "relation": "影响",
+      "detail": "主群被封7日，创建临时群",
+      "strength": 5
+    },
+    {
+      "source": "fengqun_2026",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "封群后快速重建并任临时群主",
+      "strength": 3
+    },
+    {
+      "source": "fengqun_2026",
+      "target": "qinglang_xingdong",
+      "relation": "因果",
+      "detail": "疑因清朗行动政策收紧",
+      "strength": 2
+    },
+    {
+      "source": "guanliyuan_chouqian",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty组织抽签",
+      "strength": 3
+    },
+    {
+      "source": "guanliyuan_chouqian",
+      "target": "shisuyi",
+      "relation": "影响",
+      "detail": "室宿一参与抽签并调侃",
+      "strength": 2
+    },
+    {
+      "source": "guanliyuan_chouqian",
+      "target": "yin_xing",
+      "relation": "影响",
+      "detail": "银杏参与夺权戏码",
+      "strength": 2
+    },
+    {
+      "source": "srpn_tiaoli",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "星球阁核心规章制度",
+      "strength": 5
+    },
+    {
+      "source": "shijuan_zhidu",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "长期使用的入阁筛选机制",
+      "strength": 4
+    },
+    {
+      "source": "erqun_zhidu",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "2024.08建立的内外分层结构",
+      "strength": 3
+    },
+    {
+      "source": "neiwai_fenceng",
+      "target": "erqun_zhidu",
+      "relation": "包含",
+      "detail": "内外分层=主群为内+二群为外",
+      "strength": 4
+    },
+    {
+      "source": "neiwai_fenceng",
+      "target": "srpn_2nd_group",
+      "relation": "包含",
+      "detail": "二群是内外分层的外层",
+      "strength": 3
+    },
+    {
+      "source": "shijuan_zhidu",
+      "target": "shijuan_shengchengqi",
+      "relation": "包含",
+      "detail": "试卷生成器支撑审核制度",
+      "strength": 3
+    },
+    {
+      "source": "maugfy",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "星球阁粉丝最多成员(70.4万)",
+      "strength": 5
+    },
+    {
+      "source": "acubens_a",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "核心创作成员",
+      "strength": 4
+    },
+    {
+      "source": "earth2",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "老成员，知识科普创作者",
+      "strength": 4
+    },
+    {
+      "source": "tianbai",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "副阁主，抽象带师",
+      "strength": 4
+    },
+    {
+      "source": "jiguang",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "副阁主",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "星球阁是星球圈最早的组织",
+      "strength": 4
+    },
+    {
+      "source": "srpn",
+      "target": "xingqiujuan",
+      "relation": "包含",
+      "detail": "星球阁是星球圈核心组织",
+      "strength": 5
+    },
+    {
+      "source": "srpn",
+      "target": "douyin_platform",
+      "relation": "影响",
+      "detail": "总部设在抖音",
+      "strength": 4
+    },
+    {
+      "source": "srpn",
+      "target": "bilibili_platform",
+      "relation": "影响",
+      "detail": "2022.06起在B站试行审核",
+      "strength": 3
+    },
+    {
+      "source": "srpn",
+      "target": "kuaishou_platform",
+      "relation": "影响",
+      "detail": "2022.10起部分成员入驻快手",
+      "strength": 2
+    },
+    {
+      "source": "xingqiudonghuaquan",
+      "target": "kuaishou_platform",
+      "relation": "影响",
+      "detail": "快手星球动画圈发源地",
+      "strength": 3
+    },
+    {
+      "source": "xingqiudonghuaquan",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "低创星球动画挤压星球阁流量",
+      "strength": 4
+    },
+    {
+      "source": "dogepro_event",
+      "target": "earth2",
+      "relation": "影响",
+      "detail": "音乐授权争议涉及Earth-2",
+      "strength": 3
+    },
+    {
+      "source": "dogepro_event",
+      "target": "maugfy",
+      "relation": "影响",
+      "detail": "音乐授权争议涉及Maugfy",
+      "strength": 2
+    },
+    {
+      "source": "goutoujun",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "严重违规被永久踢出",
+      "strength": 3
+    },
+    {
+      "source": "yin_xing",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "活跃成员",
+      "strength": 3
+    },
+    {
+      "source": "shisuyi",
+      "target": "srpn_main_group",
+      "relation": "负责",
+      "detail": "管理员，发布群规",
+      "strength": 4
+    },
+    {
+      "source": "shayu",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "活跃成员，福瑞绘画",
+      "strength": 3
+    },
+    {
+      "source": "maugfy",
+      "target": "acubens_a",
+      "relation": "协作",
+      "detail": "共创视频",
+      "strength": 3
+    },
+    {
+      "source": "maugfy",
+      "target": "shuiyi",
+      "relation": "协作",
+      "detail": "同为转型运动核心成员",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "tianbai",
+      "relation": "冲突",
+      "detail": "SYUN-BSTN对立中的矛盾",
+      "strength": 4
+    },
+    {
+      "source": "earth2",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "早期同创作恒星生命历程",
+      "strength": 3
+    },
+    {
+      "source": "qingcai",
+      "target": "earth2",
+      "relation": "协作",
+      "detail": "同为核心创作成员",
+      "strength": 3
+    },
+    {
+      "source": "qingcai",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "同期活跃创作成员",
+      "strength": 2
+    },
+    {
+      "source": "jiguang",
+      "target": "zhongzixing",
+      "relation": "交流",
+      "detail": "中子星事件中起调解作用",
+      "strength": 3
+    },
+    {
+      "source": "baijiu",
+      "target": "srpn",
+      "relation": "协作",
+      "detail": "官网内容贡献者",
+      "strength": 3
+    },
+    {
+      "source": "baijiu",
+      "target": "zhongzixing_event",
+      "relation": "影响",
+      "detail": "卷入中子星事件",
+      "strength": 3
+    },
+    {
+      "source": "kepujun",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "强迫签订和平条约",
+      "strength": 5
+    },
+    {
+      "source": "kepujun",
+      "target": "dierci_kepujun",
+      "relation": "因果",
+      "detail": "第二次科普君事件发动者",
+      "strength": 5
+    },
+    {
+      "source": "dierci_kepujun",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益假叛变瓦解军武阁",
+      "strength": 4
+    },
+    {
+      "source": "dierci_kepujun",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "规模更大，波及全阁",
+      "strength": 4
+    },
+    {
+      "source": "zhongzixing",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "被踢后建立光启阁对抗",
+      "strength": 4
+    },
+    {
+      "source": "zhongzixing",
+      "target": "kexueshang",
+      "relation": "协作",
+      "detail": "维护科学商所长",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "zhongzixing",
+      "relation": "冲突",
+      "detail": "在中子星事件中立场对立",
+      "strength": 3
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "解散主群后退出星球阁",
+      "strength": 5
+    },
+    {
+      "source": "haishaner",
+      "target": "xuekeranjian",
+      "relation": "负责",
+      "detail": "学科燃剪作者",
+      "strength": 4
+    },
+    {
+      "source": "haishaner",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "学科燃剪创作者",
+      "strength": 3
+    },
+    {
+      "source": "xf",
+      "target": "xuekeranjian",
+      "relation": "负责",
+      "detail": "力学压强系列爆火",
+      "strength": 4
+    },
+    {
+      "source": "xf",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "学科动画创作者",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "xuekeranjian",
+      "relation": "负责",
+      "detail": "地理视频成为第六个百万赞",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "xuekeranjian",
+      "relation": "负责",
+      "detail": "三角恒等变换视频爆火",
+      "strength": 4
+    },
+    {
+      "source": "acubens_a",
+      "target": "nsakrty",
+      "relation": "协作",
+      "detail": "共创百万赞视频",
+      "strength": 4
+    },
+    {
+      "source": "shuiyi",
+      "target": "acubens_a",
+      "relation": "冲突",
+      "detail": "2025年SYUN-BSTN对立中的矛盾方",
+      "strength": 4
+    },
+    {
+      "source": "qn",
+      "target": "srpn",
+      "relation": "负责",
+      "detail": "曾任阁主(2021.12-2024.02)",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "qn",
+      "relation": "领导-下属",
+      "detail": "Nsakrty将阁主转交qn",
+      "strength": 4
+    },
+    {
+      "source": "qn",
+      "target": "nsakrty",
+      "relation": "协作",
+      "detail": "多次阁主交替，实权在Nsakrty",
+      "strength": 3
+    },
+    {
+      "source": "guanggao_zhuanxing",
+      "target": "qingcai",
+      "relation": "负责",
+      "detail": "青菜尝试3D星球视频转型",
+      "strength": 3
+    },
+    {
+      "source": "guanggao_zhuanxing",
+      "target": "zhuanxing_yundong",
+      "relation": "时序-前后",
+      "detail": "早期转型尝试，为后续运动铺垫",
+      "strength": 3
+    },
+    {
+      "source": "beishate",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "新一代星球动画圈代表",
+      "strength": 3
+    },
+    {
+      "source": "gushenxing",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "新一代星球动画圈爆火代表",
+      "strength": 3
+    },
+    {
+      "source": "wbk",
+      "target": "shuiyi",
+      "relation": "冲突",
+      "detail": "被水益踢出自卫阁",
+      "strength": 3
+    },
+    {
+      "source": "wbk",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "被永久踢出星球阁",
+      "strength": 3
+    },
+    {
+      "source": "sansi_event",
+      "target": "wbk",
+      "relation": "影响",
+      "detail": "账号被禁言30天",
+      "strength": 3
+    },
+    {
+      "source": "sansi_event",
+      "target": "jiguang",
+      "relation": "影响",
+      "detail": "极光账号被禁言30天",
+      "strength": 3
+    },
+    {
+      "source": "yutu",
+      "target": "sansi_event",
+      "relation": "影响",
+      "detail": "鱼土账号被禁言，误解散星联阁",
+      "strength": 4
+    },
+    {
+      "source": "dierci_kepujun",
+      "target": "junwuge",
+      "relation": "影响",
+      "detail": "军武阁主群被毁",
+      "strength": 4
+    },
+    {
+      "source": "kepujun_event",
+      "target": "dierci_kepujun",
+      "relation": "时序-前后",
+      "detail": "第一次科普君事件后矛盾延续",
+      "strength": 5
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "golden_age_2022",
+      "relation": "时序-前后",
+      "detail": "转型运动是对2022黄金时代后衰落的回应",
+      "strength": 3
+    },
+    {
+      "source": "golden_age_2022",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "粉丝总量从60万升至120万",
+      "strength": 4
+    },
+    {
+      "source": "earth2",
+      "target": "golden_age_2022",
+      "relation": "影响",
+      "detail": "黄金时代核心创作者",
+      "strength": 3
+    },
+    {
+      "source": "qingcai",
+      "target": "golden_age_2022",
+      "relation": "影响",
+      "detail": "画质升级引领者",
+      "strength": 3
+    },
+    {
+      "source": "maugfy",
+      "target": "golden_age_2022",
+      "relation": "影响",
+      "detail": "黄金时代快速涨粉",
+      "strength": 3
+    },
+    {
+      "source": "lengfeng",
+      "target": "zhongzixing",
+      "relation": "交流",
+      "detail": "中子星事件关联人物",
+      "strength": 2
+    },
+    {
+      "source": "lengfeng",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "ESSH事件相关交流",
+      "strength": 2
+    },
+    {
+      "source": "xiaobeijun",
+      "target": "shuiyi",
+      "relation": "冲突",
+      "detail": "对水益不满并展开言论攻击",
+      "strength": 2
+    },
+    {
+      "source": "xiaobeijun",
+      "target": "tianbai",
+      "relation": "协作",
+      "detail": "曾共同尝试制止混乱",
+      "strength": 2
+    },
+    {
+      "source": "hongzhenhua",
+      "target": "shuiyi",
+      "relation": "冲突",
+      "detail": "红针花事件核心人物",
+      "strength": 2
+    },
+    {
+      "source": "mingwo",
+      "target": "xingliange",
+      "relation": "冲突",
+      "detail": "星宇阁叛乱领导者",
+      "strength": 2
+    },
+    {
+      "source": "lanmei",
+      "target": "xingliange",
+      "relation": "冲突",
+      "detail": "星火阁叛乱领导者",
+      "strength": 2
+    },
+    {
+      "source": "shuiyi",
+      "target": "neiwai_fenceng",
+      "relation": "负责",
+      "detail": "2026.01解散二群终结内外分层",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "golden_age_2022",
+      "relation": "负责",
+      "detail": "黄金时代的组织领导者",
+      "strength": 4
+    },
+    {
+      "source": "srpn_website",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "官方网站，信息枢纽",
+      "strength": 4
+    },
+    {
+      "source": "srpn_website",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "站长与开发者",
+      "strength": 4
+    },
+    {
+      "source": "srpn_website",
+      "target": "shuiyi",
+      "relation": "协作",
+      "detail": "内容贡献者",
+      "strength": 3
+    },
+    {
+      "source": "srpn_website",
+      "target": "baijiu",
+      "relation": "协作",
+      "detail": "内容贡献者",
+      "strength": 2
+    },
+    {
+      "source": "srpn_website",
+      "target": "qingye",
+      "relation": "协作",
+      "detail": "代码贡献者",
+      "strength": 2
+    },
+    {
+      "source": "srpn_website",
+      "target": "cnsa_hliva",
+      "relation": "协作",
+      "detail": "代码贡献者",
+      "strength": 2
+    },
+    {
+      "source": "dierci_kepujun",
+      "target": "shuiwuheyue",
+      "relation": "因果",
+      "detail": "水武合约标志着第二次科普君事件结束",
+      "strength": 4
+    },
+    {
+      "source": "fengqun_2026",
+      "target": "dunpaizuo_uy",
+      "relation": "影响",
+      "detail": "参与临时群重建讨论",
+      "strength": 2
+    },
+    {
+      "source": "fengqun_2026",
+      "target": "zhang",
+      "relation": "影响",
+      "detail": "参与临时群拉人",
+      "strength": 2
+    },
+    {
+      "source": "laoze486",
+      "target": "shuiyi",
+      "relation": "领导-下属",
+      "detail": "被水益踢出",
+      "strength": 2
+    },
+    {
+      "source": "nsakrty",
+      "target": "shuiyi",
+      "relation": "交流",
+      "detail": "密集私聊讨论组织管理",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty",
+      "target": "acubens_a",
+      "relation": "交流",
+      "detail": "深度复盘私聊(2026.04.19)",
+      "strength": 4
+    },
+    {
+      "source": "acubens_a",
+      "target": "shuiyi",
+      "relation": "交流",
+      "detail": "私聊讨论矛盾与和解",
+      "strength": 3
+    },
+    {
+      "source": "ai_fenxi_xiangmu",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "AI分析成果影响组织决策",
+      "strength": 4
+    },
+    {
+      "source": "srpn_2nd_group",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "星球阁二群是内外分层的组成部分",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "srpn_2nd_group",
+      "relation": "负责",
+      "detail": "2026.01解散二群",
+      "strength": 3
+    },
+    {
+      "source": "xingqiudili",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "星球阁分组织",
+      "strength": 2
+    },
+    {
+      "source": "xingqiubiancheng",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty创建并领导",
+      "strength": 2
+    },
+    {
+      "source": "jiu_alpha",
+      "target": "shiyi",
+      "relation": "冲突",
+      "detail": "S9SNS事件核心矛盾双方",
+      "strength": 3
+    },
+    {
+      "source": "jiu_alpha",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "S9SNS事件复盘",
+      "strength": 3
+    },
+    {
+      "source": "shisuyi",
+      "target": "jiu_alpha",
+      "relation": "冲突",
+      "detail": "S9SNS事件中卷入",
+      "strength": 2
+    },
+    {
+      "source": "haishaner",
+      "target": "jiu_alpha",
+      "relation": "交流",
+      "detail": "S9SNS事件涉及",
+      "strength": 2
+    },
+    {
+      "source": "shisuyi",
+      "target": "zhongzixing",
+      "relation": "冲突",
+      "detail": "中子星事件中激烈辩论",
+      "strength": 4
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "解散主群后退出并带走SRON",
+      "strength": 4
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "lesh_event",
+      "relation": "因果",
+      "detail": "卧底劝说海稻等人",
+      "strength": 3
+    },
+    {
+      "source": "earth2",
+      "target": "nsakrty",
+      "relation": "协作",
+      "detail": "长期核心成员关系",
+      "strength": 4
+    },
+    {
+      "source": "earth2",
+      "target": "shuiyi",
+      "relation": "冲突",
+      "detail": "E2-S9SNS-NK天白事件中被SYUN批判",
+      "strength": 3
+    },
+    {
+      "source": "shuiyi",
+      "target": "kepujun_event",
+      "relation": "影响",
+      "detail": "关键角色，假叛变瓦解军武阁",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "kepujun_event",
+      "relation": "影响",
+      "detail": "被迫签订和平条约",
+      "strength": 4
+    },
+    {
+      "source": "sansi_event",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益账号被禁言",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "xinzhihuixing",
+      "relation": "交流",
+      "detail": "事件后私下交流谈判",
+      "strength": 3
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "maugfy",
+      "relation": "影响",
+      "detail": "Maugfy是转型运动最大受益者之一",
+      "strength": 4
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "acubens_a",
+      "relation": "影响",
+      "detail": "Acubens-A涨至近27万粉",
+      "strength": 4
+    },
+    {
+      "source": "douyin_platform",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "星球阁总部与主要阵地",
+      "strength": 5
+    },
+    {
+      "source": "sdfs",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "2020年视频争议",
+      "strength": 1
+    },
+    {
+      "source": "shixiaokeng",
+      "target": "srpn",
+      "relation": "负责",
+      "detail": "星球阁名义创建者",
+      "strength": 2
+    },
+    {
+      "source": "zuijiagezi",
+      "target": "xingqiujiazu",
+      "relation": "负责",
+      "detail": "创建星球家族群聊",
+      "strength": 2
+    },
+    {
+      "source": "nsakrty",
+      "target": "zuijiagezi",
+      "relation": "同属-部门",
+      "detail": "早期成员关系",
+      "strength": 2
+    },
+    {
+      "source": "shuihu",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "2020年早期活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "shuihu",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "2020年日常群聊互动",
+      "strength": 2
+    },
+    {
+      "source": "tiantijun",
+      "target": "nsakrty",
+      "relation": "协作",
+      "detail": "共同设计第二代Logo",
+      "strength": 2
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_logo",
+      "relation": "负责",
+      "detail": "设计第一代与第二代Logo",
+      "strength": 3
+    },
+    {
+      "source": "neiwai_fenceng",
+      "target": "srpn_main_group",
+      "relation": "包含",
+      "detail": "内外分层中主群为内层",
+      "strength": 3
+    },
+    {
+      "source": "acubens_a",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "抽象科普领域协作",
+      "strength": 3
+    },
+    {
+      "source": "yin_xing",
+      "target": "shisuyi",
+      "relation": "交流",
+      "detail": "频繁日常互动",
+      "strength": 3
+    },
+    {
+      "source": "shayu",
+      "target": "yin_xing",
+      "relation": "交流",
+      "detail": "福瑞绘画对象",
+      "strength": 2
+    },
+    {
+      "source": "shayu",
+      "target": "acubens_a",
+      "relation": "协作",
+      "detail": "计划共创光学视频",
+      "strength": 2
+    },
+    {
+      "source": "zhang",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "活跃成员",
+      "strength": 3
+    },
+    {
+      "source": "migai",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "学习讨论活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "tiancangwu",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "中考话题参与成员",
+      "strength": 2
+    },
+    {
+      "source": "saiph2",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "成绩讨论参与成员",
+      "strength": 2
+    },
+    {
+      "source": "r136a3",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "中考分数线讨论",
+      "strength": 2
+    },
+    {
+      "source": "yutu",
+      "target": "shuiyi",
+      "relation": "协作",
+      "detail": "星联阁与水益互动",
+      "strength": 2
+    },
+    {
+      "source": "yituoshayu",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "「依托鲨鱼」梗的来源",
+      "strength": 2
+    },
+    {
+      "source": "jiuxue",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "chuanshuo_naishuaiwang",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "作品点赞提示者",
+      "strength": 2
+    },
+    {
+      "source": "zheshijiang",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "hades",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "新智彗星事件中紧急联系",
+      "strength": 2
+    },
+    {
+      "source": "hongzao",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "早期管理讨论",
+      "strength": 2
+    },
+    {
+      "source": "shuiyi",
+      "target": "guanfang_zhanghao",
+      "relation": "负责",
+      "detail": "官号管理",
+      "strength": 3
+    },
+    {
+      "source": "jingguang_caixing",
+      "target": "zhongzixing",
+      "relation": "交流",
+      "detail": "光启阁内部互动",
+      "strength": 2
+    },
+    {
+      "source": "taoshisi",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "星球化学分组织领导",
+      "strength": 2
+    },
+    {
+      "source": "shouqiangxing",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "早期活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "earth5",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "转型运动参与者",
+      "strength": 2
+    },
+    {
+      "source": "earth5",
+      "target": "zhuanxing_yundong",
+      "relation": "负责",
+      "detail": "参与制作抽象科普",
+      "strength": 2
+    },
+    {
+      "source": "lan09aa",
+      "target": "srpn",
+      "relation": "同属-部门",
+      "detail": "长期成员",
+      "strength": 2
+    },
+    {
+      "source": "lan09aa",
+      "target": "xinzhi_event",
+      "relation": "影响",
+      "detail": "CNSA删作品时表示惋惜",
+      "strength": 2
+    },
+    {
+      "source": "shuiyi",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "转型运动共同创作者",
+      "strength": 3
+    },
+    {
+      "source": "tianbai",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "转型运动协作",
+      "strength": 2
+    },
+    {
+      "source": "nsakrty",
+      "target": "maugfy",
+      "relation": "协作",
+      "detail": "长期核心成员，共创与审核",
+      "strength": 4
+    },
+    {
+      "source": "maugfy",
+      "target": "hengxing_shengming",
+      "relation": "负责",
+      "detail": "恒星生命历程主要创作者",
+      "strength": 3
+    },
+    {
+      "source": "beishate",
+      "target": "srpn_main_group",
+      "relation": "影响",
+      "detail": "被邀请入群讨论星球圈",
+      "strength": 2
+    },
+    {
+      "source": "gushenxing",
+      "target": "xingqiudonghuaquan",
+      "relation": "影响",
+      "detail": "新一代星球动画爆火代表",
+      "strength": 3
+    },
+    {
+      "source": "srpn",
+      "target": "guanfang_zhanghao",
+      "relation": "负责",
+      "detail": "对外宣传与招新入口",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "guanfang_zhanghao",
+      "relation": "负责",
+      "detail": "早期官号运营",
+      "strength": 2
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益地理视频爆火标志转型第二阶段",
+      "strength": 4
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "haishaner",
+      "relation": "影响",
+      "detail": "学科燃剪参与者",
+      "strength": 3
+    },
+    {
+      "source": "zhuanxing_yundong",
+      "target": "xf",
+      "relation": "影响",
+      "detail": "力学动画系列受益者",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty",
+      "target": "zhuanxing_yundong",
+      "relation": "负责",
+      "detail": "学科动画视频引爆转型第二阶段",
+      "strength": 4
+    },
+    {
+      "source": "ba_yishi_event",
+      "target": "syun",
+      "relation": "因果",
+      "detail": "SYUN施压引发对峙升级",
+      "strength": 4
+    },
+    {
+      "source": "ba_yishi_event",
+      "target": "bstn",
+      "relation": "因果",
+      "detail": "BSTN成立引发言语对峙",
+      "strength": 4
+    },
+    {
+      "source": "gaoceng_fenlie",
+      "target": "nsakrty",
+      "relation": "影响",
+      "detail": "Nsakrty承受巨大压力",
+      "strength": 4
+    },
+    {
+      "source": "gaoceng_fenlie",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益成为制约SYUN的关键",
+      "strength": 4
+    },
+    {
+      "source": "s9sns_event",
+      "target": "nsakrty",
+      "relation": "影响",
+      "detail": "Nsakrty深度介入调停",
+      "strength": 4
+    },
+    {
+      "source": "s9sns_event",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益介入引发争议",
+      "strength": 3
+    },
+    {
+      "source": "s9sns_event",
+      "target": "haishaner",
+      "relation": "影响",
+      "detail": "海山二被提及涉及此事",
+      "strength": 2
+    },
+    {
+      "source": "acubens_a",
+      "target": "s9sns_event",
+      "relation": "影响",
+      "detail": "卷入相关讨论",
+      "strength": 2
+    },
+    {
+      "source": "zhang",
+      "target": "zhongzixing",
+      "relation": "冲突",
+      "detail": "与中子星矛盾升级引发冲突",
+      "strength": 3
+    },
+    {
+      "source": "shayu",
+      "target": "furry_painting",
+      "relation": "负责",
+      "detail": "群内福瑞绘画推动者",
+      "strength": 2
+    },
+    {
+      "source": "shayu",
+      "target": "yituoshayu_geng",
+      "relation": "影响",
+      "detail": "「依托鲨鱼」梗的来源人物",
+      "strength": 2
+    },
+    {
+      "source": "rho_cassiopeiae",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "因被踢以举报群相威胁，Nsakrty交涉",
+      "strength": 4
+    },
+    {
+      "source": "rho_cassiopeiae",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2022年早期成员，因举报群被踢",
+      "strength": 2
+    },
+    {
+      "source": "huonan",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "明知故犯辱骂他人被公开处分",
+      "strength": 3
+    },
+    {
+      "source": "huonan",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2021年因辱骂被非永久踢出60天",
+      "strength": 2
+    },
+    {
+      "source": "huonan",
+      "target": "srpn_tiaoli",
+      "relation": "影响",
+      "detail": "Nsakrty以条例为依据进行处罚",
+      "strength": 3
+    },
+    {
+      "source": "gewang_youxijun",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2020年早期活跃成员",
+      "strength": 2
+    },
+    {
+      "source": "gewang_youxijun",
+      "target": "xiaohuihui",
+      "relation": "协作",
+      "detail": "联合欺凌其他群成员",
+      "strength": 3
+    },
+    {
+      "source": "xiaohuihui",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2020年早期成员，参与冲突",
+      "strength": 2
+    },
+    {
+      "source": "xiaowei",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2022年初以63.9分通过试卷入阁",
+      "strength": 2
+    },
+    {
+      "source": "xiaowei",
+      "target": "shijuan_zhidu",
+      "relation": "影响",
+      "detail": "通过高难度天文试卷的典型案例",
+      "strength": 2
+    },
+    {
+      "source": "kaiyang_beidouliu",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2026年星球圈讨论参与者",
+      "strength": 3
+    },
+    {
+      "source": "kaiyang_beidouliu",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "深度分析星球圈衰落与变质",
+      "strength": 3
+    },
+    {
+      "source": "yituo_xiaoyun",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2026年星球圈讨论关键发言者",
+      "strength": 3
+    },
+    {
+      "source": "yituo_xiaoyun",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "提出新旧星球圈转型路径对比",
+      "strength": 3
+    },
+    {
+      "source": "tangchao_historyball",
+      "target": "srpn_main_group",
+      "relation": "同属-部门",
+      "detail": "2026年星球圈讨论参与者",
+      "strength": 3
+    },
+    {
+      "source": "tangchao_historyball",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "评价流量型创作者的商业模式",
+      "strength": 3
+    },
+    {
+      "source": "nsakrty_disband_return",
+      "target": "nsakrty",
+      "relation": "因果",
+      "detail": "Nsakrty宣布解散后因成员行动回归",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty_disband_return",
+      "target": "xin_xingqiujiazu",
+      "relation": "因果",
+      "detail": "新星球家族的建立感动Nsakrty回归",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty_disband_return",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "决定星球阁延续命运的关键转折",
+      "strength": 5
+    },
+    {
+      "source": "nsakrty_disband_return",
+      "target": "srpn_tiaoli",
+      "relation": "时序-前后",
+      "detail": "新星球家族的规约为首版条例奠基",
+      "strength": 4
+    },
+    {
+      "source": "acsrpn_initiative",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty创建ACSRPN学术天文计划",
+      "strength": 4
+    },
+    {
+      "source": "acsrpn_initiative",
+      "target": "zhuanxing_yundong",
+      "relation": "时序-前后",
+      "detail": "ACSRPN是转型运动的最早前身",
+      "strength": 4
+    },
+    {
+      "source": "acsrpn_initiative",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "首次尝试摘掉星球圈标签进军学术",
+      "strength": 3
+    },
+    {
+      "source": "bzhan_conflict_2022",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "B站天文圈以净化之名攻击星球阁",
+      "strength": 5
+    },
+    {
+      "source": "bzhan_conflict_2022",
+      "target": "earth2",
+      "relation": "因果",
+      "detail": "Earth-2发布引战言论引发众怒",
+      "strength": 4
+    },
+    {
+      "source": "bzhan_conflict_2022",
+      "target": "bilibili_platform",
+      "relation": "影响",
+      "detail": "冲突主战场在B站评论区",
+      "strength": 4
+    },
+    {
+      "source": "bzhan_conflict_2022",
+      "target": "first_million_video_striked",
+      "relation": "时序-前后",
+      "detail": "举报事件紧随B站冲突爆发",
+      "strength": 4
+    },
+    {
+      "source": "first_million_video_striked",
+      "target": "earth2",
+      "relation": "影响",
+      "detail": "Earth-2的K型恒星视频被恶意举报下架",
+      "strength": 5
+    },
+    {
+      "source": "first_million_video_striked",
+      "target": "hengxing_shengming",
+      "relation": "包含",
+      "detail": "首个百万赞视频属于恒星生命历程",
+      "strength": 4
+    },
+    {
+      "source": "first_million_video_striked",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "星球阁首个巅峰成就被毁灭",
+      "strength": 4
+    },
+    {
+      "source": "xingling_account_deleted",
+      "target": "xingling",
+      "relation": "因果",
+      "detail": "星零主动注销12.7万粉丝账号",
+      "strength": 5
+    },
+    {
+      "source": "xingling_account_deleted",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "创始人在组织初期退出内容创作",
+      "strength": 5
+    },
+    {
+      "source": "xingling_account_deleted",
+      "target": "nsakrty",
+      "relation": "影响",
+      "detail": "星零退出后Nsakrty成为唯一核心",
+      "strength": 4
+    },
+    {
+      "source": "juemi_leak_conflict",
+      "target": "nsakrty",
+      "relation": "因果",
+      "detail": "Nsakrty误将水益私聊传给E2引发",
+      "strength": 5
+    },
+    {
+      "source": "juemi_leak_conflict",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益发现私聊外泄后暴怒质问",
+      "strength": 5
+    },
+    {
+      "source": "juemi_leak_conflict",
+      "target": "earth2",
+      "relation": "影响",
+      "detail": "E2收到本不该看到的绝密资料",
+      "strength": 4
+    },
+    {
+      "source": "juemi_leak_conflict",
+      "target": "juemi_ziliaoku",
+      "relation": "因果",
+      "detail": "绝密资料库内容失控外传",
+      "strength": 5
+    },
+    {
+      "source": "spaceengine_tool",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "群内广泛使用的宇宙模拟工具",
+      "strength": 3
+    },
+    {
+      "source": "spaceengine_tool",
+      "target": "nsakrty",
+      "relation": "影响",
+      "detail": "Nsakrty推荐旧版免费SE给成员",
+      "strength": 2
+    },
+    {
+      "source": "chaoxi_zhengyi",
+      "target": "yierer_event",
+      "relation": "包含",
+      "detail": "1·22批斗核心指控是抄袭",
+      "strength": 5
+    },
+    {
+      "source": "chaoxi_zhengyi",
+      "target": "earth2",
+      "relation": "影响",
+      "detail": "E2被指控抄袭天白Acu火洋系",
+      "strength": 5
+    },
+    {
+      "source": "chaoxi_zhengyi",
+      "target": "gaoceng_fenlie",
+      "relation": "因果",
+      "detail": "抄袭争议是高层分裂的核心议题",
+      "strength": 5
+    },
+    {
+      "source": "chaoxi_zhengyi",
+      "target": "shuiyi",
+      "relation": "影响",
+      "detail": "水益也被SYUN批为抄袭",
+      "strength": 4
+    },
+    {
+      "source": "chaoxi_zhengyi",
+      "target": "syun",
+      "relation": "因果",
+      "detail": "SYUN以反抄袭为名成立批斗小组",
+      "strength": 4
+    },
+    {
+      "source": "shenheyuan_role",
+      "target": "shijuan_zhidu",
+      "relation": "包含",
+      "detail": "审核员是试卷审核制度的执行者",
+      "strength": 5
+    },
+    {
+      "source": "shenheyuan_role",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty制定审核员考核标准",
+      "strength": 4
+    },
+    {
+      "source": "shenheyuan_role",
+      "target": "atpx",
+      "relation": "同属-部门",
+      "detail": "Atpx是第二位审核员",
+      "strength": 3
+    },
+    {
+      "source": "shenheyuan_role",
+      "target": "xinzhihuixing",
+      "relation": "同属-部门",
+      "detail": "新智彗星曾任审核员",
+      "strength": 3
+    },
+    {
+      "source": "shenheyuan_role",
+      "target": "xinzhi_event",
+      "relation": "因果",
+      "detail": "审核员权限之争是事件导火索",
+      "strength": 5
+    },
+    {
+      "source": "gaocengqun",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "星球阁核心决策机构",
+      "strength": 5
+    },
+    {
+      "source": "gaocengqun",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty为高层群实际控制者",
+      "strength": 5
+    },
+    {
+      "source": "gaocengqun",
+      "target": "shuiyi",
+      "relation": "同属-部门",
+      "detail": "水益是高层群核心成员",
+      "strength": 4
+    },
+    {
+      "source": "gaocengqun",
+      "target": "jiguang",
+      "relation": "同属-部门",
+      "detail": "极光曾任副阁主入高层群",
+      "strength": 3
+    },
+    {
+      "source": "gaocengqun",
+      "target": "qingcai",
+      "relation": "同属-部门",
+      "detail": "青菜曾任副阁主入高层群",
+      "strength": 3
+    },
+    {
+      "source": "gaocengqun",
+      "target": "tianbai",
+      "relation": "同属-部门",
+      "detail": "天白曾任副阁主入高层群",
+      "strength": 3
+    },
+    {
+      "source": "gaocengqun",
+      "target": "gaocengqun_jiesan",
+      "relation": "影响",
+      "detail": "2025.09阁主交接同日被解散",
+      "strength": 5
+    },
+    {
+      "source": "shuiyi",
+      "target": "nsakrty",
+      "relation": "交流",
+      "detail": "2022.09.19发出长篇战略预警",
+      "strength": 5
+    },
+    {
+      "source": "xinzhihuixing",
+      "target": "haidao",
+      "relation": "交流",
+      "detail": "在LESH事件中卧底劝说海稻",
+      "strength": 4
+    },
+    {
+      "source": "nsakrty",
+      "target": "qingcai",
+      "relation": "冲突",
+      "detail": "2023.07露脸照泄露引发关系紧张",
+      "strength": 4
+    },
+    {
+      "source": "qingcai",
+      "target": "hades",
+      "relation": "协作",
+      "detail": "Hades参与传播露脸照",
+      "strength": 3
+    },
+    {
+      "source": "jiguang",
+      "target": "nsakrty",
+      "relation": "冲突",
+      "detail": "中子星事件中激进决策被否决",
+      "strength": 4
+    },
+    {
+      "source": "goutouquan",
+      "target": "goutoujun",
+      "relation": "包含",
+      "detail": "狗头君花粉(50万粉)来自狗头圈",
+      "strength": 3
+    },
+    {
+      "source": "kongchengji",
+      "target": "qn",
+      "relation": "负责",
+      "detail": "qn提议空城计迁移计划",
+      "strength": 4
+    },
+    {
+      "source": "kongchengji",
+      "target": "nsakrty",
+      "relation": "负责",
+      "detail": "Nsakrty执行空城计迁移方案",
+      "strength": 4
+    },
+    {
+      "source": "maugfy",
+      "target": "acubens_a",
+      "relation": "交流",
+      "detail": "在SYUN-BSTN对峙中充当信息中转",
+      "strength": 4
+    },
+    {
+      "source": "gaocengqun_jiesan",
+      "target": "gaocengqun",
+      "relation": "影响",
+      "detail": "阁主交接日Nsakrty解散原高层群",
+      "strength": 5
+    },
+    {
+      "source": "cnsa_hliva",
+      "target": "lesh_event",
+      "type": "causal_chain",
+      "detail": "CNSA注销演戏→新智彗星收紧审核→联盟组建→LESH",
+      "evidence": "C:七天之后我会把账号注销掉…新智彗星已经发现CNSA免试进入，发现不合星球阁条例",
+      "strength": 5,
+      "relation": "因果"
+    },
+    {
+      "source": "cnsa_hliva",
+      "target": "sansi_event",
+      "type": "causal_chain",
+      "detail": "CNSA演戏触发审核链→LESH→科普君→四三〇封号",
+      "evidence": "科普君事件连锁反应导致四三〇封号，源头在审核制度矛盾",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "shijuan_zhidu",
+      "target": "gaoceng_fenlie",
+      "type": "causal_chain",
+      "detail": "审核制度→新智彗星事件→1·22批斗→高层分裂",
+      "evidence": "1·22事件中'E2被指抄袭'，审核权之争贯穿所有冲突",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "first_million_video_striked",
+      "target": "chaoxi_zhengyi",
+      "type": "causal_chain",
+      "detail": "首个百万赞被举报→E2创作方向动摇→转而模仿→被批抄袭",
+      "evidence": "Earth-2的K型恒星视频被恶意举报下架…《暴力制氧》被指控抄袭",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "ai_fenxi_xiangmu",
+      "target": "gezhu_jiaojie",
+      "type": "causal_chain",
+      "detail": "AI分析预测水益当阁主→Nsakrty加速交接决策",
+      "evidence": "ai其实根据材料也预测出水益会当阁主…整理完材料…提前了",
+      "strength": 5,
+      "relation": "因果"
+    },
+    {
+      "source": "nsakrty",
+      "target": "tianbai",
+      "type": "ambivalent",
+      "detail": "转型运动盟友→SYUN对立→2025.10决裂→资料中仍客观记录",
+      "evidence": "N:我虽然放了一些你们的黑历史但是我自己的黑历史我也放了 所有人我都放了",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "shuiyi",
+      "type": "ambivalent",
+      "detail": "SYUN vs BSTN死敌→2025年复盘后达成共识→仍有心理阴影",
+      "evidence": "A:我和水益算是达成了共识…我说白了其实我现在对水益还是有一点心理阴影的",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "xinzhihuixing",
+      "type": "ambivalent",
+      "detail": "事件中对立→私下谈判→事后Nsakrty在资料中客观保留其历史",
+      "evidence": "N:我只是感觉你真的惨…资料前言:尽可能保留原文(包括一些不文明用语)",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "qingcai",
+      "type": "ambivalent",
+      "detail": "核心创作伙伴→2023露脸照事件关系破裂→仍保留为副阁主",
+      "evidence": "Q:与其是朋友 我感觉你更像把我当做一条狗…官网仍列青菜为副阁主",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "earth2",
+      "type": "ambivalent",
+      "detail": "好友期(2024上半年)→1·22批斗E2→至今在校仍提及E2",
+      "evidence": "A:24年上半年算是好友期了…我现在跟残剑在学校都时不时会提到E2",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "earth2",
+      "target": "shuiyi",
+      "type": "ambivalent",
+      "detail": "BSTN盟友水益力挺E2→绝密资料外传风波→关系微妙",
+      "evidence": "水益承认了他扭曲事实的行为…你他爸坑我呢 你怎么拿到的然后还发给E2",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "jiguang",
+      "target": "nsakrty",
+      "type": "ambivalent",
+      "detail": "副阁主盟友→中子星事件中决策被否→Nsakrty不做评价",
+      "evidence": "J:他们这样做好吗？N:不做评价…最近几天相关的决策绝大部分都是其他人下的",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "huazhi_shengji",
+      "target": "huazhi_qishi",
+      "type": "unilateral_impact",
+      "detail": "青菜引领画质升级→意外催生画质歧视文化→LESH事件诉求",
+      "evidence": "青菜引发星球圈画质大提升运动…LESH事件核心诉求之一是消除画质歧视",
+      "strength": 4,
+      "relation": "影响"
+    },
+    {
+      "source": "xunlei_xqdhhua",
+      "target": "zhuanxing_yundong",
+      "type": "unilateral_impact",
+      "detail": "迅雷的低俗月球产奶记→低创危机→倒逼星球阁转型运动",
+      "evidence": "月球产奶记系列始作俑者…低创危机是转型运动的重要推手",
+      "strength": 4,
+      "relation": "影响"
+    },
+    {
+      "source": "xingling_account_deleted",
+      "target": "gaoceng_fenlie",
+      "type": "unilateral_impact",
+      "detail": "星零退出→Nsakrty成唯一核心→权力集中→十年后高层分裂",
+      "evidence": "星零注销12.7万粉账号…Nsakrty:就算我两次卸任阁主，事实上很多事都是我在做",
+      "strength": 4,
+      "relation": "影响"
+    },
+    {
+      "source": "shui_xunhuan_video",
+      "target": "gezhu_jiaojie",
+      "type": "unilateral_impact",
+      "detail": "水循环爆火使Maugfy成粉丝第一→话语权提升→间接推动阁主交接",
+      "evidence": "星球阁的话语权和粉丝数量直接挂钩…转型运动使得syun话语权增大",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "earth2",
+      "target": "xingqiudonghuaquan",
+      "type": "unilateral_impact",
+      "detail": "E2的恒星生命历程开创范式→被低龄星球动画圈广泛模仿",
+      "evidence": "新星球动画圈多少受到了老星球圈的影响…只是转型路径相似",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "srpn_tiaoli",
+      "target": "xinzhi_event",
+      "type": "mediated",
+      "detail": "条例规定审核制度→CNSA免试入阁违规→新智彗星借条例发难",
+      "evidence": "新智彗星已经发现CNSA免试进入，发现不合星球阁条例，要求重新测试",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "juemi_ziliaoku",
+      "target": "juemi_leak_conflict",
+      "type": "mediated",
+      "detail": "资料库收录水益私聊→Nsakrty误传E2→水益暴怒→三角信任危机",
+      "evidence": "水益:你他爸坑我呢…你怎么拿到的然后还发给E2",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "douyin_platform",
+      "target": "sansi_event",
+      "type": "mediated",
+      "detail": "抖音清朗政策收紧→星球圈多成员遭封→星球阁主群被封",
+      "evidence": "系统通知群聊因被举报或有风险行为暂停使用7日…清朗行动",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "shuiwuheyue",
+      "target": "jiapanbian",
+      "type": "mediated",
+      "detail": "不平等合约激发水益→设计假叛变战术→借合约漏洞瓦解军武阁",
+      "evidence": "水益被迫签订水武合约…假叛变直接导致军武阁主群被毁",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "shuiyi",
+      "type": "emotional",
+      "detail": "Nsakrty对水益从试探到深度信任→承认不如与Acu聊天爽",
+      "evidence": "N:简直比和水益聊天还爽…但是整理完材料分析了情况之后 我感觉现在阁不阁主都不重要了",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "nsakrty",
+      "type": "emotional",
+      "detail": "Acu对Nsakrty既信任又警惕怀疑→多次说你别骗我啊哥",
+      "evidence": "A:你别骗我啊哥…N:这真的是我当时的观点 而且我事实上 把各方观点都放进去了",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "shuiyi",
+      "target": "nsakrty",
+      "type": "emotional",
+      "detail": "2022年以战略预警博取Nsakrty赏识→逐步成为阁主→复杂感激",
+      "evidence": "水益2022.09.19发出长篇分析预警…Nsakrty:我一开始是让水益在2026年1月正式担任阁主的",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "shisuyi",
+      "target": "nsakrty",
+      "type": "emotional",
+      "detail": "室宿一对群主权力既调侃觊觎又服从→管理员抽签夺权戏码",
+      "evidence": "室宿一、银杏等上演夺权戏码…室宿一发布群规",
+      "strength": 2,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "acubens_a",
+      "type": "emotional",
+      "detail": "Nsakrty与Acu深聊两小时后感慨比和水益聊天还爽",
+      "evidence": "N:简直比和水益聊天还爽…N:这是我的最高诚意了[爱心]",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "guanliyuan_chouqian",
+      "target": "fengqun_2026",
+      "type": "causal_chain",
+      "detail": "抽签选管理员→老泽486上位→违规失控→主群被封",
+      "evidence": "选拔管理员仅以抽签式确定人选,老泽486因此成为管理员…最终主群在除夕被封禁",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "earth2",
+      "target": "srpn_main_group",
+      "type": "causal_chain",
+      "detail": "E2退网删作品→创作真空→黄小鬼泛滥→主群冷清",
+      "evidence": "整个srpn我自己淡出留给了acu…现在黄小鬼泛滥,阁主E2退网",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "nsakrty",
+      "target": "xf",
+      "type": "causal_chain",
+      "detail": "取关天白→众人情绪下滑→XF冲动卸载app→数据丢失淡网",
+      "evidence": "取关事件造成多人情绪下滑,XF一时冲动卸载社交平台,所有聊天记录彻底丢失",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "gj229",
+      "target": "dichuang_weiji",
+      "type": "causal_chain",
+      "detail": "229开战星球动画→反送流量→低创泛滥→低创危机",
+      "evidence": "谩骂低创星球动画反而为他们带来了流量,宇宙奇观54万粉丝",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "xingzhisi",
+      "target": "srpn",
+      "type": "causal_chain",
+      "detail": "星知司主导学术(22-26.2)→星球阁2023脱钩→学术话语权缺失",
+      "evidence": "22年到26年2月是229星知司集团…2023年后我们自己都主动和星球圈脱钩",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "acubens_a",
+      "target": "xingqiudili_bei",
+      "type": "causal_chain",
+      "detail": "RSC放鸽子创伤→被冷落心理→2026.7反对地理杯",
+      "evidence": "23年rsc,24年rsc,25年大乱斗,今年SRPG…几乎没人来",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "hengxing_shengming",
+      "target": "dichuang_weiji",
+      "type": "causal_chain",
+      "detail": "恒星生命历程爆火→低龄粉丝涌入→质量走低→低创危机",
+      "evidence": "E2的恒星生命历程在抖音火了,带来一大批小学3-6年级…视频质量一路走低",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_main_group",
+      "type": "causal_chain",
+      "detail": "取关天白→天白主群发言骤降→主群活力持续走低",
+      "evidence": "在和Nsakrty决裂后,天白在主群内的发言频次明显下降了",
+      "strength": 3,
+      "relation": "因果"
+    },
+    {
+      "source": "yajwangyuansi",
+      "target": "xingzhisi",
+      "type": "causal_chain",
+      "detail": "躺出名抖黑料→雅王院司联合昴星阁→星知司体系倒台→学术去中心化",
+      "evidence": "我把229的黑料抖了出来…然后咱们一起干星知司…星知司体系都不可能倒台",
+      "strength": 4,
+      "relation": "因果"
+    },
+    {
+      "source": "acubens_a",
+      "target": "tianbai",
+      "type": "ambivalent",
+      "detail": "SYUN盟友→2026.7地理杯停办之争对立→SYUN最终分裂",
+      "evidence": "天白和室宿一的反对…侧面体现出SYUN的最终分裂",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "yin_xing",
+      "type": "ambivalent",
+      "detail": "好友→2024年被银杏整疯拉黑→和解→2026地理杯再对立",
+      "evidence": "我24年那会都快被银杏整疯掉了…后面把他拉黑了一阵子",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "gj229",
+      "target": "hxyxl",
+      "type": "ambivalent",
+      "detail": "早期好友→2023等级定义权之争→hxyxl被清出核心→后关系正常化",
+      "evidence": "229把hxyxl清除出了星知司的核心成员之列…后内斗退出后又与229关系正常化",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "maosu",
+      "target": "yanhuoer",
+      "type": "ambivalent",
+      "detail": "朋友→意见不合→2025.9.20带130人叛阁→抖音群重创",
+      "evidence": "9月20日,他带领昴宿二基地130余人脱离昴星阁,史称昴宿二叛阁",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "shuiyi",
+      "target": "acubens_a",
+      "type": "emotional",
+      "detail": "水益私下批Acu自我中心,又想安慰但难切话题",
+      "evidence": "他觉得别人不应该比他火…我之前一直想切入话题安慰他,太难切了",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "tangchuming",
+      "target": "xingzhisi",
+      "type": "ambivalent",
+      "detail": "星知司外围→选边hxyxl遭压制→反出抖黑料→雅王院司创始人",
+      "evidence": "2024年之前是星知司外围成员…229在23-24年大建政时与躺出名发生很深矛盾",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "shuiyi",
+      "target": "xf",
+      "type": "unilateral_impact",
+      "detail": "水益地理视频2小时破百万赞→XF转更地理改变创作方向",
+      "evidence": "朋友5月16日地理剪燃破百万赞…于是决定尝试转更地理",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "laoze486",
+      "target": "xf",
+      "type": "unilateral_impact",
+      "detail": "老泽486做表情包传播→XF被误解→彻底退出星球阁",
+      "evidence": "被老泽486截图制作成表情包传播…我彻底放弃对星球阁的期待",
+      "strength": 4,
+      "relation": "影响"
+    },
+    {
+      "source": "tianbai",
+      "target": "xf",
+      "type": "unilateral_impact",
+      "detail": "天白嘲讽'极高月产出'→XF心凉失望→疏远SYUN圈子",
+      "evidence": "'我极高月产出还能比你指标高了?'…使我心凉和失望",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "hxyxl",
+      "target": "xingqiujuan",
+      "type": "unilateral_impact",
+      "detail": "hxyxl伪术语→229视频化6万播放→植入圈友知识体系",
+      "evidence": "次临界矮星的东西被229做成视频,6万播放量,深深植入圈友知识体系",
+      "strength": 4,
+      "relation": "影响"
+    },
+    {
+      "source": "xingzhisi",
+      "target": "nsakrty",
+      "type": "unilateral_impact",
+      "detail": "星知司等级体系评Nsakrty为底层IV→长期不信任→学术脱钩",
+      "evidence": "鄙人当年可是荣获IV这样的底层等级…我们当年真的是被这东西痛锤",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "earth2",
+      "target": "hai_he",
+      "type": "unilateral_impact",
+      "detail": "E2粉丝群辱骂牵连氦He→氦He与星球阁冷战决裂",
+      "evidence": "2022年7月1日,E2在粉丝群辱骂将氦He牵连进去,从此关系走上决裂",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "flowey",
+      "target": "huazhi_shengji",
+      "type": "unilateral_impact",
+      "detail": "flowey羽社免费素材库→B站画质爆炸→间接推动画质升级运动",
+      "evidence": "羽社公开了很多创作素材,星球圈创作可以从这里取图…b站绘画技术提升",
+      "strength": 3,
+      "relation": "影响"
+    },
+    {
+      "source": "fensi_tongji",
+      "target": "acubens_a",
+      "type": "mediated",
+      "detail": "经粉丝统计,水益海山二涨粉数据→Acu焦虑→不上抖音",
+      "evidence": "粉丝焦虑据其自述来源于星球阁粉丝数统计,其对水益、海山二涨粉表示担忧",
+      "strength": 5,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "srpn_main_group",
+      "type": "emotional",
+      "detail": "Acu长文倾诉无人回应→深夜自问成功还是失败",
+      "evidence": "写了那么长的文字,你们都不知道说什么了???…我究竟是成功的,还是失败的",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "xingqiudili_bei",
+      "target": "srpn_main_group",
+      "type": "mediated",
+      "detail": "经地理杯赛事,天白Maugfy等活跃成员流向比赛→主群冷清",
+      "evidence": "星球地理杯的进行使得朋友们流向此处,无人陪自己",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "srpn_wiki",
+      "target": "yingjing_taohua",
+      "type": "mediated",
+      "detail": "经星球阁wiki,创作叙事传入昴星阁→双线叙事交锋",
+      "evidence": "wiki的产生和传播…引发了星球圈双线叙事双方的激烈交锋",
+      "strength": 4,
+      "relation": "交流"
+    },
+    {
+      "source": "shiyi",
+      "target": "srpn_2nd_group",
+      "type": "mediated",
+      "detail": "经海山二转发+cak误发,失忆攻击传入二群→二群闹事",
+      "evidence": "失忆向海山二倾诉…cak误发聊天记录到二群,失忆开始在二群闹事",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "yingjing_taohua",
+      "target": "srpn_wiki",
+      "type": "mediated",
+      "detail": "樱井桃华主动为wiki纠错→星球阁历史叙事被学术派修正",
+      "evidence": "樱井桃华发来星球阁wiki页面想要纠错,补充星知司、雅王院司资料",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "srpn_wiki",
+      "type": "mediated",
+      "detail": "Nsakrty是星球阁wiki的主要维护者",
+      "evidence": "Nsakrty长期对星球阁wiki进行维护,确保其内容的准确性和完整性",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "acubens_a",
+      "target": "maugfy",
+      "type": "mediated",
+      "detail": "经Acu小群,Maugfy发言超主群→主群更冷清",
+      "evidence": "部分成员在此群发言频次超过主群,如Maugfy和青菜(有时)",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "qn",
+      "target": "acubens_a",
+      "type": "emotional",
+      "detail": "qn私信中对Acu过度内耗表示无力",
+      "evidence": "qn在私信中表达了对Acubens-A过度内耗这一现象的无力",
+      "strength": 2,
+      "relation": "交流"
+    },
+    {
+      "source": "xf",
+      "target": "qn",
+      "type": "emotional",
+      "detail": "音游群事件qn只调侃不站队→XF委屈无助",
+      "evidence": "qn只是调侃我像'吃了火药辣辣'…让我感到更加委屈与无助",
+      "strength": 2,
+      "relation": "交流"
+    },
+    {
+      "source": "yingjing_taohua",
+      "target": "xingzhisi",
+      "type": "emotional",
+      "detail": "反星知司却被代表训话,既批判又承认其历史作用",
+      "evidence": "我一个反星知司的都被美国恒星物理学家训过话,属于是被迫代表了",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "daq",
+      "target": "earth2",
+      "type": "emotional",
+      "detail": "《SRPN危机》迷因预言E2退网→2026成真→怀念与恨交织",
+      "evidence": "现在黄小鬼泛滥,阁主E2退网…为E2报仇…SRPN危机,完",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "earth2",
+      "target": "tianbai",
+      "type": "emotional",
+      "detail": "E2因天白放弃星海之端,称其'开智'才明白",
+      "evidence": "总之因为TB星海之端我是不会玩了…acu和TB哪天自己开智了",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "goutoujun",
+      "target": "srpn",
+      "type": "emotional",
+      "detail": "基岩君嫉妒星球阁成员更火→气到住院→生恨辱骂",
+      "evidence": "你们都比我火,我就气到吐血",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "earth2",
+      "target": "huaiyi",
+      "type": "emotional",
+      "detail": "E2与怀壹吵架后渐不受欢迎→向Nsakrty求助",
+      "evidence": "如何让我在星球阁里重新受欢迎,不再与怀壹吵架…我渐渐地不受欢迎了",
+      "strength": 2,
+      "relation": "交流"
+    },
+    {
+      "source": "lan09aa",
+      "target": "srpn_main_group",
+      "type": "emotional",
+      "detail": "群内卷学习氛围→Lan09Aa被排挤→感到被针对",
+      "evidence": "都快变成学习阁了…专门欺负学渣…我现在感觉全世界都在针对我",
+      "strength": 3,
+      "relation": "交流"
+    },
+    {
+      "source": "nsakrty",
+      "target": "suchenai",
+      "type": "emotional",
+      "detail": "Nsakrty讥苏尘埃为赢学家→认为其体系不可逆地失败",
+      "evidence": "苏尘埃和他的大学生牛马已经成了赢学家…得不到任何支持了还在赢",
+      "strength": 2,
+      "relation": "交流"
+    },
+    {
+      "source": "maosu",
+      "target": "昴星阁",
+      "relation": "负责",
+      "detail": "2025.02.13建群、独立宣言、QQ分群、建立附属阁体系",
+      "strength": 5
+    },
+    {
+      "source": "昴星阁",
+      "target": "波江阁",
+      "relation": "同属-部门",
+      "detail": "昴星阁第一个附属阁，2025.05.13建立",
+      "strength": 4
+    },
+    {
+      "source": "昴星阁",
+      "target": "矮星阁",
+      "relation": "同属-部门",
+      "detail": "鸟神星建立，2025.06.09确立附属昴星阁",
+      "strength": 4
+    },
+    {
+      "source": "昴星阁",
+      "target": "昴宿五基地",
+      "relation": "同属-部门",
+      "detail": "昴星阁扩张运动中的附属基地之一",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "昴宿六基地",
+      "relation": "同属-部门",
+      "detail": "同批建立的附属基地，被视为不合理扩招",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "xinggongge",
+      "relation": "冲突",
+      "detail": "依托B型恒星企图并入，经对峙确立昴星阁独立",
+      "strength": 4
+    },
+    {
+      "source": "昴星阁",
+      "target": "昴宿二基地",
+      "relation": "前置-后置",
+      "detail": "原为昴星阁最大附属，后叛离",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "正弦社",
+      "relation": "交流",
+      "detail": "2026.01.11建立合作关系，5.10正弦社解散",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "前沿社",
+      "relation": "交流",
+      "detail": "幻境界邀其加入；2026.03.29前沿社基本解体",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "奇宇阁",
+      "relation": "交流",
+      "detail": "右旗四的奇宇阁2025.10.20与星联阁合作，亦与昴星阁有交集",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "V2TY",
+      "relation": "交流",
+      "detail": "昴宿致歉后得到V2TY(阁主Venus-2)积极响应",
+      "strength": 3
+    },
+    {
+      "source": "昴星阁",
+      "target": "星安共和联盟",
+      "relation": "交流",
+      "detail": "2025.08.14与星联阁、星光阁等成立星安共和联盟",
+      "strength": 4
+    },
+    {
+      "source": "鸟神星",
+      "target": "矮星阁",
+      "relation": "负责",
+      "detail": "矮星阁建立者，推动确立其附属昴星阁",
+      "strength": 3
+    },
+    {
+      "source": "波江阁",
+      "target": "昴星阁",
+      "relation": "同属-部门",
+      "detail": "昴星阁第一个附属阁ERID",
+      "strength": 4
+    },
+    {
+      "source": "星尘阁",
+      "target": "xinggongge",
+      "relation": "同属-部门",
+      "detail": "原为星球共和阁附属，2026.03.26脱离独立",
+      "strength": 3
+    },
+    {
+      "source": "xinggongge",
+      "target": "依托B型恒星",
+      "relation": "冲突",
+      "detail": "依托B型恒星引发多方反感并导致星尘阁独立",
+      "strength": 3
+    },
+    {
+      "source": "依托B型恒星",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "意图将星冰阁纳入星球共和阁附属被阻止",
+      "strength": 3
+    },
+    {
+      "source": "yanhuoer",
+      "target": "昴星阁",
+      "relation": "负责",
+      "detail": "昴星阁QQ分群创立关键人物，领导昴宿二基地",
+      "strength": 4
+    },
+    {
+      "source": "yanhuoer",
+      "target": "maosu",
+      "relation": "冲突",
+      "detail": "2025.09.20昴宿一正式与昴宿二断绝关系",
+      "strength": 4
+    },
+    {
+      "source": "yanhuoer",
+      "target": "昴宿二叛阁事件",
+      "relation": "冲突",
+      "detail": "带昴宿二基地退出并改名参宿三基地，引发神权争议",
+      "strength": 4
+    },
+    {
+      "source": "昴宿二叛阁事件",
+      "target": "昴宿二宣言",
+      "relation": "前置-后置",
+      "detail": "2026.04.25发表《昴宿二声明》，对昴宿二作出评价，事件告一段落",
+      "strength": 3
+    },
+    {
+      "source": "昴宿二叛阁事件",
+      "target": "maosu",
+      "relation": "冲突",
+      "detail": "昴星阁高层对昴宿二叛阁进行处置",
+      "strength": 3
+    },
+    {
+      "source": "参宿三基地",
+      "target": "昴星阁",
+      "relation": "冲突",
+      "detail": "由昴宿二基地改名而来，成为叛阁事件与神权争议核心",
+      "strength": 3
+    },
+    {
+      "source": "星尘一",
+      "target": "昴星阁",
+      "relation": "冲突",
+      "detail": "取笑参宿四视频引发争吵，加剧内部矛盾",
+      "strength": 3
+    },
+    {
+      "source": "2026星球圈新作者涌入现象",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "晓云7月下旬大规模引入高质量新星球动画圈创作者，带来创作生态变化",
+      "strength": 4
+    },
+    {
+      "source": "2026星球圈新作者涌入现象",
+      "target": "srpn_main_group",
+      "relation": "影响",
+      "detail": "新人涌入后主群话题偏向日常、刷表情包，阴间氛围被抑制",
+      "strength": 3
+    },
+    {
+      "source": "星球圈大革命",
+      "target": "xingzhisi",
+      "relation": "冲突",
+      "detail": "2026.03-04围绕星知司天文等级与学术霸权展开体系更替",
+      "strength": 5
+    },
+    {
+      "source": "星球圈大革命",
+      "target": "天文等级体系",
+      "relation": "冲突",
+      "detail": "星知司天文等级体系是革命主要推翻对象",
+      "strength": 4
+    },
+    {
+      "source": "星球圈大革命",
+      "target": "bzhan_conflict_2022",
+      "relation": "前置-后置",
+      "detail": "从2022年正统之争到2026年知识体系革命的延续",
+      "strength": 3
+    },
+    {
+      "source": "yajwangyuansi",
+      "target": "星球圈大革命",
+      "relation": "因果",
+      "detail": "躺出名于2025.09建立反星知司政权，成为反伪科普核心",
+      "strength": 4
+    },
+    {
+      "source": "最高战斗指挥小组",
+      "target": "星球圈大革命",
+      "relation": "负责",
+      "detail": "2026.03.20成立，成员含躺出名、樱井桃华、K型橙矮星、昴宿一",
+      "strength": 4
+    },
+    {
+      "source": "tangchuming",
+      "target": "最高战斗指挥小组",
+      "relation": "负责",
+      "detail": "革命组织成立人之一",
+      "strength": 3
+    },
+    {
+      "source": "yingjing_taohua",
+      "target": "最高战斗指挥小组",
+      "relation": "同属-部门",
+      "detail": "革命组织成员",
+      "strength": 3
+    },
+    {
+      "source": "maosu",
+      "target": "最高战斗指挥小组",
+      "relation": "同属-部门",
+      "detail": "2026.03.27昴星阁宣布支持革命并大量响应",
+      "strength": 4
+    },
+    {
+      "source": "hai_he",
+      "target": "xingzhisi",
+      "relation": "同属-部门",
+      "detail": "星知司早期核心成员之一",
+      "strength": 3
+    },
+    {
+      "source": "hxyxl",
+      "target": "格利泽星团",
+      "relation": "同属-部门",
+      "detail": "星知司前身格利泽星团早期核心成员，被229清除出高层",
+      "strength": 4
+    },
+    {
+      "source": "格利泽星团",
+      "target": "xingzhisi",
+      "relation": "前置-后置",
+      "detail": "资料明确：当时星知司还叫格利泽星团",
+      "strength": 4
+    },
+    {
+      "source": "星球圈学术体系演变",
+      "target": "星球圈大革命",
+      "relation": "影响",
+      "detail": "星知司体系衰败推动学术权威更替",
+      "strength": 3
+    },
+    {
+      "source": "星球圈学术体系演变",
+      "target": "天文等级体系",
+      "relation": "冲突",
+      "detail": "天文等级被批判为圈层与学术天文圈分化",
+      "strength": 3
+    },
+    {
+      "source": "星球圈大革命",
+      "target": "前治社",
+      "relation": "因果",
+      "detail": "2026.03.29幻境干涉革命失败，前沿社/前治社基本解体",
+      "strength": 3
+    },
+    {
+      "source": "前沿社",
+      "target": "前治社",
+      "relation": "因果",
+      "detail": "前治社与前沿社同源，干涉革命失败后解体",
+      "strength": 3
+    },
+    {
+      "source": "幻境界",
+      "target": "前沿社",
+      "relation": "负责",
+      "detail": "前沿社主席，意图干涉革命谋取独裁，事败致前沿社解体",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星联阁官网",
+      "relation": "负责",
+      "detail": "星联阁官方网站记录组织与附属组织体系",
+      "strength": 3
+    },
+    {
+      "source": "星联阁官网",
+      "target": "星联阁数据库网站",
+      "relation": "前置-后置",
+      "detail": "鱼土建立数据库网站用于网页归档，推动官网更新",
+      "strength": 3
+    },
+    {
+      "source": "星联阁准则条例",
+      "target": "xingliange",
+      "relation": "影响",
+      "detail": "极光2025.07.09发布1.20版正式条例",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星冰阁",
+      "relation": "同属-部门",
+      "detail": "星冰阁为星联阁附属/加盟组织",
+      "strength": 4
+    },
+    {
+      "source": "xingliange",
+      "target": "星金阁",
+      "relation": "同属-部门",
+      "detail": "星金阁为星联阁加盟组织，明沃任阁主",
+      "strength": 4
+    },
+    {
+      "source": "xingliange",
+      "target": "星体阁",
+      "relation": "同属-部门",
+      "detail": "明沃2026.08.10招收星体阁为加盟组织",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星砚阁",
+      "relation": "同属-部门",
+      "detail": "明沃2026.03.22招收星砚阁",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "青星阁",
+      "relation": "同属-部门",
+      "detail": "明沃2026.03.22招收青星阁，后成五大加盟组织",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星神阁",
+      "relation": "同属-部门",
+      "detail": "明沃2026.03.22招收星神阁",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星漩阁",
+      "relation": "同属-部门",
+      "detail": "星漩阁与星辰阁成为金星入侵辱骂场所",
+      "strength": 2
+    },
+    {
+      "source": "xingliange",
+      "target": "奇宇阁",
+      "relation": "交流",
+      "detail": "右旗四奇宇阁2025.10.20与星联阁合作",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "星联阁中央主群",
+      "relation": "同属-部门",
+      "detail": "星联阁中央核心群聊与高层构成中央",
+      "strength": 4
+    },
+    {
+      "source": "xingliange",
+      "target": "星联阁高层",
+      "relation": "同属-部门",
+      "detail": "中央主群+高层构成星联阁核心治理层",
+      "strength": 4
+    },
+    {
+      "source": "xingliange",
+      "target": "星联阁最高层议会",
+      "relation": "前置-后置",
+      "detail": "2026.07.10改革制定最高层议会与管理层分工",
+      "strength": 4
+    },
+    {
+      "source": "星联阁最高层议会",
+      "target": "星联阁议会",
+      "relation": "包含",
+      "detail": "议会高层1.5票权规则于改革后确立",
+      "strength": 3
+    },
+    {
+      "source": "星联阁货币制度",
+      "target": "xingliange",
+      "relation": "包含",
+      "detail": "星联币/星火币/星辰币/星宇币四币制，鱼土任总管",
+      "strength": 3
+    },
+    {
+      "source": "星联阁五大加盟组织",
+      "target": "xingchenge",
+      "relation": "包含",
+      "detail": "辰火金冰青五大加盟之一",
+      "strength": 3
+    },
+    {
+      "source": "星联阁五大加盟组织",
+      "target": "xinghuoge",
+      "relation": "包含",
+      "detail": "辰火金冰青五大加盟之一",
+      "strength": 3
+    },
+    {
+      "source": "星联阁五大加盟组织",
+      "target": "星金阁",
+      "relation": "包含",
+      "detail": "辰火金冰青五大加盟之一",
+      "strength": 3
+    },
+    {
+      "source": "星联阁五大加盟组织",
+      "target": "星冰阁",
+      "relation": "包含",
+      "detail": "辰火金冰青五大加盟之一",
+      "strength": 3
+    },
+    {
+      "source": "星联阁五大加盟组织",
+      "target": "青星阁",
+      "relation": "包含",
+      "detail": "辰火金冰青五大加盟之一",
+      "strength": 4
+    },
+    {
+      "source": "星联阁军事事务司星元府",
+      "target": "junwuge",
+      "relation": "冲突",
+      "detail": "魔方以星元府元帅身份对军武阁回击，触发联武战争",
+      "strength": 4
+    },
+    {
+      "source": "星联阁军事事务司星元府",
+      "target": "xingliange",
+      "relation": "同属-部门",
+      "detail": "星联阁军事事务机构",
+      "strength": 3
+    },
+    {
+      "source": "魔方",
+      "target": "星联阁军事事务司星元府",
+      "relation": "负责",
+      "detail": "星元府元帅，与科普君多次交涉",
+      "strength": 3
+    },
+    {
+      "source": "lianwu_war",
+      "target": "星联阁军事事务司星元府",
+      "relation": "因果",
+      "detail": "联武战争由星元府对军武阁回击触发",
+      "strength": 3
+    },
+    {
+      "source": "mingwo",
+      "target": "星金阁",
+      "relation": "负责",
+      "detail": "星联阁官网称其为宇式招人创始人",
+      "strength": 3
+    },
+    {
+      "source": "mingwo",
+      "target": "五行联盟",
+      "relation": "因果",
+      "detail": "四·二起义联合星火阁、星水阁、星木阁成立五行联盟",
+      "strength": 4
+    },
+    {
+      "source": "五行联盟",
+      "target": "G7集团",
+      "relation": "前置-后置",
+      "detail": "四·八起义后五行联盟改名G7集团",
+      "strength": 3
+    },
+    {
+      "source": "G7集团",
+      "target": "阁联",
+      "relation": "前置-后置",
+      "detail": "G7集团再次改名为阁联",
+      "strength": 3
+    },
+    {
+      "source": "xingliange",
+      "target": "五行联盟",
+      "relation": "冲突",
+      "detail": "五行联盟由星联内部冲突外溢形成",
+      "strength": 3
+    },
+    {
+      "source": "石榴",
+      "target": "xingliange",
+      "relation": "同属-部门",
+      "detail": "星联阁核心成员，四三〇事件被封，恒星阁因退网未重建",
+      "strength": 3
+    },
+    {
+      "source": "甜瓜",
+      "target": "星联阁官网",
+      "relation": "负责",
+      "detail": "星联阁官网现任运营，维护网站，后全面退网",
+      "strength": 3
+    },
+    {
+      "source": "甜瓜",
+      "target": "星冰阁",
+      "relation": "负责",
+      "detail": "甜瓜/西瓜创立星冰阁并任阁主",
+      "strength": 3
+    },
+    {
+      "source": "饼干",
+      "target": "星耀阁",
+      "relation": "负责",
+      "detail": "星耀阁阁主，账号被母亲注销致群龙无首",
+      "strength": 3
+    },
+    {
+      "source": "快手反星球圈事件",
+      "target": "星球动画",
+      "relation": "因果",
+      "detail": "2023.07快手反星球圈热潮，与星球动画低质化及低质教程售卖相关",
+      "strength": 4
+    },
+    {
+      "source": "快手反星球圈事件",
+      "target": "xingqiujuan",
+      "relation": "影响",
+      "detail": "反星球圈浪潮影响星球圈整体环境",
+      "strength": 3
+    },
+    {
+      "source": "快手反星球圈事件",
+      "target": "golden_age_2022",
+      "relation": "前置-后置",
+      "detail": "黄金期后星球动画低质化与外部反星球圈浪潮相继出现",
+      "strength": 3
+    },
+    {
+      "source": "星球动画",
+      "target": "srpn",
+      "relation": "冲突",
+      "detail": "低创星球动画视频冲击星球阁成员流量，成员曾发文抵制",
+      "strength": 4
+    },
+    {
+      "source": "星球动画",
+      "target": "snapchat",
+      "relation": "因果",
+      "detail": "星球动画以网图、月球产奶记、大眼苍蝇等形式扩散，成为低俗化核心",
+      "strength": 4
+    },
+    {
+      "source": "星球动画",
+      "target": "新星球动画圈",
+      "relation": "前置-后置",
+      "detail": "原星球动画圈经历低俗危机后，谷神星、晓云等推动转型",
+      "strength": 3
+    },
+    {
+      "source": "新星球动画圈",
+      "target": "传统星球圈",
+      "relation": "前置-后置",
+      "detail": "新星球动画圈无形中基本取代传统星球圈",
+      "strength": 3
+    },
+    {
+      "source": "新星球动画圈",
+      "target": "srpn",
+      "relation": "交流",
+      "detail": "2025下半年起星球阁放宽主群入群，谷神星、晓云等进入",
+      "strength": 4
+    },
+    {
+      "source": "传统星球圈",
+      "target": "snapchat",
+      "relation": "冲突",
+      "detail": "老成员公开反对低质低俗但难以扭转",
+      "strength": 3
+    },
+    {
+      "source": "我有生命",
+      "target": "snapchat",
+      "relation": "因果",
+      "detail": "低创作高回报吸引新成员，2022旺盛后转向娱乐为主",
+      "strength": 3
+    },
+    {
+      "source": "我有生命",
+      "target": "星球阁主群日常话题",
+      "relation": "交流",
+      "detail": "成为星球阁内部迷因文本的一部分",
+      "strength": 2
+    },
+    {
+      "source": "画质爆炸",
+      "target": "huazhi_shengji",
+      "relation": "前置-后置",
+      "detail": "2022.05-09画技提升；Dogepro事件后画质升级运动全面展开",
+      "strength": 4
+    },
+    {
+      "source": "画质爆炸",
+      "target": "星球阁创作版图",
+      "relation": "因果",
+      "detail": "画技提升形成2022年创作繁荣与流量扩张",
+      "strength": 3
+    },
+    {
+      "source": "星球燃剪",
+      "target": "新星球动画圈",
+      "relation": "包含",
+      "detail": "以燃剪、动画、轻科普为主题，谷神星、北沙特、晓云等推动",
+      "strength": 4
+    },
+    {
+      "source": "星球燃剪",
+      "target": "xuekeranjian",
+      "relation": "前置-后置",
+      "detail": "星球燃剪沿用学科燃剪风格与技术",
+      "strength": 3
+    },
+    {
+      "source": "xuekeranjian",
+      "target": "chouxiangkepu",
+      "relation": "前置-后置",
+      "detail": "抽象科普为转型第一阶段，学科燃剪为第二阶段主流",
+      "strength": 4
+    },
+    {
+      "source": "shui_xunhuan_video",
+      "target": "chouxiangkepu",
+      "relation": "因果",
+      "detail": "Maugfy《水循环》大火推动抽象科普规模扩展",
+      "strength": 3
+    },
+    {
+      "source": "sanjiao_hengbian_video",
+      "target": "xuekeranjian",
+      "relation": "因果",
+      "detail": "Nsakrty该视频爆火，推动学科燃剪取代抽象科普",
+      "strength": 4
+    },
+    {
+      "source": "《小曲一响，理科登场》",
+      "target": "xuekeranjian",
+      "relation": "同属-部门",
+      "detail": "AcuBens-A与Nsakrty共创的数理燃剪",
+      "strength": 3
+    },
+    {
+      "source": "《地理——我国气候》",
+      "target": "xuekeranjian",
+      "relation": "同属-部门",
+      "detail": "水益2025.05.16发布的地理燃剪",
+      "strength": 3
+    },
+    {
+      "source": "《凸透镜》",
+      "target": "xuekeranjian",
+      "relation": "前置-后置",
+      "detail": "Nsakrty早期物理科普，属早期知识类创作",
+      "strength": 2
+    },
+    {
+      "source": "xingqiudili_bei",
+      "target": "xingqiudili",
+      "relation": "同属-部门",
+      "detail": "星球地理持续赛事体系(2023.08首~2026.08第八届)",
+      "strength": 4
+    },
+    {
+      "source": "xingqiudili_bei",
+      "target": "srpn",
+      "relation": "交流",
+      "detail": "2026.07末引发Acubens-A小群与天白、室宿一、银杏等反对",
+      "strength": 3
+    },
+    {
+      "source": "星球阁的群聊氛围",
+      "target": "星球阁主群日常话题",
+      "relation": "包含",
+      "detail": "主群日常话题是群聊氛围的具体表现",
+      "strength": 3
+    },
+    {
+      "source": "星球阁的群聊氛围",
+      "target": "星球阁的退群与回归现象",
+      "relation": "前置-后置",
+      "detail": "氛围变迁与成员退群回归相互关联",
+      "strength": 3
+    },
+    {
+      "source": "星球阁的退群与回归现象",
+      "target": "星球阁的组织认同困局",
+      "relation": "因果",
+      "detail": "LESH事件后成员退阁、同盟会成立、回归与持续分裂体现认同问题",
+      "strength": 4
+    },
+    {
+      "source": "星球阁的叙事分层",
+      "target": "星球圈双线叙事",
+      "relation": "因果",
+      "detail": "叙事分层推动星球圈两条主要叙事的交流与交锋",
+      "strength": 3
+    },
+    {
+      "source": "星球圈双线叙事",
+      "target": "xingqiujuan",
+      "relation": "交流",
+      "detail": "两条主要叙事围绕星球圈定位与历史解释展开交锋",
+      "strength": 4
+    },
+    {
+      "source": "星球阁与星球圈的关系",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "审视星球阁在星球圈中的位置与外界塑造",
+      "strength": 3
+    },
+    {
+      "source": "星球阁与星球圈的关系",
+      "target": "xingqiujuan",
+      "relation": "包含",
+      "detail": "组织与圈层的关系辨析",
+      "strength": 3
+    },
+    {
+      "source": "平台间发展路径差异",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "抖音vsB站成员结构与发展路径差异",
+      "strength": 3
+    },
+    {
+      "source": "星球阁的治理模式变迁",
+      "target": "srpn",
+      "relation": "包含",
+      "detail": "治理模式从早期到分层治理的变迁",
+      "strength": 3
+    },
+    {
+      "source": "转型运动的制约因素",
+      "target": "zhuanxing_yundong",
+      "relation": "影响",
+      "detail": "制约转型运动推进的多重因素",
+      "strength": 3
+    },
+    {
+      "source": "成员年龄结构演变",
+      "target": "srpn",
+      "relation": "影响",
+      "detail": "成员年龄结构变化影响组织氛围与认同",
+      "strength": 3
+    },
+    {
+      "source": "SRAP的方法论与编纂原则",
+      "target": "srpn_wiki",
+      "relation": "前置-后置",
+      "detail": "wiki基于SRAP资料整理生成",
+      "strength": 3
+    },
+    {
+      "source": "SRAP的方法论与编纂原则",
+      "target": "ai_fenxi_xiangmu",
+      "relation": "同属-部门",
+      "detail": "SRAP的方法论与编纂原则",
+      "strength": 3
+    },
+    {
+      "source": "星球币",
+      "target": "星球阁主群日常话题",
+      "relation": "交流",
+      "detail": "主群日常聊天中的内部计量单位与梗",
+      "strength": 3
+    },
+    {
+      "source": "星球阁六巨头",
+      "target": "星球阁的群聊氛围",
+      "relation": "冲突",
+      "detail": "六巨头观念加剧内部矛盾与阶层分化",
+      "strength": 3
+    },
+    {
+      "source": "星球阁六巨头",
+      "target": "小孩大战",
+      "relation": "前置-后置",
+      "detail": "流量与阶层分化延续到2024阁类组织混乱",
+      "strength": 3
+    },
+    {
+      "source": "小孩大战",
+      "target": "sansi_event",
+      "relation": "因果",
+      "detail": "小孩大战参与者建群，4.30抖音封禁大量账号",
+      "strength": 4
+    },
+    {
+      "source": "小孩大战",
+      "target": "xingqiujuan",
+      "relation": "冲突",
+      "detail": "2024年星球圈部分成员建阁类组织并相互战争，因幼稚化得名",
+      "strength": 4
+    }
+  ]
+};
+      // =================================================================
+
+      const width = window.innerWidth,
+        height = window.innerHeight;
+
+      // 颜色映射（高饱和，夜黑背景）
+      const colorMap = {
+        人物: "#ff7b72",
+        组织: "#58a6ff",
+        事件: "#d29922",
+        概念: "#a371f7",
+        项目: "#3fb950",
+        部门: "#d2a8ff",
+        文档: "#8b949e",
+        地点: "#7ee787",
+      };
+
+      // 节点半径：weight 1~10 映射到 4~20
+      const radiusScale = d3.scaleLinear().domain([1, 10]).range([4, 20]);
+
+      // 连线宽度：strength 1~5 映射到 1~5
+      const linkWidthScale = d3.scaleLinear().domain([1, 5]).range([1, 5]);
+
+      const svg = d3
+        .select("body")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height);
+
+      const g = svg.append("g");
+
+      // 缩放 & 拖拽画布
+      svg.call(
+        d3
+          .zoom()
+          .scaleExtent([0.1, 4])
+          .on("zoom", (event) => {
+            g.attr("transform", event.transform);
+          }),
+      );
+
+      // 图例
+      const legend = d3.select("#legend");
+      Object.entries(colorMap).forEach(([type, color]) => {
+        legend.append("span").attr("style", `--c:${color}`).text(type);
+      });
+
+      // 模拟器
+      const simulation = d3
+        .forceSimulation(data.nodes)
+        .force(
+          "link",
+          d3
+            .forceLink(data.links)
+            .id((d) => d.id)
+            .distance((d) => 80 + (5 - d.strength) * 20),
+        ) // 强关系更近
+        .force(
+          "charge",
+          d3.forceManyBody().strength((d) => -150 - d.weight * 15),
+        )
+        .force("center", d3.forceCenter(width / 2, height / 2))
+        .force(
+          "collision",
+          d3.forceCollide().radius((d) => radiusScale(d.weight) + 4),
+        );
+
+      // 绘制连线
+      const link = g
+        .append("g")
+        .selectAll("line")
+        .data(data.links)
+        .join("line")
+        .attr("class", "link")
+        .attr("stroke-width", (d) => linkWidthScale(d.strength));
+
+      // 绘制节点组
+      const node = g
+        .append("g")
+        .selectAll("g")
+        .data(data.nodes)
+        .join("g")
+        .attr("class", "node")
+        .call(
+          d3
+            .drag()
+            .on("start", (event, d) => {
+              if (!event.active) simulation.alphaTarget(0.3).restart();
+              d.fx = d.x;
+              d.fy = d.y;
+            })
+            .on("drag", (event, d) => {
+              d.fx = event.x;
+              d.fy = event.y;
+            })
+            .on("end", (event, d) => {
+              if (!event.active) simulation.alphaTarget(0);
+              d.fx = null;
+              d.fy = null;
+            }),
+        );
+
+      // 节点圆形
+      node
+        .append("circle")
+        .attr("r", (d) => radiusScale(d.weight))
+        .attr("fill", (d) => colorMap[d.type] || "#8b949e")
+        .attr("stroke", "#0d1117")
+        .attr("stroke-width", 1.8);
+
+      // 节点标签（靠右）
+      node
+        .append("text")
+        .text((d) => d.label)
+        .attr("x", (d) => radiusScale(d.weight) + 5)
+        .attr("y", 4);
+
+      // ========== 悬停高亮逻辑 ==========
+      function highlightRelated(selectedNodeId) {
+        // 找出所有相关的节点ID和连线
+        const relatedNodeIds = new Set();
+        relatedNodeIds.add(selectedNodeId);
+        const relatedLinks = [];
+
+        data.links.forEach((l) => {
+          const sid = typeof l.source === "object" ? l.source.id : l.source;
+          const tid = typeof l.target === "object" ? l.target.id : l.target;
+          if (sid === selectedNodeId || tid === selectedNodeId) {
+            relatedLinks.push(l);
+            relatedNodeIds.add(sid);
+            relatedNodeIds.add(tid);
+          }
+        });
+
+        // 调整节点透明度
+        node
+          .transition()
+          .duration(200)
+          .attr("opacity", (d) => (relatedNodeIds.has(d.id) ? 1 : 0.15));
+
+        // 调整连线透明度及颜色
+        link
+          .transition()
+          .duration(200)
+          .attr("stroke-opacity", (l) => {
+            const sid = typeof l.source === "object" ? l.source.id : l.source;
+            const tid = typeof l.target === "object" ? l.target.id : l.target;
+            return sid === selectedNodeId || tid === selectedNodeId
+              ? 0.9
+              : 0.05;
+          })
+          .attr("stroke", (l) => {
+            const sid = typeof l.source === "object" ? l.source.id : l.source;
+            const tid = typeof l.target === "object" ? l.target.id : l.target;
+            return sid === selectedNodeId || tid === selectedNodeId
+              ? "#58a6ff"
+              : "#30363d";
+          });
+      }
+
+      function highlightLink(linkObj) {
+        const sid =
+          typeof linkObj.source === "object"
+            ? linkObj.source.id
+            : linkObj.source;
+        const tid =
+          typeof linkObj.target === "object"
+            ? linkObj.target.id
+            : linkObj.target;
+        const relatedNodeIds = new Set([sid, tid]);
+
+        node
+          .transition()
+          .duration(200)
+          .attr("opacity", (d) => (relatedNodeIds.has(d.id) ? 1 : 0.1));
+
+        link
+          .transition()
+          .duration(200)
+          .attr("stroke-opacity", (l) => (l === linkObj ? 1 : 0.05))
+          .attr("stroke", (l) => (l === linkObj ? "#58a6ff" : "#30363d"));
+      }
+
+      function resetHighlight() {
+        node.transition().duration(200).attr("opacity", 1);
+        link
+          .transition()
+          .duration(200)
+          .attr("stroke-opacity", 0.5)
+          .attr("stroke", "#30363d");
+      }
+
+      // 节点鼠标事件
+      node
+        .on("mouseover", (event, d) => {
+          highlightRelated(d.id);
+          // 显示tooltip
+          const tip = d3.select("#tooltip");
+          tip
+            .style("opacity", 1)
+            .html(
+              `<b>${d.label}</b><br>类型: ${d.type} | 权重: ${d.weight}/10 | 层级: ${d.layer}`,
+            )
+            .style("left", event.pageX + 12 + "px")
+            .style("top", event.pageY - 30 + "px");
+        })
+        .on("mousemove", (event) => {
+          d3.select("#tooltip")
+            .style("left", event.pageX + 12 + "px")
+            .style("top", event.pageY - 30 + "px");
+        })
+        .on("mouseout", () => {
+          resetHighlight();
+          d3.select("#tooltip").style("opacity", 0);
+        });
+
+      // 连线鼠标事件
+      link
+        .on("mouseover", (event, d) => {
+          highlightLink(d);
+          const tip = d3.select("#tooltip");
+          tip
+            .style("opacity", 1)
+            .html(
+              `<b>关系: ${d.relation}</b><br>${d.detail || ""}<br>强度: ${d.strength}/5`,
+            )
+            .style("left", event.pageX + 12 + "px")
+            .style("top", event.pageY - 30 + "px");
+        })
+        .on("mousemove", (event) => {
+          d3.select("#tooltip")
+            .style("left", event.pageX + 12 + "px")
+            .style("top", event.pageY - 30 + "px");
+        })
+        .on("mouseout", () => {
+          resetHighlight();
+          d3.select("#tooltip").style("opacity", 0);
+        });
+
+      // 模拟 tick
+      simulation.on("tick", () => {
+        link
+          .attr("x1", (d) => d.source.x)
+          .attr("y1", (d) => d.source.y)
+          .attr("x2", (d) => d.target.x)
+          .attr("y2", (d) => d.target.y);
+
+        node.attr("transform", (d) => `translate(${d.x},${d.y})`);
+      });
+
+      // 初始自适应：让所有节点可见（滚动一下力布局）
+      simulation.alpha(1).restart();
+    </script>
+    <script>
+      // 不要直接调用，我只是个模版
+      function mergeJson() {
+        // ==================== 把旧 JSON 对象粘贴到这里 ====================
+        const oldJson = {};
+        // =================================================================
+
+        // ==================== 把新 JSON 对象粘贴到这里 ====================
+        const newJson = {};
+        // =================================================================
+
+        // ───────────────── 合并逻辑 ─────────────────
+
+        const oldNodes = oldJson.nodes || [];
+        const oldLinks = oldJson.links || [];
+        const newNodes = newJson.nodes || [];
+        const newLinks = newJson.links || [];
+
+        // 1. 合并节点（按 id 去重，新数据覆盖旧数据）
+        const nodeMap = new Map();
+        oldNodes.forEach((n) => nodeMap.set(n.id, { ...n }));
+        newNodes.forEach((n) =>
+          nodeMap.set(n.id, { ...nodeMap.get(n.id), ...n }),
+        ); // 新覆盖旧
+        const mergedNodes = Array.from(nodeMap.values());
+
+        // 2. 合并关系（source+target+relation 完全相同才视为重复）
+        const linkKey = (l) => `${l.source}|${l.target}|${l.relation}`;
+        const linkMap = new Map();
+        oldLinks.forEach((l) => linkMap.set(linkKey(l), { ...l }));
+        newLinks.forEach((l) =>
+          linkMap.set(linkKey(l), { ...linkMap.get(linkKey(l)), ...l }),
+        ); // 新覆盖旧
+        const mergedLinks = Array.from(linkMap.values());
+
+        // 3. 找出两个版本中 source+target 相同但 relation 不同的关系（需要人工审查）
+        const conflictPairs = [];
+        const pairMap = new Map(); // key: source|target, value: 旧版本 relation
+
+        oldLinks.forEach((l) => {
+          const pairKey = `${l.source}|${l.target}`;
+          pairMap.set(pairKey, l.relation);
+        });
+
+        newLinks.forEach((l) => {
+          const pairKey = `${l.source}|${l.target}`;
+          const oldRelation = pairMap.get(pairKey);
+          if (oldRelation && oldRelation !== l.relation) {
+            conflictPairs.push({
+              source: l.source,
+              target: l.target,
+              oldRelation: oldRelation,
+              newRelation: l.relation,
+              newDetail: l.detail || "",
+            });
+          }
+        });
+
+        // 4. 完整性检查：关系中的 source/target 是否都在合并后的节点中
+        const mergedNodeIds = new Set(mergedNodes.map((n) => n.id));
+        const orphanLinks = mergedLinks.filter(
+          (l) => !mergedNodeIds.has(l.source) || !mergedNodeIds.has(l.target),
+        );
+
+        // ───────────────── 输出结果 ─────────────────
+
+        console.log("═══════════════════════════════════");
+        console.log(
+          `✅ 合并完成：节点 ${mergedNodes.length} 个，关系 ${mergedLinks.length} 条`,
+        );
+        console.log(`⚠️  关系冲突（待人工审查）：${conflictPairs.length} 处`);
+        console.log(`❌ 孤悬关系（节点缺失）：${orphanLinks.length} 条`);
+        console.log("═══════════════════════════════════");
+        console.log("注：不要直接调用，我只是个模版。请进入源代码界面搜索函数代码，自行填入oldJson和newJson。");
+
+        if (conflictPairs.length > 0) {
+          console.log("\n🔍 【需要人工审查的关系冲突】");
+          console.log(
+            "以下关系的 source/target 相同，但 relation 在新旧版本中不一致：",
+          );
+          console.table(conflictPairs);
+        }
+
+        if (orphanLinks.length > 0) {
+          console.log("\n❌ 【孤悬关系——这些关系的端点节点不存在】");
+          console.table(
+            orphanLinks.map((l) => ({
+              source: l.source,
+              target: l.target,
+              relation: l.relation,
+            })),
+          );
+        }
+
+        // ───────────────── 输出最终 JSON ─────────────────
+        const finalJson = {
+          nodes: mergedNodes,
+          links: mergedLinks,
+        };
+
+        console.log("\n📦 【合并后的完整 JSON】");
+        console.log(JSON.stringify(finalJson, null, 2));
+
+        // 自动复制到剪贴板
+        copy(JSON.stringify(finalJson, null, 2));
+        console.log("\n✅ 合并后的 JSON 已自动复制到剪贴板！直接粘贴即可。");
+      }
+    </script>
+    <script>
+      function load() {
+        // 在页面中动态加载 html2canvas 库
+        const script = document.createElement("script");
+        // 使用可靠的CDN地址
+        script.src =
+          "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+        document.head.appendChild(script);
+        console.log("html2canvas 库已尝试加载，后续请运行takeHighResScreenshot()");
+      }
+      // 确保库已加载完成，再进行截图
+      function takeHighResScreenshot() {
+        if (typeof html2canvas === "undefined") {
+          console.error(
+            "库还在加载中，请稍等几秒后重新运行此函数 takeHighResScreenshot()；或者看看你有没有事先运行load()",
+          );
+          return;
+        }
+        console.log("开始处理，请稍等...");
+
+        // 截取整个页面 (document.body)，也可以换成具体的DOM元素，如 document.querySelector('#app')
+        html2canvas(document.body, {
+          // 核心：设置缩放比例，建议设置为 2 到 4，比原生截图更清晰
+          scale: 15,
+          // 允许跨域图片，避免截图出现空白
+          useCORS: true,
+          // 提高文字渲染质量
+          letterRendering: true,
+          // 背景色，null为透明
+          backgroundColor: "#ffffff",
+          // 关闭日志，保持控制台干净
+          logging: false,
+        })
+          .then((canvas) => {
+            // 将 canvas 转换为下载链接
+            const link = document.createElement("a");
+            link.download = "high-res-screenshot.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            console.log("高清截图已开始下载！");
+          })
+          .catch((error) => {
+            console.error("截图生成失败: ", error);
+          });
+      }
+
+      // 调用函数执行截图
+      // takeHighResScreenshot();
+    </script>
+  </body>
+</html>
