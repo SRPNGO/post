@@ -643,6 +643,47 @@
         color: var(--wiki-muted);
         margin: 4px 0 8px;
       }
+      /* SRAP 紧凑列表：与全站视图切换同步，保留层级、标题、日期与索引数 */
+      .srap-list .srap-file-card {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px dashed var(--wiki-border);
+        border-radius: 0;
+        padding: 5px 2px;
+        margin: 0;
+      }
+      .srap-list .srap-file-card:last-child {
+        border-bottom: 0;
+      }
+      .srap-list .srap-file-head {
+        gap: 6px;
+      }
+      .srap-list .srap-file-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .srap-list .srap-file-summary {
+        display: none;
+      }
+      .srap-list .srap-file-meta {
+        font-size: 0.72rem;
+        margin-top: 0;
+      }
+      .srap-list .srap-idx {
+        margin-top: 2px;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .srap-list .srap-idx summary {
+        font-size: 0.78rem;
+      }
+      .srap-list .srap-idx ul {
+        line-height: 1.7;
+        margin-top: 2px;
+      }
+      .srap-list .srap-level-title {
+        margin: 12px 0 2px;
+      }
       /* 作者候选：搜索词命中作者时给出可点选的人名 */
       .wiki-author-suggest {
         display: flex;
@@ -1512,7 +1553,7 @@
             )
             .join("");
           return `
-            <section class="wiki-category" id="srap">
+            <section class="wiki-category${state.viewMode === "list" ? " srap-list" : ""}" id="srap">
               <h2>SRAP 索引<span class="count-pill">${files.length} 个文件 · ${totalKids} 条索引</span></h2>
               <p class="srap-cat-note">《星球阁存档计划》的索引名称与元数据，不含正文；[常] 只公开文件名。<a href="/srap/">打开完整索引页 →</a></p>
               ${blocks || '<p style="color:var(--wiki-muted)">索引正在加载…</p>'}
@@ -1543,7 +1584,7 @@
               return renderSrapFileCard(f, kids, kw, kids.length > 0 && kids.length <= 8);
             })
             .join("");
-          return `<div class="srap-result-head">SRAP 索引 · ${files.length} 个文件 / ${kidHits.length} 条索引命中</div>${html}`;
+          return `<div class="srap-result-head">SRAP 索引 · ${files.length} 个文件 / ${kidHits.length} 条索引命中</div><div class="${state.viewMode === "list" ? "srap-list" : ""}">${html}</div>`;
         }
 
         function renderCategorySection(cid, catName, entries) {
@@ -2189,6 +2230,19 @@
               try {
                 localStorage.setItem("wikiViewMode", state.viewMode);
               } catch (_) {}
+              updateViewToggle();
+              if (state.index) renderCategories(state.index);
+              if (state.currentKw) runAndRenderSearchQuery();
+            });
+            // 其他标签页（如 /srap/）切换视图时同步
+            window.addEventListener("storage", (e) => {
+              if (
+                e.key !== "wikiViewMode" ||
+                (e.newValue !== "list" && e.newValue !== "card")
+              ) {
+                return;
+              }
+              state.viewMode = e.newValue;
               updateViewToggle();
               if (state.index) renderCategories(state.index);
               if (state.currentKw) runAndRenderSearchQuery();

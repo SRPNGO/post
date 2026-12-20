@@ -82,6 +82,19 @@
         background: var(--srap-accent);
         color: #fff;
       }
+      .srap-actions .srap-view-toggle {
+        padding: 6px 12px;
+        border: 1px solid var(--srap-border);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--textColor);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .srap-actions .srap-view-toggle:hover {
+        border-color: var(--srap-accent);
+        color: var(--srap-accent);
+      }
       .lvchips {
         display: flex;
         flex-wrap: wrap;
@@ -243,6 +256,47 @@
         color: var(--srap-muted);
         font-size: 0.8rem;
       }
+      /* 紧凑列表：与首页共用 wikiViewMode 设置 */
+      .srap-list .srap-file {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px dashed var(--srap-border);
+        border-radius: 0;
+        padding: 7px 2px;
+        margin: 0;
+      }
+      .srap-list .srap-file:last-child {
+        border-bottom: 0;
+      }
+      .srap-list .srap-file:target {
+        background: #fff8d8;
+        box-shadow: none;
+      }
+      .srap-list .sf-title {
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .srap-list .sf-path,
+      .srap-list .sf-summary {
+        display: none;
+      }
+      .srap-list .sf-meta {
+        font-size: 0.74rem;
+        margin-top: 0;
+      }
+      .srap-list .sf-sections {
+        margin-top: 2px;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .srap-list .sf-sections ol {
+        line-height: 1.7;
+      }
+      .srap-list .sf-hidden {
+        margin-top: 2px;
+        padding-top: 0;
+        border-top: 0;
+      }
       .srap-footer {
         max-width: 900px;
         margin: 0 auto 34px;
@@ -283,6 +337,7 @@
 
       <div class="srap-actions">
         <a class="srap-gosearch" href="/?scope=srap">在首页查看 SRAP 索引 →</a>
+        <button class="srap-view-toggle" id="srapViewToggle" type="button">▤ 紧凑列表</button>
         <span>首页范围条选「SRAP」可浏览整份索引，也可直接输入关键词检索；[常] 只可按文件名检索。</span>
       </div>
       <div class="lvchips" id="srapLevelChips"></div>
@@ -307,7 +362,7 @@
         "use strict";
 
         var DATA_URL = "srap_catalog.json";
-        var state = { data: null, level: "all" };
+        var state = { data: null, level: "all", viewMode: "card" };
         var $ = function (sel) {
           return document.querySelector(sel);
         };
@@ -323,6 +378,43 @@
 
         function fmt(n) {
           return Number(n || 0).toLocaleString("zh-CN");
+        }
+
+        // 视图切换：与首页共用 localStorage 的 wikiViewMode
+        function applyView() {
+          var box = $("#srapLevels");
+          if (box) box.classList.toggle("srap-list", state.viewMode === "list");
+          var btn = $("#srapViewToggle");
+          if (btn) {
+            btn.textContent = state.viewMode === "list" ? "▦ 卡片视图" : "▤ 紧凑列表";
+          }
+        }
+
+        function initView() {
+          try {
+            var saved = localStorage.getItem("wikiViewMode");
+            if (saved === "list" || saved === "card") state.viewMode = saved;
+          } catch (_) {}
+          applyView();
+          var btn = $("#srapViewToggle");
+          if (btn) {
+            btn.addEventListener("click", function () {
+              state.viewMode = state.viewMode === "list" ? "card" : "list";
+              try {
+                localStorage.setItem("wikiViewMode", state.viewMode);
+              } catch (_) {}
+              applyView();
+            });
+          }
+          window.addEventListener("storage", function (e) {
+            if (
+              e.key === "wikiViewMode" &&
+              (e.newValue === "list" || e.newValue === "card")
+            ) {
+              state.viewMode = e.newValue;
+              applyView();
+            }
+          });
         }
 
         function load() {
@@ -541,6 +633,7 @@
         }
 
         window.addEventListener("hashchange", openFromHash);
+        initView();
         load();
       })();
     </script>
