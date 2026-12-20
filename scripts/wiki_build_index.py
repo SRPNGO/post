@@ -51,7 +51,6 @@ DOC_GROUPS = {
     'conflictRes': '其他',
     'srapArchivalAnalysis': 'SRAP研究',
     'srapInformationAnalysis': 'SRAP研究',
-    'srapSourceAnalysis': 'SRAP研究',
     'srapWordCountHistory': 'SRAP研究',
     'srpnForceGraph': 'SRAP研究',
 }
